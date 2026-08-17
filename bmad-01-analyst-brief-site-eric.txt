@@ -1,0 +1,263 @@
+BMAD ETAPE 1 - ANALYST BRIEF
+============================
+
+Projet
+------
+Site web pour un formateur theatrical / coach en communication orale et prise de parole en public.
+
+Le projet part de zero. Les informations business et contenus ne sont pas encore completes, mais le besoin est suffisamment clair pour commencer un cadrage BMAD.
+
+
+1. Brief synthetique
+--------------------
+Le projet consiste a creer un site web professionnel pour presenter l'activite d'un formateur theatrical, mettre en avant son parcours, ses formations et sa methode pedagogique, puis generer des demandes de contact qualifiees.
+
+Le site doit d'abord etre lance comme une V1 en francais, avec une structure SEO propre, une experience visuelle forte, un formulaire de contact securise, des pages legales RGPD et des fondations techniques permettant d'ajouter ensuite reservation, paiement, newsletter, blog, multilingue et administration de contenu.
+
+Le site doit inspirer confiance, montrer la personne derriere l'activite, valoriser l'expertise en communication orale, prise de parole en public, presence scenique, aisance, gestion du stress et pedagogie issue du theatre.
+
+La reference fournie est :
+https://www.ambreblanes.com/
+
+Cette reference sert d'inspiration pour le positionnement : coaching personnel, prise de parole, mise en avant de la personne, services clairs, appels au contact. Elle ne doit pas etre copiee.
+
+
+2. Objectifs principaux
+-----------------------
+- Presenter l'activite du formateur.
+- Mettre en avant la biographie et le parcours professionnel.
+- Presenter les formations et ateliers.
+- Expliquer la methode pedagogique.
+- Generer des demandes de contact.
+- Permettre la prise de rendez-vous ou la reservation a terme.
+- Donner une image professionnelle, humaine et credible.
+- Optimiser le site pour Google.
+
+
+3. Objectifs secondaires
+------------------------
+- Preparer le site au multilingue francais / anglais.
+- Preparer une zone administrateur.
+- Preparer la gestion de contenus modifiables.
+- Preparer une newsletter.
+- Preparer un blog / actualites.
+- Preparer le paiement en ligne.
+- Preparer une galerie photos / videos.
+- Collecter et afficher progressivement references et temoignages.
+
+
+4. Perimetre recommande
+-----------------------
+
+V1 - Lancement propre et realiste
+- Site vitrine en francais.
+- Pages : Accueil, A propos, Formations / ateliers, Methode pedagogique, References / temoignages, Galerie, Contact, Mentions legales, Politique de confidentialite.
+- Formulaire de contact securise.
+- CTA de prise de rendez-vous, meme si la reservation complete n'est pas encore developpee.
+- Structure SEO propre.
+- Donnees structurees de base.
+- Pages legales RGPD.
+- Consentement cookies si analytics non exemptes.
+- Architecture technique preparee pour multilingue.
+- Architecture technique preparee pour admin.
+- Architecture technique preparee pour reservation et paiement futur.
+- Admin minimal si necessaire, par exemple connexion protegee et base utilisateur admin.
+
+V1.5 - Fonctionnel avance mais encore maitrise
+- Espace administrateur permettant de modifier certains contenus.
+- Gestion des formations / ateliers depuis l'admin.
+- Gestion des temoignages / references.
+- Gestion des medias galerie.
+- Newsletter : collecte d'emails.
+- Blog / actualites simple.
+- Integration outil externe de prise de rendez-vous ou reservation simple.
+- Premiere version multilingue technique avec contenus anglais si disponibles.
+
+V2 - Produit complet
+- Reservation d'ateliers avec disponibilites.
+- Paiement en ligne avec Stripe.
+- Gestion de commandes / inscriptions.
+- Emails automatiques de confirmation.
+- Tableau de bord admin complet.
+- Gestion newsletter avancee.
+- Blog complet optimise SEO.
+- Gestion fine des medias.
+- Multilingue complet francais / anglais.
+- Analytics avancees.
+
+
+5. Hypotheses provisoires
+-------------------------
+- Le formateur exerce en France.
+- La V1 sera en francais uniquement.
+- Le site doit pouvoir devenir bilingue plus tard.
+- La cible exacte n'est pas encore connue.
+- La cible provisoire sera mixte : particuliers, professionnels et entreprises interessees par la prise de parole.
+- Les contenus definitifs seront rediges plus tard.
+- Des textes temporaires realistes peuvent etre utilises pendant la conception.
+- Les photos et videos seront fournies plus tard ou remplacees provisoirement par des visuels libres de droits.
+- Le formulaire de contact doit envoyer les messages vers une adresse Gmail via un service transactionnel.
+- Le paiement en ligne sera probablement gere avec Stripe plus tard.
+- La reservation en ligne n'est pas encore definie : elle peut commencer par une demande de reservation ou un outil externe.
+- L'admin doit exister a terme pour modifier le contenu facilement, mais son niveau de complexite reste a definir.
+
+
+6. Positionnement provisoire
+----------------------------
+Positionnement recommande :
+
+"Accompagner les personnes et les organisations a prendre la parole avec plus de clarte, de presence et de confiance grace aux outils du theatre."
+
+Axes de communication :
+- Prise de parole en public.
+- Communication orale.
+- Presence scenique.
+- Gestion du stress.
+- Confiance et aisance.
+- Expression corporelle et vocale.
+- Methode issue du theatre.
+- Accompagnement humain et personnalise.
+
+Promesse provisoire :
+"Apprendre a prendre la parole avec justesse, presence et confiance."
+
+
+7. Cibles provisoires
+---------------------
+Comme la cible n'est pas encore connue, garder une approche mixte en V1.
+
+Cibles possibles :
+- Particuliers voulant ameliorer leur prise de parole.
+- Professionnels devant presenter, pitcher ou manager.
+- Entreprises cherchant des ateliers communication / team building / aisance orale.
+- Etudiants ou jeunes actifs preparant oraux, concours, entretiens.
+- Artistes ou personnes voulant travailler leur presence.
+
+Recommandation :
+Structurer les offres autour de besoins plutot que de cibles strictes.
+
+Exemples :
+- Prendre la parole en public.
+- Gagner en aisance et confiance.
+- Mieux communiquer en contexte professionnel.
+- Preparer un oral, un pitch ou une intervention.
+- Developper sa presence par les outils du theatre.
+
+
+8. Contenus necessaires
+-----------------------
+Contenus indispensables pour V1 :
+- Nom de l'activite ou du formateur.
+- Biographie courte.
+- Biographie longue.
+- Parcours professionnel.
+- Description de la methode pedagogique.
+- Liste des formations / ateliers.
+- Objectifs de chaque formation.
+- Public concerne.
+- Format : individuel, groupe, entreprise, atelier.
+- Modalites : duree, lieu, distanciel/presentiel si connu.
+- Texte de page contact.
+- Email de reception.
+- Informations legales : statut, nom, adresse, SIRET si applicable.
+- Politique de confidentialite.
+- Choix analytics.
+
+Contenus utiles mais non bloquants :
+- Photos professionnelles.
+- Videos.
+- Temoignages.
+- Logos de references.
+- Tarifs.
+- Calendrier.
+- FAQ.
+- Articles de blog.
+
+
+9. Risques projet
+-----------------
+- Perimetre trop large pour une V1 si reservation, paiement, blog, newsletter, admin complet et multilingue sont tous exiges immediatement.
+- Manque de contenu pouvant retarder la qualite finale du site.
+- Cible non definie pouvant rendre le message trop generique.
+- Absence de photos pouvant affaiblir l'impact d'un site centre sur une personne.
+- Admin editable trop ambitieux si developpe trop tot.
+- Reservation et paiement mal definis pouvant complexifier l'architecture.
+- RGPD et cookies oublies si analytics/newsletter sont ajoutes rapidement.
+- SEO limite si les formations ne sont pas bien structurees.
+- Risque de copier trop fortement le site de reference au lieu de creer une identite propre.
+
+
+10. Incertitudes bloquantes
+---------------------------
+Ces points doivent etre clarifies avant implementation finale :
+- Nom exact du formateur ou de l'activite.
+- Informations legales obligatoires.
+- Email de reception des contacts.
+- Niveau attendu de l'espace administrateur.
+- Reservation : outil externe, simple demande ou vrai systeme interne.
+- Paiement : V1 ou plus tard.
+- Hebergement cible ou au moins contraintes de deploiement.
+
+
+11. Incertitudes non bloquantes
+-------------------------------
+Ces points peuvent etre resolus plus tard :
+- Charte graphique finale.
+- Photos definitives.
+- Temoignages.
+- Tarifs.
+- Nom de domaine.
+- Hebergement final.
+- Articles de blog.
+- Contenus anglais.
+- Newsletter avancee.
+- Calendrier detaille.
+
+
+12. Questions prioritaires a poser au client final
+--------------------------------------------------
+1. Quel est le nom exact a afficher sur le site ?
+2. Quelle est la phrase la plus simple pour expliquer votre activite ?
+3. Qui voulez-vous toucher en priorite : particuliers, entreprises, etudiants, professionnels, artistes ?
+4. Quelles sont les 3 offres principales a mettre en avant ?
+5. Pour chaque offre, quelles sont la duree, le format et le public concerne ?
+6. Voulez-vous vendre directement en ligne des ateliers, ou seulement recevoir des demandes ?
+7. La prise de rendez-vous doit-elle passer par un outil externe comme Calendly ?
+8. Quelles informations legales doivent apparaitre : statut, SIRET, adresse, responsable publication ?
+9. Avez-vous une adresse email Gmail de reception ?
+10. Avez-vous des photos utilisables ?
+11. Avez-vous des temoignages, meme courts ?
+12. Voulez-vous un ton plutot premium, chaleureux, institutionnel, artistique ou tres personnel ?
+13. Avez-vous besoin que l'admin modifie tout le contenu des le lancement ?
+14. Le paiement en ligne est-il indispensable au lancement ?
+15. Souhaitez-vous utiliser Google Analytics, Matomo, Plausible ou aucun outil pour commencer ?
+
+
+13. Recommandations de cadrage
+------------------------------
+- Valider une V1 centrée sur la clarte, la credibilite et le contact.
+- Preparer reservation, paiement, blog, newsletter et multilingue dans l'architecture sans tout developper immediatement.
+- Commencer avec une ligne editoriale provisoire autour de la prise de parole, la presence et la confiance.
+- Eviter de faire un CMS complet des le depart si les contenus ne sont pas encore stabilises.
+- Prioriser une tres bonne page Accueil, une page A propos forte, une page Formations claire et un formulaire de contact fiable.
+- Utiliser Next.js avec une architecture modulaire par domaines.
+- Prevoir un service email transactionnel plutot que Gmail SMTP direct.
+- Prevoir Stripe plus tard, mais ne pas l'integrer tant que les offres, tarifs et conditions de vente ne sont pas definis.
+- Faire valider le positionnement avant d'ecrire tous les textes finaux.
+
+
+14. Decision Analyst
+--------------------
+Le projet peut demarrer.
+
+Il n'y a pas assez d'informations pour finaliser le contenu, le branding, le paiement ou la reservation complete.
+
+Il y a assez d'informations pour produire :
+- le PRD
+- la specification UX
+- l'architecture technique
+- le backlog V1
+- une premiere implementation modulaire avec contenus temporaires
+
+Prochaine etape BMAD recommandee :
+Product Manager.

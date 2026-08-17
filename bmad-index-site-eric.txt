@@ -1,0 +1,56 @@
+INDEX BMAD - SITE FORMATEUR THEATRAL
+====================================
+
+Ce dossier contient les livrables BMAD pour cadrer et lancer le developpement du site.
+
+
+Ordre de lecture
+----------------
+1. recap-bmad-site-eric.txt
+   Recapitulatif general de la conversation, des decisions et des questions.
+
+2. prompts-bmad-site-eric.txt
+   Prompts BMAD complets et etapes pratiques pour reproduire le workflow.
+
+3. bmad-01-analyst-brief-site-eric.txt
+   Brief Analyst : objectifs, hypotheses, V1/V1.5/V2, risques, questions client.
+
+4. bmad-02-pm-prd-site-eric.txt
+   PRD Product Manager : vision produit, personas, perimetre, exigences, user stories.
+
+5. bmad-03-ux-spec-site-eric.txt
+   Specification UX : sitemap, wireframes textuels, direction artistique, composants.
+
+6. bmad-04-architect-spec-site-eric.txt
+   Architecture technique : stack, structure, DB, auth, email, SEO, securite, RGPD.
+
+7. bmad-05-story-backlog-site-eric.txt
+   Backlog : epics, stories, ordre de developpement, criteres d'acceptation.
+
+8. bmad-06-qa-security-site-eric.txt
+   QA et Security Review : checklists tests, responsive, SEO, RGPD, securite.
+
+9. bmad-07-delivery-doc-site-eric.txt
+   Documentation livraison : stack, variables env, ordre dev, checklists production.
+
+
+Prochaine action recommandee
+----------------------------
+Demarrer le developpement avec :
+
+bmad-05-story-backlog-site-eric.txt
+
+Commencer par :
+STORY-01 - Initialiser le projet
+
+Puis suivre l'ordre des stories jusqu'a STORY-20.
+
+
+Hypothese de travail
+--------------------
+Les questions restantes ne bloquent pas le demarrage.
+
+Quand une information manque :
+- utiliser une hypothese raisonnable
+- la noter dans le code ou la documentation
+- ne pas bloquer le developpement sauf si cela touche paiement reel, legal definitif, ou donnees sensibles

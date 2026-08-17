@@ -1,0 +1,352 @@
+RECAP PROJET - SITE FORMATEUR THEATRAL + BMAD METHOD
+
+Contexte general
+----------------
+Le projet consiste a creer un site complet pour une personne qui veut presenter une activite de formateur theatrical.
+Comme toutes les informations ne sont pas encore disponibles, l'objectif est de commencer par une V1 de site vitrine.
+
+Le projet part de zero.
+
+Le site doit etre serieux, propre, securise, conforme RGPD, et pense pour pouvoir evoluer plus tard sans devenir un gros monolithe difficile a maintenir.
+
+
+Objectif V1
+-----------
+Creer un site vitrine en francais pour un formateur theatrical.
+
+Pages envisagees pour la V1 :
+- Accueil
+- A propos
+- Formations
+- Stages
+- Entreprises
+- Temoignages
+- Galerie
+- Contact
+- Mentions legales
+- Politique de confidentialite
+
+Le site sera uniquement en francais au depart, mais doit etre prepare pour devenir bilingue francais / anglais plus tard.
+
+
+Fonctionnalites V1
+------------------
+Fonctionnalites souhaitees :
+- Site vitrine professionnel
+- Formulaire de contact
+- Envoi des messages vers une adresse Gmail
+- Systeme anti-spam sur le formulaire
+- Securite des formulaires
+- Pages legales RGPD
+- Analytics avec consentement si necessaire
+- Compte admin des maintenant
+- Base de donnees des maintenant pour le compte admin
+
+Fonctionnalites non prevues pour la V1 :
+- Paiement en ligne
+- Calendrier de stages
+- Inscriptions a des stages
+- Blog
+- CMS accessible a une personne non technique
+
+Fonctionnalites a prevoir plus tard :
+- Paiement en ligne, probablement Stripe
+- Bilingue francais / anglais
+- Possiblement calendrier ou inscriptions
+- Possiblement espace admin plus complet
+
+
+Points connus
+-------------
+1. Le site concerne une personne / un formateur theatrical.
+2. Il faut commencer par une V1 vitrine.
+3. Il faudra prevoir plus tard des options de paiement.
+4. La cible principale n'est pas encore definie.
+5. Les services exacts ne sont pas encore definis.
+6. Il n'y a pas encore de logo, charte graphique, photos, bio, temoignages ou videos.
+7. Le site sera d'abord en francais.
+8. Le formateur exerce en France.
+9. RGPD necessaire.
+10. Anti-spam necessaire.
+11. Securite necessaire.
+12. Analytics souhaite.
+13. Les contenus seront modifies par des devs au depart, pas besoin de CMS public ou interface editoriale complexe.
+
+
+Direction artistique conseillee
+-------------------------------
+Style recommande :
+- Artistique
+- Humain
+- Premium mais accessible
+- Professionnel
+- Chaleureux
+- Incarnant la pedagogie, la confiance et la presence scenique
+
+Eviter un site trop sombre, trop dramatique ou trop "theatre pur" si l'objectif est aussi de rassurer et convertir des visiteurs.
+
+Palette conseillee :
+- Blanc chaud / ivoire
+- Noir doux / anthracite
+- Bordeaux profond
+- Cuivre / terracotta
+- Touches dorees sobres
+
+Ambiance visuelle :
+- Photos de repetition
+- Plateau
+- Corps en mouvement
+- Regard
+- Travail de groupe
+- Mise en confiance
+- Expression orale
+
+Typographie conseillee :
+- Une police serif expressive pour les grands titres
+- Une police sans-serif lisible pour les textes
+
+Ton editorial :
+- Clair
+- Humain
+- Confiant
+- Pedagogique
+- Professionnel
+
+
+Stack technique recommandee
+---------------------------
+Stack recommandee :
+- Next.js
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma
+- Auth.js ou Better Auth pour l'authentification
+- Brevo ou service email transactionnel equivalent pour envoyer les emails vers Gmail
+
+Pourquoi Next.js :
+- Adapté a un site vitrine avec pages statiques.
+- Permet d'ajouter facilement des routes serveur/API.
+- Permet une zone admin.
+- Compatible avec une base de donnees.
+- Plus adapte qu'Astro si l'on veut deja une base de donnees, un compte admin, de la securite serveur et du paiement plus tard.
+- Permet de garder une seule base de code tout en structurant proprement par modules.
+
+Pourquoi ne pas partir sur des microservices maintenant :
+- Trop lourd pour une V1.
+- Risque de complexifier inutilement le projet.
+- Meilleure approche : architecture modulaire stricte, eventuellement dans un monorepo.
+
+
+Architecture recommandee
+------------------------
+Approche recommandee :
+Un monorepo ou une architecture modulaire stricte, pour eviter un gros monolithe mal organise.
+
+Structure possible :
+
+/apps/web
+/packages/ui
+/packages/db
+/packages/auth
+/packages/email
+/packages/config
+/packages/security
+
+Dans l'application web :
+
+src/features/contact
+src/features/formations
+src/features/admin
+src/features/legal
+src/features/i18n
+src/features/analytics
+
+Cette approche evite de tout melanger dans un seul dossier et permet de faire evoluer le projet plus proprement.
+
+
+Email
+-----
+Le besoin exprime est d'envoyer les messages du formulaire vers Gmail.
+
+Recommandation :
+- Ne pas utiliser Gmail SMTP comme service principal d'envoi.
+- Utiliser un service transactionnel comme Brevo, Resend ou Mailjet.
+- Le formulaire envoie les donnees au serveur.
+- Le serveur valide et securise les donnees.
+- Le service transactionnel envoie l'email.
+- Le formateur recoit le message dans sa boite Gmail.
+
+
+Securite V1
+-----------
+La V1 doit inclure :
+- Validation des formulaires cote serveur
+- Validation des formulaires cote client
+- Protection anti-spam avec honeypot
+- Rate limiting sur le formulaire de contact
+- Protection contre injection et donnees invalides
+- Headers securite
+- HTTPS en production
+- Gestion des secrets via variables d'environnement
+- Authentification admin securisee
+- Cookies securises si session admin
+- RGPD
+- Mentions legales
+- Politique de confidentialite
+- Consentement cookies si analytics non exemptes
+
+
+BMAD Method
+-----------
+L'utilisateur veut utiliser la BMAD Method, mais elle n'est pas encore installee.
+
+Objectif :
+Generer des prompts compatibles BMAD, en francais de preference.
+
+Phases BMAD envisagees :
+1. Analyst / Brainstorm
+   Objectif : clarifier le besoin, les incertitudes, la cible, les offres, le contenu.
+
+2. PM
+   Objectif : produire le PRD, definir le perimetre V1 / V2, user stories et criteres d'acceptation.
+
+3. UX Expert
+   Objectif : definir l'arborescence, les wireframes textuels, la direction artistique et l'experience utilisateur.
+
+4. Architect
+   Objectif : definir l'architecture Next.js, la base de donnees, l'auth, l'email, la securite, l'i18n, le deploiement futur.
+
+5. Developer
+   Objectif : implementer le projet par lots fonctionnels non-monolithiques.
+
+6. QA / Security
+   Objectif : tester, auditer la securite, verifier RGPD, anti-spam, accessibilite et qualite.
+
+7. Documentation / Livraison
+   Objectif : README, checklist de deploiement, variables d'environnement, prochaines etapes.
+
+
+Prompts BMAD a generer ensuite
+------------------------------
+L'utilisateur souhaite obtenir :
+- Un prompt par agent BMAD
+- Un ordre d'execution complet
+- Les livrables attendus a chaque etape
+- Une structure de dossiers non-monolithique
+- Des prompts en francais
+- Une approche adaptee a Next.js
+
+
+Questions restantes a clarifier
+-------------------------------
+1. Le compte admin sert a quoi des maintenant ?
+   - Juste proteger une page ?
+   - Gerer des messages ?
+   - Modifier du contenu ?
+   - Voir des statistiques ?
+
+2. Qui utilisera l'admin ?
+   - Le developpeur ?
+   - Le formateur ?
+   - Plusieurs personnes ?
+
+3. Le contenu sera-t-il code directement par les devs au depart, meme si une zone admin existe ?
+
+4. Les formations doivent-elles etre presentees comme :
+   - Des offres generiques ?
+   - Des programmes detailles ?
+   - Des categories : particuliers, entreprises, scolaires, comediens ?
+
+5. La cible doit-elle etre provisoirement :
+   - B2C
+   - B2B
+   - Mixte
+   - Neutre tant qu'on ne sait pas ?
+
+6. Le paiement futur sera-t-il probablement Stripe ?
+
+7. Analytics :
+   - Google Analytics ?
+   - Matomo ?
+   - Plausible ?
+   - Decision plus tard ?
+
+8. Niveau de finition V1 :
+   - Tres sobre et rapide ?
+   - Deja tres travaille visuellement ?
+
+9. Les prompts BMAD doivent-ils partir directement sur Next.js ou inclure une etape de comparaison Astro vs Next avant decision finale ?
+
+
+Decision provisoire conseillee
+------------------------------
+La recommandation actuelle est :
+
+Next.js modulaire, V1 vitrine en francais, admin minimal protege, PostgreSQL des le depart, Brevo pour contact vers Gmail, securite/RGPD inclus, paiement Stripe prevu mais non implemente maintenant.
+
+
+Mise a jour du brief - 2026-06-15
+---------------------------------
+L'utilisateur a apporte de nouvelles informations sur l'objectif, le contenu, les pages, le style et les aspects techniques.
+
+Objectifs du site :
+- Presenter l'activite du formateur
+- Generer des demandes de contact
+- Presenter les formations et ateliers
+- Permettre des reservations en ligne
+
+Contenu a integrer :
+- Les textes de presentation ne sont pas encore disponibles
+- La biographie et le parcours professionnel devront etre mis en avant
+- Les formations porteront notamment sur la communication orale et la prise de parole en public
+- Il y a tres peu de temoignages ou references pour le moment
+
+Pages et sections souhaitees :
+- Accueil
+- A propos
+- Formations / ateliers
+- Methode pedagogique
+- References / temoignages
+- Galerie photos / videos
+- Contact
+- Formulaire de contact
+- Prise de rendez-vous
+- Reservation d'ateliers
+- Paiement en ligne
+- Blog / actualites
+- Newsletter
+- Espace administrateur pour modifier le contenu facilement
+
+Style visuel :
+- Pas encore de charte graphique
+- Reference donnee : https://www.ambreblanes.com/
+- La reference met en avant une approche personnelle, orientee coaching, prise de parole, confiance, aisance, stress, charisme et communication
+- La reference utilise une promesse claire, une forte mise en avant de la personne, une segmentation des services et des appels au contact
+- Le projet peut s'en inspirer pour la structure et le positionnement, sans copier le design
+
+Aspects techniques :
+- Pas encore de nom de domaine
+- Pas encore d'hebergement
+- Site multilingue souhaite
+- Le site doit etre optimise pour Google
+
+Impact sur les recommandations :
+- Le projet n'est plus seulement une vitrine simple : il faut prevoir des fondations pour reservation, paiement, newsletter et administration de contenu
+- Next.js reste une recommandation pertinente, car le besoin inclut maintenant admin, SEO, multilingue, formulaires, reservation et paiement futur
+- La base de donnees devient plus importante si l'espace administrateur doit modifier le contenu facilement
+- Il faudra probablement prevoir un schema de donnees pour les pages, formations, ateliers, temoignages, medias, articles, reservations et utilisateurs admin
+- Le paiement en ligne devrait etre prevu comme module futur, probablement avec Stripe, mais il faut confirmer
+- La reservation en ligne doit etre clarifiee : simple demande de reservation, prise de rendez-vous type Calendly, ou vraie reservation avec paiement et places limitees
+
+Questions importantes restantes apres cette mise a jour :
+1. La reservation en ligne doit-elle etre un simple formulaire de demande ou un vrai systeme avec creneaux, disponibilites et confirmation ?
+2. La prise de rendez-vous doit-elle etre geree avec un outil externe comme Calendly/Brevo Meetings, ou developpee dans le site ?
+3. Le paiement en ligne doit-il etre obligatoire des la V1 ou seulement prepare pour plus tard ?
+4. L'espace administrateur doit-il modifier toutes les pages, les formations, les temoignages, les medias, le blog et la newsletter ?
+5. La newsletter doit-elle seulement collecter des emails, ou envoyer des campagnes depuis l'admin ?
+6. Le blog doit-il etre inclus des la V1 ou seulement prepare ?
+7. Le multilingue doit-il etre prepare techniquement des le debut, meme si seul le francais est rempli au lancement ?
+8. Les photos et videos seront-elles fournies plus tard ou faut-il prevoir des visuels temporaires libres de droits ?
+9. Quelle cible prioritaire retenir pour la premiere version : particuliers, professionnels, entreprises, etudiants, artistes, dirigeants, ou cible mixte ?
+10. Quel niveau d'autonomie veut-on pour l'admin : simple edition de contenu ou vrai back-office complet ?

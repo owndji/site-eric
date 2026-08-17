@@ -1,0 +1,434 @@
+BMAD ETAPE 2 - PRODUCT MANAGER PRD
+==================================
+
+Produit
+-------
+Site web professionnel pour un formateur theatrical / coach en communication orale et prise de parole en public.
+
+Version du document : PRD initial V1
+Base : bmad-01-analyst-brief-site-eric.txt
+
+
+1. Vision produit
+-----------------
+Créer un site web clair, humain et professionnel qui présente l'activité d'un formateur theatrical, valorise son parcours et sa méthode, explique ses formations / ateliers, et transforme les visiteurs en demandes de contact qualifiées.
+
+La V1 doit être livrable sans attendre tous les contenus définitifs, tout en préparant proprement les futures fonctionnalités : réservation en ligne, paiement, newsletter, blog, multilingue et espace administrateur de contenu.
+
+
+2. Objectifs produit
+--------------------
+Objectifs principaux :
+- Présenter l'activité et la crédibilité du formateur.
+- Expliquer les formations / ateliers proposés.
+- Mettre en avant la méthode pédagogique.
+- Générer des demandes de contact.
+- Préparer la réservation en ligne.
+- Être indexable et compréhensible par Google.
+- Respecter les obligations RGPD de base.
+- Poser une architecture modulaire et maintenable.
+
+Objectifs secondaires :
+- Préparer le multilingue français / anglais.
+- Préparer un espace administrateur éditorial.
+- Préparer le blog / actualités.
+- Préparer la newsletter.
+- Préparer le paiement en ligne.
+- Préparer la galerie photos / vidéos.
+
+
+3. Personas provisoires
+-----------------------
+Persona 1 - Professionnel qui veut mieux parler en public
+- Besoin : gagner en aisance, structurer sa parole, gérer son stress.
+- Objectif sur le site : comprendre l'offre et demander un échange.
+
+Persona 2 - Entreprise ou responsable formation
+- Besoin : trouver un intervenant pour un atelier communication, prise de parole ou cohésion.
+- Objectif sur le site : vérifier la crédibilité, comprendre les formats, contacter rapidement.
+
+Persona 3 - Particulier / étudiant / candidat
+- Besoin : préparer un oral, un entretien, une présentation ou un concours.
+- Objectif sur le site : savoir si l'accompagnement est adapté à son cas.
+
+Persona 4 - Visiteur qui découvre le formateur
+- Besoin : comprendre qui est la personne, son approche et sa légitimité.
+- Objectif sur le site : être rassuré par la bio, la méthode, les références et le ton.
+
+
+4. Positionnement provisoire
+----------------------------
+Accompagner les personnes et les organisations à prendre la parole avec plus de clarté, de présence et de confiance grâce aux outils du théâtre.
+
+Promesse provisoire :
+Apprendre à prendre la parole avec justesse, présence et confiance.
+
+Axes éditoriaux :
+- communication orale
+- prise de parole en public
+- présence scénique
+- aisance corporelle et vocale
+- gestion du stress
+- confiance
+- pédagogie issue du théâtre
+- accompagnement humain
+
+
+5. Périmètre V1
+---------------
+La V1 doit inclure :
+- Site public en français.
+- Pages publiques :
+  - Accueil
+  - À propos
+  - Formations / ateliers
+  - Méthode pédagogique
+  - Références / témoignages
+  - Galerie photos / vidéos
+  - Contact
+  - Mentions légales
+  - Politique de confidentialité
+- Navigation responsive.
+- Formulaire de contact fonctionnel et sécurisé.
+- CTA de prise de rendez-vous ou réservation sous forme simple.
+- Contenus temporaires réalistes quand les textes définitifs manquent.
+- Structure SEO de base : titres, metas, URLs propres, sitemap, robots, Open Graph.
+- Préparation technique i18n.
+- Préparation technique admin.
+- Auth admin minimale si décidé pour V1.
+- Base de données initiale si admin minimal ou futurs contenus.
+- Pages RGPD.
+- Consentement cookies si outil analytics avec consentement obligatoire.
+- Architecture modulaire Next.js.
+
+
+6. Hors scope V1
+----------------
+Ne pas inclure en V1 sauf décision contraire :
+- Paiement Stripe complet.
+- Réservation complète avec disponibilités, créneaux, places limitées et paiement.
+- Newsletter complète avec campagnes depuis l'admin.
+- Blog complet avec workflow éditorial.
+- Admin complet capable de modifier tout le site.
+- Multilingue anglais avec contenu final.
+- Gestion avancée des médias.
+- Système de facturation.
+- Tableau de bord analytics dans l'admin.
+
+
+7. Périmètre V1.5
+-----------------
+- Admin pour modifier les formations / ateliers.
+- Admin pour modifier témoignages / références.
+- Admin pour gérer articles simples.
+- Admin pour gérer médias de galerie.
+- Collecte newsletter avec consentement.
+- Prise de rendez-vous via outil externe intégré.
+- Préparation de pages anglaises.
+- Amélioration SEO avec premiers articles.
+
+
+8. Périmètre V2
+---------------
+- Réservation interne complète.
+- Paiement en ligne Stripe.
+- Emails automatiques de confirmation.
+- Gestion d'inscriptions.
+- Blog complet.
+- Newsletter avancée.
+- Admin complet.
+- Multilingue complet FR/EN.
+- Gestion des offres, tarifs et disponibilités.
+
+
+9. Priorités MoSCoW
+-------------------
+Must :
+- Pages publiques principales.
+- Design responsive.
+- Formulaire de contact.
+- SEO de base.
+- RGPD de base.
+- Sécurité formulaire.
+- Architecture modulaire.
+- Contenus temporaires crédibles.
+
+Should :
+- Auth admin minimale.
+- Base PostgreSQL + Prisma.
+- Préparation i18n.
+- Préparation réservation.
+- Préparation paiement.
+- Galerie simple.
+- Références / témoignages même limitées.
+
+Could :
+- Intégration Calendly ou équivalent.
+- Collecte newsletter simple.
+- Blog désactivé ou vide mais structure prête.
+- Analytics privacy-friendly.
+
+Won't V1 :
+- Paiement complet.
+- Réservation complexe.
+- CMS complet.
+- Campagnes newsletter.
+- Multilingue complet.
+
+
+10. Exigences fonctionnelles
+----------------------------
+
+Accueil :
+- Présenter immédiatement l'activité.
+- Mettre en avant la promesse.
+- Montrer les principaux bénéfices.
+- Diriger vers formations, méthode et contact.
+- Donner confiance via bio courte, référence ou témoignage.
+
+À propos :
+- Présenter la personne.
+- Mettre en avant son parcours.
+- Expliquer son lien avec le théâtre et la pédagogie.
+- Rassurer sur sa légitimité.
+
+Formations / ateliers :
+- Présenter les offres disponibles ou provisoires.
+- Expliquer pour qui, pourquoi, comment.
+- Ajouter CTA contact / rendez-vous.
+
+Méthode pédagogique :
+- Expliquer l'approche.
+- Mettre en avant les outils du théâtre.
+- Montrer les bénéfices concrets.
+
+Références / témoignages :
+- Afficher peu de témoignages si disponibles.
+- Prévoir des blocs alternatifs si peu de références : expériences, contextes, types de publics accompagnés.
+
+Galerie :
+- Prévoir photos / vidéos.
+- Utiliser placeholders qualitatifs si les médias manquent.
+
+Contact :
+- Formulaire avec nom, email, téléphone facultatif, sujet, message, consentement RGPD.
+- Message de confirmation.
+- Gestion d'erreurs.
+- Anti-spam.
+- Rate limiting.
+
+Admin :
+- V1 minimale : authentification admin et base prête.
+- V1.5 : modification de contenu.
+
+
+11. Exigences SEO
+-----------------
+- URLs lisibles.
+- Balises title et meta description par page.
+- H1 unique par page.
+- Open Graph.
+- Sitemap.xml.
+- Robots.txt.
+- Données structurées Organization / Person / LocalBusiness si pertinent.
+- Contenu textuel suffisant sur les pages importantes.
+- Performance mobile.
+- Accessibilité de base.
+- Préparation multilingue avec hreflang plus tard.
+
+
+12. Exigences RGPD
+------------------
+- Mentions légales.
+- Politique de confidentialité.
+- Consentement explicite pour formulaire de contact.
+- Information sur finalité de traitement.
+- Minimisation des données collectées.
+- Durée de conservation à définir.
+- Consentement cookies si analytics non exemptes.
+- Pas d'inscription newsletter sans consentement distinct.
+- Documentation des services tiers utilisés : email, analytics, hébergement, paiement futur.
+
+
+13. Exigences sécurité
+----------------------
+- Validation serveur de toutes les entrées.
+- Validation client utile mais non suffisante.
+- Protection anti-spam honeypot.
+- Rate limiting formulaire.
+- Headers de sécurité.
+- Secrets dans variables d'environnement.
+- Pas de données sensibles dans les logs.
+- Auth admin sécurisée.
+- Sessions cookies sécurisées.
+- Protection XSS.
+- Protection injection via Prisma et validation.
+- Préparation CSRF si mutations authentifiées.
+- Audit dépendances avant production.
+
+
+14. Exigences admin
+-------------------
+V1 minimale :
+- Un modèle User/Admin.
+- Connexion admin sécurisée.
+- Page admin protégée basique.
+- Pas nécessairement de modification de tout le contenu.
+
+V1.5 :
+- CRUD formations / ateliers.
+- CRUD témoignages.
+- CRUD articles.
+- Gestion médias simple.
+- Modification sections clés.
+
+Décision à confirmer :
+L'admin doit-il être livré dès V1 comme vraie interface éditoriale ou seulement préparé techniquement ?
+
+
+15. User stories V1
+-------------------
+
+US-01 - Voir l'accueil
+En tant que visiteur, je veux comprendre en quelques secondes l'activité du formateur afin de savoir si le site répond à mon besoin.
+
+Critères d'acceptation :
+- La page affiche une promesse claire.
+- Un CTA vers contact est visible.
+- Un CTA vers formations est visible.
+- La page fonctionne sur mobile et desktop.
+
+US-02 - Découvrir le parcours
+En tant que visiteur, je veux lire la biographie et le parcours du formateur afin d'évaluer sa crédibilité.
+
+Critères d'acceptation :
+- La page À propos existe.
+- Elle contient bio courte et bio longue provisoires.
+- Elle met en avant l'expérience et l'approche humaine.
+
+US-03 - Consulter les formations
+En tant que visiteur, je veux voir les formations / ateliers proposés afin d'identifier une offre adaptée.
+
+Critères d'acceptation :
+- La page liste plusieurs offres provisoires.
+- Chaque offre indique objectif, public et format si connu.
+- Chaque offre propose un CTA contact.
+
+US-04 - Comprendre la méthode
+En tant que visiteur, je veux comprendre la méthode pédagogique afin de voir ce qui distingue cette approche.
+
+Critères d'acceptation :
+- La page Méthode existe.
+- Elle explique les outils du théâtre.
+- Elle relie la méthode aux bénéfices concrets.
+
+US-05 - Envoyer une demande de contact
+En tant que visiteur, je veux envoyer un message afin d'être recontacté.
+
+Critères d'acceptation :
+- Le formulaire demande nom, email, sujet, message et consentement.
+- Les champs sont validés.
+- Un message de succès apparaît.
+- Les erreurs sont claires.
+- L'envoi est protégé contre spam et abus.
+
+US-06 - Consulter les mentions légales
+En tant que visiteur, je veux consulter les informations légales afin d'identifier l'éditeur du site.
+
+Critères d'acceptation :
+- La page existe.
+- Les champs à compléter sont visibles si informations manquantes.
+- La page est accessible depuis le footer.
+
+US-07 - Comprendre la politique de confidentialité
+En tant que visiteur, je veux comprendre comment mes données sont utilisées.
+
+Critères d'acceptation :
+- La page existe.
+- Elle explique formulaire, analytics, newsletter future et droits RGPD.
+- Elle est accessible depuis le footer.
+
+US-08 - Navigation responsive
+En tant qu'utilisateur mobile, je veux naviguer facilement sur le site.
+
+Critères d'acceptation :
+- Menu adapté mobile.
+- Aucun chevauchement de texte.
+- CTA accessibles.
+- Pages lisibles sur mobile.
+
+US-09 - Préparer l'internationalisation
+En tant que développeur, je veux que la structure prépare le français / anglais afin d'ajouter l'anglais plus tard sans refonte.
+
+Critères d'acceptation :
+- Les routes ou contenus sont compatibles i18n.
+- Les textes ne sont pas dispersés sans stratégie.
+- La décision i18n est documentée.
+
+US-10 - Préparer l'admin
+En tant que propriétaire du site, je veux que le projet prépare un espace admin afin d'ajouter l'édition de contenu plus tard.
+
+Critères d'acceptation :
+- Structure auth/admin prévue.
+- DB prête si retenue.
+- Accès admin protégé si implémenté.
+- Limites V1 documentées.
+
+
+16. User stories V1.5 / V2
+--------------------------
+- En tant qu'admin, je peux modifier les formations.
+- En tant qu'admin, je peux publier un témoignage.
+- En tant qu'admin, je peux créer un article.
+- En tant que visiteur, je peux m'inscrire à la newsletter.
+- En tant que visiteur, je peux réserver un créneau.
+- En tant que visiteur, je peux payer un atelier en ligne.
+- En tant que visiteur anglophone, je peux consulter le site en anglais.
+
+
+17. Definition of Done V1
+-------------------------
+- Toutes les pages V1 existent.
+- Le site est responsive.
+- Le formulaire de contact fonctionne ou son intégration est clairement mockée/documentée si les clés manquent.
+- Les validations serveur sont en place.
+- Les pages légales existent.
+- Le SEO de base est configuré.
+- La structure du code est modulaire.
+- Les variables d'environnement sont documentées.
+- Les tests essentiels passent.
+- Les limites V1 sont documentées.
+
+
+18. Questions restantes
+-----------------------
+Questions à poser avant design final :
+- Quel est le nom exact du formateur / activité ?
+- Quelle est la cible prioritaire ?
+- Quelles sont les offres exactes ?
+- Quel ton éditorial faut-il adopter ?
+- Dispose-t-on de photos ?
+- Dispose-t-on de témoignages ?
+
+Questions à poser avant dev complet :
+- L'admin complet est-il obligatoire en V1 ?
+- Quelle solution email utiliser ?
+- Quel analytics utiliser ?
+- Quelle solution de rendez-vous utiliser ?
+- Paiement Stripe en V1 ou plus tard ?
+- Quel hébergement cible ?
+
+
+19. Décision PM
+---------------
+Le produit doit avancer avec une V1 modulaire centrée sur :
+- crédibilité
+- présentation de l'offre
+- contact
+- SEO
+- sécurité
+- RGPD
+- préparation des futures fonctionnalités
+
+Prochaine étape BMAD recommandée :
+UX Expert.

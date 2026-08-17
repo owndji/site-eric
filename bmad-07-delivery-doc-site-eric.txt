@@ -1,0 +1,354 @@
+BMAD ETAPE 7 - DOCUMENTATION ET DELIVERY
+========================================
+
+Produit
+-------
+Site web modulaire pour formateur theatrical / coach en communication orale.
+
+
+1. Résumé du projet
+-------------------
+Ce projet consiste à créer un site web professionnel pour présenter l'activité d'un formateur theatrical spécialisé en communication orale, prise de parole en public, présence scénique et accompagnement par les outils du théâtre.
+
+La V1 doit être un site vitrine solide, en français, optimisé SEO, sécurisé, conforme RGPD, avec formulaire de contact et fondations techniques pour évoluer vers réservation, paiement, newsletter, blog, multilingue et espace administrateur.
+
+
+2. Stack cible
+--------------
+- Next.js
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma
+- Auth.js ou Better Auth
+- Service email transactionnel : Brevo, Resend ou Mailjet
+- Stripe plus tard
+
+
+3. Architecture cible
+---------------------
+Structure recommandée :
+
+/apps
+  /web
+/packages
+  /ui
+  /db
+  /auth
+  /email
+  /config
+  /security
+  /validators
+/docs
+
+Dans /apps/web/src :
+
+/app
+/components
+/features
+/content
+/lib
+/styles
+
+Features :
+- contact
+- formations
+- admin
+- legal
+- i18n
+- analytics
+- reservations
+- payments
+- newsletter
+- testimonials
+- gallery
+- method
+
+
+4. Scripts attendus
+-------------------
+Scripts recommandés :
+- dev
+- build
+- start
+- lint
+- typecheck
+- test
+- test:e2e
+- db:generate
+- db:migrate
+- db:seed
+
+
+5. Variables d'environnement
+----------------------------
+Exemple .env.example :
+
+DATABASE_URL=
+AUTH_SECRET=
+AUTH_URL=
+ADMIN_EMAIL=
+EMAIL_PROVIDER=
+EMAIL_FROM=
+EMAIL_TO=
+BREVO_API_KEY=
+RESEND_API_KEY=
+RATE_LIMIT_SECRET=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_ANALYTICS_PROVIDER=
+NEXT_PUBLIC_ENABLE_ANALYTICS=
+STRIPE_SECRET_KEY=
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+
+Notes :
+- Ne jamais committer .env.
+- Laisser Stripe vide tant que paiement non actif.
+- EMAIL_TO peut être l'adresse Gmail du formateur.
+
+
+6. Décisions techniques
+-----------------------
+- Next.js retenu pour combiner SEO, pages statiques, API, admin, DB et paiement futur.
+- Architecture modular monolith, pas microservices.
+- PostgreSQL + Prisma pour préparer admin et contenu dynamique.
+- Service email transactionnel plutôt que Gmail SMTP direct.
+- Paiement Stripe reporté V2.
+- Réservation complète reportée V2.
+- Admin complet reporté V1.5 sauf besoin explicite.
+- Multilingue préparé techniquement dès V1.
+
+
+7. Ordre de développement recommandé
+------------------------------------
+Phase 1 - Fondation
+- Initialiser projet.
+- Configurer TypeScript, Tailwind, lint.
+- Mettre en place structure modulaire.
+- Créer tokens UI.
+- Créer layout global.
+
+Phase 2 - Contenu public
+- Centraliser contenus temporaires.
+- Créer page Accueil.
+- Créer page À propos.
+- Créer page Formations / ateliers.
+- Créer page Méthode pédagogique.
+- Créer page Références / témoignages.
+- Créer page Galerie.
+- Créer page Contact statique.
+
+Phase 3 - Contact et sécurité
+- Créer validation formulaire.
+- Créer endpoint contact.
+- Ajouter honeypot.
+- Ajouter rate limiting.
+- Intégrer service email.
+- Ajouter stockage DB optionnel.
+
+Phase 4 - SEO / RGPD
+- Metadata.
+- Sitemap.
+- Robots.
+- Open Graph.
+- Schema.org.
+- Pages légales.
+- Consentement cookies si analytics.
+
+Phase 5 - Admin / DB
+- Configurer Prisma.
+- Créer modèles.
+- Créer auth admin minimale.
+- Protéger /admin.
+- Documenter limites admin V1.
+
+Phase 6 - QA / Security / Delivery
+- Lint.
+- Typecheck.
+- Build.
+- Tests contact.
+- Responsive check.
+- Security checklist.
+- Documentation finale.
+
+
+8. Checklist SEO
+----------------
+- Title unique par page.
+- Meta description unique.
+- H1 unique.
+- Sitemap.
+- Robots.
+- Open Graph.
+- Canonical.
+- Schema.org Person / ProfessionalService.
+- URLs lisibles.
+- Texte suffisant sur pages importantes.
+- Images optimisées.
+- Alt text.
+- Performance mobile.
+- Google Search Console après domaine.
+
+
+9. Checklist RGPD
+-----------------
+- Mentions légales complétées.
+- Politique de confidentialité complétée.
+- Consentement formulaire.
+- Consentement newsletter séparé.
+- Finalité des données.
+- Durée conservation.
+- Contact droits RGPD.
+- Sous-traitants listés.
+- Cookies documentés.
+- Analytics soumis au consentement si nécessaire.
+
+
+10. Checklist sécurité
+----------------------
+- Validation serveur.
+- Honeypot.
+- Rate limiting.
+- Secrets hors dépôt.
+- Auth admin protégée.
+- Cookies sécurisés.
+- Headers sécurité.
+- Pas de logs sensibles.
+- DB via Prisma.
+- Dépendances auditées.
+- HTTPS production.
+
+
+11. Checklist contenu
+---------------------
+À obtenir du client final :
+- Nom exact.
+- Statut légal.
+- SIRET si applicable.
+- Adresse légale.
+- Email de contact.
+- Zone géographique.
+- Bio courte.
+- Bio longue.
+- Parcours.
+- Formations exactes.
+- Durées et formats.
+- Tarifs si disponibles.
+- Photos.
+- Témoignages.
+- Références.
+- Réseaux sociaux.
+
+
+12. Prochaines décisions
+------------------------
+Décisions non bloquantes mais à prendre :
+- Nom de domaine.
+- Hébergement.
+- Auth.js ou Better Auth.
+- Brevo, Resend ou Mailjet.
+- Plausible, Matomo, Google Analytics ou aucun analytics au départ.
+- Calendly ou réservation interne plus tard.
+- Stripe pour paiement futur.
+- Niveau exact d'admin V1.
+
+
+13. Commande de démarrage développement
+---------------------------------------
+Quand le développement commence, utiliser le backlog dans cet ordre :
+
+1. STORY-01 Initialiser le projet
+2. STORY-02 Configurer la structure modulaire
+3. STORY-03 Créer le layout global
+4. STORY-04 Définir les tokens UI
+5. STORY-05 Créer le contenu provisoire structuré
+6. STORY-06 Page Accueil
+7. STORY-07 Page À propos
+8. STORY-08 Page Formations / ateliers
+9. STORY-09 Page Méthode pédagogique
+10. STORY-10 Page Références / témoignages
+11. STORY-11 Page Galerie
+12. STORY-12 Page Contact
+13. STORY-13 API contact sécurisée
+14. STORY-14 Pages légales
+15. STORY-15 SEO technique
+16. STORY-16 Analytics et cookies
+17. STORY-17 DB Prisma
+18. STORY-18 Auth admin minimale
+19. STORY-19 Préparer i18n
+20. STORY-20 Tests et vérification responsive
+
+
+14. Prompt de développement par story
+-------------------------------------
+Pour chaque story, utiliser ce format :
+
+Tu es Developer BMAD.
+
+Implémente la story suivante en respectant :
+- PRD
+- UX Spec
+- Architecture Spec
+- Story Backlog
+- QA/Security Checklist
+
+Règles :
+- Ne travaille que sur cette story.
+- Respecte l'architecture modulaire.
+- Ne crée pas de monolithe.
+- Ajoute les validations nécessaires.
+- Ajoute ou prépare les tests pertinents.
+- Documente les hypothèses.
+
+Story :
+[COLLER LA STORY]
+
+
+15. État final BMAD
+-------------------
+Les livrables BMAD de cadrage sont prêts :
+- Analyst Brief
+- PRD Product Manager
+- UX Specification
+- Architecture Specification
+- Story Backlog
+- QA/Security Checklist
+- Delivery Documentation
+
+Le projet est prêt à entrer en phase de développement.
+
+
+16. Mise a jour de livraison - 2026-08-15
+-----------------------------------------
+
+Etat actuel :
+- V1 publique implementee et compilable.
+- Navigation responsive et menu mobile implementes.
+- Pages Accueil, A propos, Formations, Methode, References, Galerie, Contact,
+  Mentions legales et Confidentialite disponibles.
+- Contenus provisoires centralises par langue.
+- Formulaire valide cote client et serveur avec honeypot, limite de taille,
+  verification d'origine et rate limiting.
+- Envoi email pret pour Brevo ou Resend via variables d'environnement.
+- Admin de preparation protege par Basic Auth temporaire.
+- SEO technique : metadata, Open Graph, JSON-LD WebSite, sitemap, robots et
+  manifest.
+- Headers de securite configures.
+- Visuel d'ambiance temporaire genere et documente.
+- Next.js mis a jour en 16.3.1 et audit de dependances a zero.
+
+Commandes validees :
+- npm run lint
+- npm run typecheck
+- npm run build
+
+Serveur local :
+- npm run dev
+- http://localhost:3000
+
+Suite apres reponse du client :
+- remplacer l'identite, la bio, les offres et la methode provisoires ;
+- ajouter photos, temoignages et references autorises ;
+- finaliser les pages legales ;
+- choisir domaine, hebergement et fournisseur email ;
+- decider quelles fonctions sont necessaires au lancement ;
+- definir le schema de donnees et l'authentification selon le perimetre admin.

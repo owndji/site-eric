@@ -1,0 +1,412 @@
+BMAD ETAPE 5 - STORY BACKLOG
+============================
+
+Produit
+-------
+Site web modulaire pour formateur theatrical / coach en communication orale.
+
+Base :
+- Analyst Brief
+- PM PRD
+- UX Specification
+- Architecture Specification
+
+
+1. Definition of Done globale
+-----------------------------
+Une story est terminée si :
+- Le comportement demandé est implémenté.
+- Les critères d'acceptation sont respectés.
+- Le code reste dans le bon domaine fonctionnel.
+- Les erreurs sont gérées.
+- Les validations nécessaires existent.
+- Le responsive est vérifié.
+- Les tests pertinents passent ou sont documentés.
+- La documentation est mise à jour si nécessaire.
+
+
+2. Epics V1
+-----------
+EPIC-01 - Fondation projet
+EPIC-02 - Design system et layout
+EPIC-03 - Pages publiques
+EPIC-04 - Formations / méthode / crédibilité
+EPIC-05 - Contact sécurisé
+EPIC-06 - SEO
+EPIC-07 - RGPD et légal
+EPIC-08 - Préparation admin/auth/DB
+EPIC-09 - Préparation i18n
+EPIC-10 - QA et livraison
+
+
+3. Ordre recommandé
+-------------------
+1. Fondation projet
+2. Design system et layout
+3. Contenu structuré provisoire
+4. Pages publiques principales
+5. Contact sécurisé
+6. SEO
+7. RGPD / légal
+8. Admin minimal / DB si retenu
+9. i18n technique
+10. QA / security / documentation
+
+
+4. Stories V1
+-------------
+
+STORY-01 - Initialiser le projet
+Domaine : fondation projet
+
+En tant que développeur, je veux initialiser une base Next.js TypeScript afin de démarrer le projet proprement.
+
+Critères d'acceptation :
+- Projet Next.js créé.
+- TypeScript activé.
+- Tailwind configuré.
+- Structure /apps/web et /packages préparée si monorepo.
+- Scripts dev/build/lint disponibles.
+- README initial présent.
+
+Modules probables :
+- package.json
+- apps/web
+- packages
+
+Risques :
+- Sur-complexifier le monorepo trop tôt.
+
+
+STORY-02 - Configurer la structure modulaire
+Domaine : architecture
+
+En tant que développeur, je veux créer la structure par features et packages afin d'éviter un monolithe désorganisé.
+
+Critères d'acceptation :
+- Dossiers features créés.
+- Dossiers packages créés.
+- Aliases d'import configurés.
+- Règles de structure documentées.
+
+Modules probables :
+- apps/web/src/features
+- packages/ui
+- packages/config
+- tsconfig
+
+
+STORY-03 - Créer le layout global
+Domaine : UI system
+
+En tant que visiteur, je veux une navigation claire afin d'accéder facilement aux pages principales.
+
+Critères d'acceptation :
+- Header desktop.
+- Menu mobile.
+- Footer.
+- CTA contact visible.
+- Liens légaux dans footer.
+- Responsive fonctionnel.
+
+Modules probables :
+- packages/ui
+- apps/web/src/components/layout
+
+
+STORY-04 - Définir les tokens UI
+Domaine : UI system
+
+En tant que développeur, je veux une base visuelle cohérente afin de garder une identité homogène.
+
+Critères d'acceptation :
+- Couleurs configurées.
+- Typographies choisies.
+- Styles boutons définis.
+- Composants de base créés.
+
+Modules probables :
+- tailwind.config
+- globals.css
+- packages/ui
+
+
+STORY-05 - Créer le contenu provisoire structuré
+Domaine : contenu public
+
+En tant que développeur, je veux centraliser les textes temporaires afin de pouvoir les remplacer facilement.
+
+Critères d'acceptation :
+- Contenu français centralisé.
+- Offres provisoires définies.
+- Méthode provisoire définie.
+- Témoignages placeholders non mensongers.
+- Aucun texte important dispersé sans logique.
+
+Modules probables :
+- apps/web/src/content/fr
+- apps/web/src/features/formations
+
+
+STORY-06 - Page Accueil
+Domaine : pages publiques
+
+En tant que visiteur, je veux comprendre l'activité en quelques secondes afin de décider si je continue.
+
+Critères d'acceptation :
+- Hero avec promesse claire.
+- CTA contact.
+- CTA formations.
+- Bénéfices clés.
+- Bio courte.
+- Offres mises en avant.
+- Bloc méthode.
+- CTA final.
+- SEO metadata.
+
+Modules probables :
+- apps/web/src/app/(public)/page.tsx
+- features/formations
+- features/method
+
+
+STORY-07 - Page À propos
+Domaine : pages publiques
+
+En tant que visiteur, je veux découvrir le parcours du formateur afin d'évaluer sa crédibilité.
+
+Critères d'acceptation :
+- Bio provisoire.
+- Parcours.
+- Valeurs.
+- Approche personnelle.
+- CTA contact.
+- SEO metadata.
+
+
+STORY-08 - Page Formations / ateliers
+Domaine : formations
+
+En tant que visiteur, je veux consulter les offres afin d'identifier celle qui correspond à mon besoin.
+
+Critères d'acceptation :
+- Liste d'offres provisoires.
+- Chaque offre a objectif, public, format.
+- CTA par offre.
+- FAQ courte.
+- Mention réservation future sans promettre paiement actif.
+
+
+STORY-09 - Page Méthode pédagogique
+Domaine : méthode
+
+En tant que visiteur, je veux comprendre la méthode afin de percevoir la valeur de l'approche théâtrale.
+
+Critères d'acceptation :
+- Principes pédagogiques.
+- Déroulé type.
+- Bénéfices.
+- CTA formations/contact.
+
+
+STORY-10 - Page Références / témoignages
+Domaine : testimonials
+
+En tant que visiteur, je veux être rassuré par des preuves ou contextes d'expérience.
+
+Critères d'acceptation :
+- Témoignages affichés si disponibles.
+- Alternative honnête si peu de témoignages.
+- Zone références future.
+- Pas de fausses références.
+
+
+STORY-11 - Page Galerie
+Domaine : gallery
+
+En tant que visiteur, je veux voir l'univers de travail du formateur.
+
+Critères d'acceptation :
+- Grille média.
+- Placeholders qualitatifs si médias absents.
+- Alt text.
+- État vide.
+
+
+STORY-12 - Page Contact
+Domaine : contact
+
+En tant que visiteur, je veux contacter facilement le formateur.
+
+Critères d'acceptation :
+- Formulaire complet.
+- Informations de contact.
+- Bloc rendez-vous.
+- Consentement RGPD.
+- États erreurs/succès.
+
+
+STORY-13 - API contact sécurisée
+Domaine : contact / security
+
+En tant que visiteur, je veux que ma demande soit transmise de façon fiable.
+
+Critères d'acceptation :
+- Endpoint POST contact.
+- Validation serveur Zod.
+- Honeypot.
+- Rate limiting.
+- Envoi email abstrait.
+- Stockage optionnel ContactMessage si DB active.
+- Réponse succès/erreur propre.
+
+Risques :
+- Clés email manquantes.
+- Rate limit dépendant de l'hébergement.
+
+
+STORY-14 - Pages légales
+Domaine : legal
+
+En tant que visiteur, je veux consulter mentions légales et confidentialité.
+
+Critères d'acceptation :
+- Page mentions légales.
+- Page politique confidentialité.
+- Champs à compléter clairement indiqués.
+- Liens footer.
+- Mention formulaire, analytics, newsletter future.
+
+
+STORY-15 - SEO technique
+Domaine : SEO
+
+En tant que propriétaire du site, je veux que Google puisse comprendre et indexer le site.
+
+Critères d'acceptation :
+- Metadata par page.
+- Sitemap.
+- Robots.txt.
+- Open Graph.
+- Schema.org Person/ProfessionalService.
+- Canonical.
+
+
+STORY-16 - Préparer analytics et cookies
+Domaine : analytics / RGPD
+
+En tant que propriétaire du site, je veux mesurer l'audience sans négliger le consentement.
+
+Critères d'acceptation :
+- Provider analytics désactivable.
+- Bannière cookies si nécessaire.
+- Pas d'analytics sans consentement si outil non exempté.
+- Documentation choix analytics.
+
+
+STORY-17 - Configurer DB Prisma
+Domaine : database
+
+En tant que développeur, je veux une DB prête pour admin et messages.
+
+Critères d'acceptation :
+- Prisma configuré.
+- Schema initial User, ContactMessage, Formation, Testimonial, MediaAsset, Article, NewsletterSubscriber.
+- Migrations prêtes.
+- Seed admin optionnel documenté.
+
+
+STORY-18 - Auth admin minimale
+Domaine : admin / auth
+
+En tant qu'admin, je veux accéder à une page protégée.
+
+Critères d'acceptation :
+- /admin protégé.
+- Login admin.
+- Pas d'inscription publique.
+- Session sécurisée.
+- Page admin affiche statut et prochaines fonctionnalités.
+
+
+STORY-19 - Préparer i18n
+Domaine : i18n
+
+En tant que développeur, je veux que l'anglais puisse être ajouté sans refonte.
+
+Critères d'acceptation :
+- Stratégie locale documentée.
+- Contenus FR séparés.
+- Dossiers EN prêts.
+- Pas de hardcoding massif.
+
+
+STORY-20 - Tests et vérification responsive
+Domaine : QA
+
+En tant que propriétaire du site, je veux une V1 stable.
+
+Critères d'acceptation :
+- Lint/build passent.
+- Smoke tests pages.
+- Test formulaire contact.
+- Vérification mobile.
+- Vérification SEO de base.
+
+
+5. Stories V1.5
+---------------
+STORY-21 - CRUD formations admin
+STORY-22 - CRUD témoignages admin
+STORY-23 - Gestion médias galerie
+STORY-24 - Blog simple
+STORY-25 - Collecte newsletter avec double opt-in
+STORY-26 - Intégration Calendly ou outil de rendez-vous
+STORY-27 - Première version anglaise
+
+
+6. Stories V2
+-------------
+STORY-28 - Sessions d'ateliers
+STORY-29 - Réservation interne
+STORY-30 - Paiement Stripe
+STORY-31 - Emails automatiques réservation
+STORY-32 - Dashboard admin complet
+STORY-33 - Gestion tarifs et disponibilités
+STORY-34 - Blog SEO avancé
+
+
+7. Dépendances critiques
+------------------------
+- STORY-01 avant toutes les autres.
+- STORY-02 avant pages complexes.
+- STORY-04 avant UI finale.
+- STORY-05 avant pages publiques.
+- STORY-13 dépend de choix email et éventuellement DB.
+- STORY-18 dépend de STORY-17.
+- STORY-16 dépend du choix analytics.
+
+
+8. Recommandation de lotissement
+--------------------------------
+Sprint 1 :
+- STORY-01 à STORY-05
+
+Sprint 2 :
+- STORY-06 à STORY-12
+
+Sprint 3 :
+- STORY-13 à STORY-16
+
+Sprint 4 :
+- STORY-17 à STORY-20
+
+
+9. Décision Story Manager
+-------------------------
+Le backlog V1 est prêt.
+
+Prochaine étape BMAD :
+- QA baseline
+- Security checklist
+- Delivery documentation

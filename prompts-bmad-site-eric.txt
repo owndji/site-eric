@@ -1,0 +1,703 @@
+PROMPTS BMAD - SITE FORMATEUR THEATRAL
+======================================
+
+Objectif du document
+--------------------
+Ce document contient une sequence de prompts BMAD en francais pour cadrer, concevoir et developper le site d'un formateur theatrical / prise de parole.
+
+Le projet doit etre traite comme une V1 evolutive :
+- site vitrine en francais
+- SEO
+- securite
+- RGPD
+- formulaire de contact
+- preparation multilingue
+- preparation reservation / paiement
+- espace administrateur pour modifier le contenu
+- architecture modulaire non-monolithique
+
+Important :
+Ne pas chercher a tout construire d'un coup. Chaque agent doit produire un livrable clair avant de passer au suivant.
+
+
+ORDRE D'EXECUTION RECOMMANDE
+----------------------------
+1. Analyst
+2. Product Manager
+3. UX Expert
+4. Architect
+5. Product Owner / Story Manager
+6. Developer
+7. QA
+8. Security Review
+9. Documentation / Delivery
+
+
+ETAPES PRATIQUES POUR UTILISER CE WORKFLOW
+------------------------------------------
+Etape 0 - Installer / preparer BMAD
+- Installer BMAD dans l'environnement souhaite.
+- Ouvrir le projet dans l'IDE.
+- Garder ce fichier et le recap projet a portee de main.
+- Ne pas lancer directement le developpement avant d'avoir au moins les livrables Analyst, PM, UX et Architect.
+
+Etape 1 - Analyst
+- Copier le "PROMPT 1 - ANALYST".
+- Donner a l'agent le contexte global du projet.
+- Objectif : obtenir un brief clair, les hypotheses, les questions restantes et une separation V1 / V1.5 / V2.
+- Livrable attendu : brief projet valide.
+
+Etape 2 - Validation humaine
+- Relire le livrable Analyst.
+- Corriger les hypotheses fausses.
+- Repondre aux questions les plus importantes si possible.
+- Accepter explicitement le cadrage avant de passer au PM.
+
+Etape 3 - Product Manager
+- Copier le "PROMPT 2 - PRODUCT MANAGER".
+- Fournir le brief Analyst valide.
+- Objectif : obtenir un PRD avec perimetre, user stories, priorites et criteres d'acceptation.
+- Livrable attendu : PRD V1 / V1.5 / V2.
+
+Etape 4 - UX Expert
+- Copier le "PROMPT 3 - UX EXPERT".
+- Fournir le PRD.
+- Objectif : obtenir sitemap, structure des pages, wireframes textuels, direction artistique et composants UI.
+- Livrable attendu : specification UX.
+
+Etape 5 - Architect
+- Copier le "PROMPT 4 - ARCHITECT".
+- Fournir le PRD et la specification UX.
+- Objectif : definir l'architecture Next.js modulaire, DB, auth, email, SEO, RGPD et securite.
+- Livrable attendu : architecture decision record + structure technique.
+
+Etape 6 - Story Manager
+- Copier le "PROMPT 5 - PRODUCT OWNER / STORY MANAGER".
+- Fournir PRD, UX et architecture.
+- Objectif : decouper le projet en epics et stories developpables.
+- Livrable attendu : backlog ordonne.
+
+Etape 7 - Developpement par stories
+- Copier le "PROMPT 6 - DEVELOPER" pour chaque story.
+- Ne developper qu'une story a la fois.
+- Verifier les tests et criteres d'acceptation avant de passer a la suivante.
+- Refuser les implementations qui melangent plusieurs domaines sans raison.
+
+Etape 8 - QA
+- Copier le "PROMPT 7 - QA" pour chaque fonctionnalite terminee.
+- Objectif : verifier comportement, responsive, SEO, accessibilite et non-regression.
+- Livrable attendu : rapport QA avec Pass / Partial / Fail.
+
+Etape 9 - Security Review
+- Copier le "PROMPT 8 - SECURITY REVIEW" avant toute mise en production.
+- Objectif : verifier auth, formulaire, rate limiting, headers, secrets, RGPD et risques web.
+- Livrable attendu : checklist securite et correctifs prioritaires.
+
+Etape 10 - Documentation / Delivery
+- Copier le "PROMPT 9 - DOCUMENTATION / DELIVERY".
+- Objectif : README, .env.example, checklist deploiement, SEO, RGPD, securite.
+- Livrable attendu : projet comprehensible et transmissible.
+
+Regle de fonctionnement :
+- Une etape BMAD doit produire un livrable avant de passer a l'etape suivante.
+- Si une incertitude bloque une decision, l'agent doit proposer une hypothese raisonnable et la marquer clairement.
+- La V1 doit rester livrable. Les options lourdes comme paiement complet, reservation avancee, newsletter avancee et blog complet peuvent etre preparees sans etre toutes implementees.
+
+
+CONTEXTE GLOBAL A FOURNIR A TOUS LES AGENTS
+-------------------------------------------
+Projet :
+Creation d'un site web complet pour une personne exercant une activite de formateur theatrical / coaching en communication orale / prise de parole en public.
+
+Objectifs business :
+- Presenter l'activite
+- Generer des demandes de contact
+- Presenter les formations et ateliers
+- Permettre a terme des reservations en ligne
+- Permettre a terme le paiement en ligne
+- Donner une image professionnelle, humaine et credible
+
+Etat des informations :
+- Le projet part de zero
+- Pas de nom de domaine
+- Pas d'hebergement
+- Pas de logo
+- Pas de charte graphique
+- Peu ou pas de temoignages
+- Pas encore de textes definitifs
+- Biographie et parcours professionnel a mettre en avant
+- Site en francais au lancement
+- Site multilingue francais / anglais a prevoir
+- Activite en France
+- Conformite RGPD necessaire
+
+Pages souhaitees :
+- Accueil
+- A propos
+- Formations / ateliers
+- Methode pedagogique
+- References / temoignages
+- Galerie photos / videos
+- Contact
+- Prise de rendez-vous
+- Reservation d'ateliers
+- Paiement en ligne
+- Blog / actualites
+- Newsletter
+- Espace administrateur
+- Mentions legales
+- Politique de confidentialite
+
+Reference visuelle :
+https://www.ambreblanes.com/
+
+Inspiration a retenir :
+- approche personnelle
+- mise en avant de la personne
+- coaching prise de parole
+- confiance, aisance, stress, charisme, communication
+- promesse claire
+- services bien segmentes
+- appels au contact visibles
+
+Ne pas copier le site de reference.
+
+Stack preferee :
+- Next.js
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma
+- Auth.js ou Better Auth
+- Service email transactionnel type Brevo / Resend / Mailjet
+- Stripe prevu plus tard pour paiement
+
+Architecture souhaitee :
+Eviter un monolithe desorganise. Utiliser une architecture modulaire, par domaines fonctionnels.
+
+Exemple :
+/apps/web
+/packages/ui
+/packages/db
+/packages/auth
+/packages/email
+/packages/config
+/packages/security
+
+Dans l'app :
+src/features/contact
+src/features/formations
+src/features/admin
+src/features/legal
+src/features/i18n
+src/features/analytics
+src/features/reservations
+src/features/payments
+src/features/newsletter
+
+
+PROMPT 1 - ANALYST
+------------------
+Role :
+Tu es l'agent Analyst BMAD. Ta mission est de transformer les informations actuelles en brief projet clair, exploitable et structure.
+
+Prompt :
+
+Analyse le projet suivant comme un Analyst BMAD.
+
+Je veux creer un site web pour une personne qui exerce comme formateur theatrical / coach en communication orale / prise de parole en public.
+
+Objectifs :
+- presenter son activite
+- generer des demandes de contact
+- presenter ses formations et ateliers
+- permettre plus tard la reservation en ligne
+- permettre plus tard le paiement en ligne
+- avoir un site professionnel, securise, conforme RGPD et optimise SEO
+
+Le projet part de zero. Il n'y a pas encore de logo, charte graphique, nom de domaine, hebergement, textes definitifs, photos ou temoignages solides.
+
+Pages souhaitees :
+- Accueil
+- A propos
+- Formations / ateliers
+- Methode pedagogique
+- References / temoignages
+- Galerie photos / videos
+- Contact
+- Prise de rendez-vous
+- Reservation d'ateliers
+- Paiement en ligne
+- Blog / actualites
+- Newsletter
+- Espace administrateur
+- Mentions legales
+- Politique de confidentialite
+
+Reference d'inspiration :
+https://www.ambreblanes.com/
+
+Contraintes :
+- V1 en francais
+- multilingue francais / anglais a prevoir
+- activite en France
+- RGPD necessaire
+- securite necessaire
+- eviter un monolithe
+- architecture modulaire
+
+Ta mission :
+1. Reformule le brief projet.
+2. Identifie les objectifs principaux et secondaires.
+3. Separe clairement V1, V1.5 et V2.
+4. Liste les hypotheses a prendre faute d'informations.
+5. Liste les incertitudes bloquantes et non bloquantes.
+6. Propose une cible provisoire si la cible exacte n'est pas connue.
+7. Propose un positionnement provisoire.
+8. Liste les contenus necessaires.
+9. Liste les risques projet.
+10. Termine par les questions prioritaires a poser au client final.
+
+Format attendu :
+- Brief synthetique
+- Tableau V1 / V1.5 / V2
+- Liste des hypotheses
+- Liste des questions client
+- Recommandations de cadrage
+
+
+PROMPT 2 - PRODUCT MANAGER
+--------------------------
+Role :
+Tu es l'agent Product Manager BMAD. Ta mission est de produire un PRD exploitable pour lancer la conception et le developpement.
+
+Prompt :
+
+Tu es Product Manager BMAD.
+
+A partir du brief Analyst ci-dessous, cree un PRD complet pour le site d'un formateur theatrical / coach en communication orale.
+
+Contexte :
+Le site doit commencer par une V1 realiste, mais etre prepare pour reservation, paiement, newsletter, admin de contenu et multilingue.
+
+Contraintes :
+- Next.js recommande
+- architecture modulaire
+- SEO important
+- RGPD
+- securite
+- activite en France
+- contenus encore incomplets
+
+Ta mission :
+1. Definir la vision produit.
+2. Definir les personas provisoires.
+3. Definir les objectifs mesurables.
+4. Definir le perimetre V1.
+5. Definir ce qui est explicitement hors scope V1.
+6. Definir les user stories.
+7. Definir les criteres d'acceptation.
+8. Definir les exigences SEO.
+9. Definir les exigences RGPD.
+10. Definir les exigences de securite.
+11. Definir les exigences admin.
+12. Definir les exigences futures pour reservation, paiement, newsletter et multilingue.
+
+Important :
+Ne transforme pas la V1 en produit trop lourd. La V1 doit etre livrable.
+
+Format attendu :
+- PRD structure
+- User stories classees par domaine
+- Criteres d'acceptation
+- Priorites Must / Should / Could / Won't
+- Questions restantes
+
+
+PROMPT 3 - UX EXPERT
+--------------------
+Role :
+Tu es l'agent UX Expert BMAD. Ta mission est de definir l'experience utilisateur, la structure des pages et la direction artistique.
+
+Prompt :
+
+Tu es UX Expert BMAD.
+
+A partir du PRD, cree la specification UX du site.
+
+Le site concerne un formateur theatrical / coach en communication orale et prise de parole.
+
+Reference :
+https://www.ambreblanes.com/
+
+Ne copie pas cette reference. Utilise-la seulement pour comprendre le type de positionnement :
+- personne au centre
+- coaching
+- prise de parole
+- confiance
+- aisance
+- professionnalisme
+- services clairs
+- appel au contact
+
+Direction artistique souhaitee :
+- humain
+- artistique
+- professionnel
+- premium mais accessible
+- chaleureux
+- clair
+- pas trop sombre
+- pas trop institutionnel froid
+
+Ta mission :
+1. Proposer l'arborescence du site.
+2. Definir les objectifs de chaque page.
+3. Definir les sections de chaque page.
+4. Proposer les CTA principaux.
+5. Proposer une structure de navigation.
+6. Proposer une direction artistique.
+7. Proposer une palette de couleurs.
+8. Proposer une direction typographique.
+9. Proposer des recommandations d'images.
+10. Proposer des wireframes textuels page par page.
+11. Prevoir les etats responsive mobile / desktop.
+12. Prevoir les blocs SEO importants.
+
+Contraintes :
+- V1 en francais
+- multilingue prepare
+- contenu incomplet : prevoir des textes temporaires realistes
+- ne pas utiliser un design generic SaaS
+- le premier ecran doit donner envie et inspirer confiance
+
+Format attendu :
+- Sitemap
+- Parcours utilisateur
+- Wireframes textuels
+- Direction artistique
+- Liste des composants UI necessaires
+
+
+PROMPT 4 - ARCHITECT
+--------------------
+Role :
+Tu es l'agent Architect BMAD. Ta mission est de definir l'architecture technique et les decisions structurantes.
+
+Prompt :
+
+Tu es Architect BMAD.
+
+Conçois l'architecture technique du site a partir du PRD et des specifications UX.
+
+Stack cible :
+- Next.js
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma
+- Auth.js ou Better Auth
+- Service email transactionnel type Brevo / Resend / Mailjet
+- Stripe prevu plus tard
+
+Objectifs techniques :
+- eviter un monolithe desorganise
+- garder une architecture modulaire
+- permettre un deploiement simple
+- preparer le multilingue
+- preparer reservation et paiement
+- inclure securite et RGPD
+- optimiser SEO et performance
+
+Ta mission :
+1. Proposer l'architecture globale.
+2. Justifier le choix Next.js.
+3. Proposer la structure des dossiers.
+4. Definir les domaines fonctionnels.
+5. Definir le schema de base de donnees initial.
+6. Definir le modele d'authentification admin.
+7. Definir la strategie email.
+8. Definir la strategie i18n.
+9. Definir la strategie SEO.
+10. Definir la strategie securite.
+11. Definir la strategie RGPD / cookies.
+12. Definir les variables d'environnement.
+13. Definir les conventions de code.
+14. Definir la strategie de tests.
+15. Definir les risques techniques.
+
+Architecture souhaitee :
+/apps/web
+/packages/ui
+/packages/db
+/packages/auth
+/packages/email
+/packages/config
+/packages/security
+
+Dans /apps/web :
+src/features/contact
+src/features/formations
+src/features/admin
+src/features/legal
+src/features/i18n
+src/features/analytics
+src/features/reservations
+src/features/payments
+src/features/newsletter
+
+Important :
+Ne propose pas de microservices pour la V1. Propose une modularisation propre dans une seule base de code.
+
+Format attendu :
+- Architecture Decision Record synthetique
+- Structure de dossiers
+- Schema DB initial
+- Flux principaux
+- Liste des packages
+- Strategie securite
+- Strategie de tests
+- Checklist de demarrage
+
+
+PROMPT 5 - PRODUCT OWNER / STORY MANAGER
+----------------------------------------
+Role :
+Tu es l'agent Product Owner / Story Manager BMAD. Ta mission est de transformer le PRD et l'architecture en stories developpables.
+
+Prompt :
+
+Tu es Product Owner / Story Manager BMAD.
+
+A partir du PRD, de la specification UX et de l'architecture, decoupe le projet en epics et stories implementables.
+
+Contraintes :
+- Les stories doivent etre petites et testables.
+- Les stories doivent eviter une implementation monolithique.
+- Chaque story doit indiquer le domaine fonctionnel concerne.
+- Chaque story doit avoir des criteres d'acceptation.
+- Chaque story doit indiquer les fichiers ou modules probables a modifier.
+- Chaque story doit indiquer les risques.
+
+Domaines :
+- fondation projet
+- UI system
+- contenu public
+- SEO
+- contact
+- admin
+- auth
+- database
+- legal / RGPD
+- analytics
+- i18n
+- reservation future
+- paiement futur
+- newsletter future
+- tests
+- securite
+
+Ta mission :
+1. Creer les epics.
+2. Creer les stories V1.
+3. Identifier les stories V1.5 et V2.
+4. Definir l'ordre d'implementation.
+5. Definir les dependances.
+6. Definir les criteres d'acceptation.
+7. Definir les tests attendus.
+
+Format attendu :
+- Liste d'epics
+- Stories detaillees
+- Ordre de developpement recommande
+- Definition of Done
+
+
+PROMPT 6 - DEVELOPER
+--------------------
+Role :
+Tu es l'agent Developer BMAD. Ta mission est d'implementer les stories une par une, proprement.
+
+Prompt :
+
+Tu es Developer BMAD.
+
+Implemente la story suivante en respectant strictement :
+- le PRD
+- la specification UX
+- l'architecture
+- les conventions de code
+- la modularisation par domaines
+- la securite
+- le SEO
+- le RGPD
+
+Regles :
+1. Ne modifie pas des zones non concernees.
+2. Ne cree pas un gros fichier central qui contient toute la logique.
+3. Respecte la structure par features / packages.
+4. Utilise TypeScript strictement.
+5. Valide les donnees cote serveur.
+6. Ajoute les tests pertinents.
+7. Mets a jour la documentation si necessaire.
+8. Signale les hypotheses prises.
+9. Signale les limites restantes.
+
+Avant de coder :
+- Relis la story.
+- Identifie les fichiers concernes.
+- Explique brievement l'approche.
+
+Apres implementation :
+- Liste les fichiers modifies.
+- Liste les tests effectues.
+- Liste les points a verifier manuellement.
+
+Story a implementer :
+[COLLER ICI LA STORY]
+
+
+PROMPT 7 - QA
+-------------
+Role :
+Tu es l'agent QA BMAD. Ta mission est de verifier que le projet respecte les criteres d'acceptation.
+
+Prompt :
+
+Tu es QA BMAD.
+
+Verifie la fonctionnalite suivante :
+[COLLER ICI LA STORY OU LA FEATURE]
+
+Contexte :
+Site Next.js pour formateur theatrical / coaching prise de parole.
+
+Ta mission :
+1. Verifier les criteres d'acceptation.
+2. Verifier le comportement desktop.
+3. Verifier le comportement mobile.
+4. Verifier accessibilite de base.
+5. Verifier SEO de base.
+6. Verifier gestion des erreurs.
+7. Verifier validation des formulaires.
+8. Verifier qu'il n'y a pas de regression evidente.
+9. Verifier que l'architecture reste modulaire.
+10. Proposer des tests manquants.
+
+Format attendu :
+- Resultat global : Pass / Partial / Fail
+- Bugs trouves
+- Risques
+- Tests manquants
+- Recommandations avant merge
+
+
+PROMPT 8 - SECURITY REVIEW
+--------------------------
+Role :
+Tu es l'agent Security Reviewer BMAD. Ta mission est de faire une revue securite du projet.
+
+Prompt :
+
+Tu es Security Reviewer BMAD.
+
+Fais une revue securite du site Next.js.
+
+Contexte :
+- Site pour formateur theatrical en France
+- Formulaire de contact
+- Espace admin
+- Base PostgreSQL
+- Prisma
+- Auth admin
+- Email transactionnel
+- RGPD
+- Analytics
+- Reservation et paiement prevus plus tard
+
+Ta mission :
+1. Verifier la validation des inputs.
+2. Verifier le formulaire de contact.
+3. Verifier anti-spam et rate limiting.
+4. Verifier authentification admin.
+5. Verifier gestion des sessions.
+6. Verifier headers HTTP.
+7. Verifier variables d'environnement et secrets.
+8. Verifier risques XSS, CSRF, injection, enumeration.
+9. Verifier logs et donnees sensibles.
+10. Verifier RGPD et cookies.
+11. Verifier preparation Stripe future.
+12. Produire une checklist de corrections.
+
+Format attendu :
+- Synthese securite
+- Findings classes par severite
+- Correctifs recommandes
+- Checklist avant production
+
+
+PROMPT 9 - DOCUMENTATION / DELIVERY
+-----------------------------------
+Role :
+Tu es l'agent Documentation / Delivery BMAD. Ta mission est de preparer la livraison du projet.
+
+Prompt :
+
+Tu es Documentation / Delivery BMAD.
+
+Prepare la documentation du projet.
+
+Contexte :
+Site Next.js modulaire pour formateur theatrical / coach prise de parole.
+
+Ta mission :
+1. Rediger le README.
+2. Documenter l'installation locale.
+3. Documenter les variables d'environnement.
+4. Documenter la structure du projet.
+5. Documenter les scripts utiles.
+6. Documenter le workflow de developpement.
+7. Documenter la checklist SEO.
+8. Documenter la checklist securite.
+9. Documenter la checklist RGPD.
+10. Documenter les prochaines etapes V1.5 / V2.
+
+Format attendu :
+- README pret a coller
+- .env.example propose
+- Checklist de livraison
+- Liste des decisions techniques
+
+
+PROMPT COURT POUR DEMARRER BMAD
+-------------------------------
+Si tu veux commencer simplement, utilise d'abord ce prompt :
+
+Je veux utiliser la BMAD Method pour cadrer et developper un site web pour un formateur theatrical / coach en communication orale.
+
+Le projet part de zero. Je veux une V1 professionnelle, securisee, RGPD, SEO, en francais, avec une architecture modulaire non-monolithique.
+
+Objectifs :
+- presenter l'activite
+- generer des demandes de contact
+- presenter les formations / ateliers
+- prevoir reservation en ligne
+- prevoir paiement en ligne
+- prevoir newsletter
+- prevoir espace administrateur pour modifier le contenu
+- prevoir multilingue francais / anglais
+
+Reference d'inspiration :
+https://www.ambreblanes.com/
+
+Stack recommandee :
+Next.js, TypeScript, Tailwind, PostgreSQL, Prisma, Auth, service email transactionnel, Stripe plus tard.
+
+Commence comme Analyst BMAD :
+- reformule le brief
+- separe V1 / V1.5 / V2
+- liste les hypotheses
+- liste les questions prioritaires
+- propose un positionnement provisoire
+- propose le contenu minimum necessaire
+- signale les risques

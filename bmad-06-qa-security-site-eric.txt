@@ -1,0 +1,343 @@
+BMAD ETAPE 6 - QA ET SECURITY REVIEW
+====================================
+
+Produit
+-------
+Site web modulaire pour formateur theatrical / coach en communication orale.
+
+
+PARTIE A - QA CHECKLIST
+=======================
+
+1. Objectif QA
+--------------
+Vérifier que la V1 est stable, lisible, responsive, accessible, indexable et conforme aux critères d'acceptation du PRD.
+
+
+2. Pages à vérifier
+-------------------
+- Accueil
+- À propos
+- Formations / ateliers
+- Méthode pédagogique
+- Références / témoignages
+- Galerie
+- Contact
+- Mentions légales
+- Politique de confidentialité
+- Admin si activé
+
+
+3. Vérifications globales
+-------------------------
+- Le site se charge sans erreur console critique.
+- Le menu desktop fonctionne.
+- Le menu mobile fonctionne.
+- Les liens internes sont valides.
+- Le footer contient les liens légaux.
+- Le CTA principal mène vers contact ou rendez-vous.
+- Le design est cohérent sur toutes les pages.
+- Le texte ne déborde pas sur mobile.
+- Aucun contenu placeholder ne semble mensonger.
+- Les états vides sont honnêtes.
+
+
+4. Vérifications responsive
+---------------------------
+Breakpoints recommandés :
+- 360px mobile étroit
+- 390px mobile courant
+- 768px tablette
+- 1024px laptop
+- 1440px desktop
+
+À vérifier :
+- Pas de chevauchement texte/image.
+- Boutons cliquables.
+- Menu mobile utilisable.
+- Formulaire lisible.
+- Cartes empilées correctement.
+- Hero lisible.
+- Images cadrées correctement.
+
+
+5. Vérifications accessibilité de base
+--------------------------------------
+- Un seul H1 par page.
+- Hiérarchie H2/H3 logique.
+- Contraste texte/fond suffisant.
+- Champs formulaire avec labels.
+- Boutons avec texte clair.
+- Navigation clavier possible.
+- Focus visible.
+- Images avec alt pertinent.
+- Les erreurs formulaire sont lisibles.
+
+
+6. Vérifications formulaire contact
+-----------------------------------
+Cas à tester :
+- Soumission valide.
+- Nom manquant.
+- Email manquant.
+- Email invalide.
+- Message trop court.
+- Consentement RGPD non coché.
+- Champ honeypot rempli.
+- Soumissions répétées rapides.
+- Erreur service email.
+- Erreur serveur.
+
+Attendus :
+- Message succès clair.
+- Erreurs par champ.
+- Pas de crash.
+- Pas de données sensibles exposées.
+- Rate limit actif.
+
+
+7. Vérifications SEO
+--------------------
+- Title unique par page.
+- Meta description par page.
+- H1 unique.
+- URLs lisibles.
+- Sitemap présent.
+- Robots.txt présent.
+- Open Graph présent.
+- Données structurées valides.
+- Pages importantes non bloquées.
+- Temps de chargement correct.
+
+
+8. Vérifications admin
+----------------------
+Si admin V1 actif :
+- /admin inaccessible sans login.
+- Login fonctionne.
+- Logout fonctionne.
+- Session sécurisée.
+- Accès refusé proprement.
+- Pas d'inscription publique.
+- Pas de fuite d'information.
+
+
+9. Vérifications contenu
+------------------------
+- Promesse claire sur accueil.
+- Bio visible.
+- Formations compréhensibles.
+- Méthode différenciante.
+- Contact facile.
+- Mentions placeholders légaux clairement indiqués si infos manquantes.
+- Pas de fausses références.
+
+
+10. Résultat QA attendu
+-----------------------
+Pour chaque story :
+- Pass
+- Partial
+- Fail
+
+Un bug doit contenir :
+- page
+- comportement observé
+- comportement attendu
+- sévérité
+- reproduction
+
+
+PARTIE B - SECURITY REVIEW
+==========================
+
+1. Objectif sécurité
+--------------------
+Vérifier que la V1 ne crée pas de risque évident sur les données personnelles, le formulaire, l'admin, les secrets ou les futures intégrations.
+
+
+2. Entrées utilisateur
+----------------------
+À vérifier :
+- Validation serveur avec Zod ou équivalent.
+- Limites de taille.
+- Types contrôlés.
+- Champs inattendus ignorés.
+- Messages d'erreur non bavards.
+- Pas de HTML non filtré.
+
+
+3. Formulaire contact
+---------------------
+Mesures obligatoires :
+- Honeypot.
+- Rate limiting.
+- Validation email.
+- Consentement RGPD.
+- Protection contre spam.
+- Logs minimisés.
+- Email envoyé via service transactionnel.
+- Pas d'utilisation directe de Gmail SMTP en dur.
+
+
+4. Auth admin
+-------------
+À vérifier :
+- Mot de passe hashé si credentials.
+- Session HttpOnly.
+- Cookie Secure en production.
+- SameSite configuré.
+- Secret auth fort.
+- Pas d'inscription publique.
+- Pas de route admin accessible sans auth.
+- Pas d'erreur qui révèle si un email existe.
+
+
+5. Base de données
+------------------
+À vérifier :
+- DATABASE_URL non exposée.
+- Prisma utilisé correctement.
+- Pas de requêtes SQL concaténées.
+- Migrations versionnées.
+- Données personnelles minimisées.
+- Suppression ou purge future des messages prévue.
+
+
+6. Headers sécurité
+-------------------
+Recommandés :
+- Content-Security-Policy
+- X-Content-Type-Options: nosniff
+- Referrer-Policy
+- Permissions-Policy
+- frame-ancestors via CSP
+- Strict-Transport-Security en production HTTPS
+
+
+7. Secrets
+----------
+À vérifier :
+- Aucun secret dans le dépôt.
+- .env ignoré par git.
+- .env.example sans valeurs sensibles.
+- Clés email non exposées côté client.
+- Clés Stripe futures séparées public/secret.
+
+
+8. RGPD
+-------
+À vérifier :
+- Consentement formulaire.
+- Politique de confidentialité.
+- Mentions légales.
+- Finalité du traitement.
+- Contact pour droits RGPD.
+- Durée de conservation à compléter.
+- Sous-traitants listés.
+- Newsletter avec consentement séparé.
+- Analytics soumis au bon régime cookies.
+
+
+9. Analytics / cookies
+----------------------
+Option recommandée :
+- Plausible ou Matomo privacy-friendly.
+
+Si Google Analytics :
+- Bannière cookies nécessaire.
+- Consentement avant chargement.
+- Documentation dans politique de confidentialité.
+
+
+10. Paiement futur
+------------------
+À ne pas faire en V1 :
+- Ne pas stocker de données carte.
+- Ne pas simuler un paiement réel.
+- Ne pas intégrer Stripe sans offres/tarifs/CGV.
+
+À préparer :
+- Module payments séparé.
+- Variables Stripe futures.
+- Modèle conceptuel Order/Payment futur.
+
+
+11. Sévérités
+-------------
+Critical :
+- Admin accessible sans auth.
+- Secret exposé.
+- Injection exploitable.
+- Données personnelles publiques.
+
+High :
+- Formulaire sans rate limit.
+- Auth faible.
+- Cookies non sécurisés.
+- RGPD absent.
+
+Medium :
+- CSP absente.
+- Messages d'erreur trop détaillés.
+- Logs trop bavards.
+
+Low :
+- Documentation incomplète.
+- Améliorations headers secondaires.
+
+
+12. Checklist avant production
+------------------------------
+- Build OK.
+- Tests OK.
+- Variables env configurées.
+- Domaine HTTPS.
+- Email transactionnel testé.
+- Contact form testé.
+- Admin testé.
+- Pages légales complétées.
+- Analytics configuré avec consentement si nécessaire.
+- Sitemap envoyé à Google Search Console.
+- Aucun placeholder juridique critique.
+- Audit dépendances effectué.
+
+
+Décision QA/Security
+--------------------
+La V1 peut être construite si les contrôles ci-dessus sont intégrés au workflow de développement.
+
+Prochaine étape :
+Documentation / Delivery.
+
+
+MISE A JOUR QA - 2026-08-15
+--------------------------
+
+Controles effectues :
+- npm run lint : OK.
+- npm run typecheck : OK.
+- npm run build : OK avec Next.js 16.3.1.
+- npm install / audit : 0 vulnerabilite connue apres mise a jour.
+- Toutes les pages publiques, sitemap, robots et manifest : HTTP 200.
+- API contact valide en mode apercu : HTTP 202.
+- Donnees de contact invalides : HTTP 400.
+- Origine etrangere : HTTP 403.
+- Honeypot : reponse neutre HTTP 202 sans envoi.
+- Rate limit : cinq demandes acceptees, sixieme bloquee en HTTP 429.
+- Admin sans identifiants : HTTP 401.
+- Headers verifies : nosniff, DENY pour les frames, referrer policy,
+  permissions policy, COOP et CSP restrictive sur les usages sensibles.
+
+Limite de verification :
+- Le navigateur integre a refuse localhost selon sa politique de securite.
+- La verification visuelle automatisee desktop/mobile reste donc a refaire dans
+  un navigateur autorisant l'application locale.
+
+Points bloquants avant production :
+- Contenus et identite du client.
+- Mentions legales completes.
+- Choix du domaine et de l'hebergement HTTPS.
+- Configuration et test reel Brevo ou Resend.
+- Remplacement du visuel temporaire par des medias autorises.
+- Remplacement de la Basic Auth avant activation d'un vrai back-office.

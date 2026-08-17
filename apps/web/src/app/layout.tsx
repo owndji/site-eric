@@ -1,0 +1,89 @@
+import type { Metadata, Viewport } from "next";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { siteContent } from "@/content/fr/site";
+import "./globals.css";
+
+function getSiteUrl() {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
+export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
+  title: {
+    default: "Formation théâtre et prise de parole",
+    template: "%s | Formation théâtre et prise de parole"
+  },
+  description:
+    "Accompagnement en communication orale, prise de parole en public et présence scénique par les outils du théâtre.",
+  applicationName: siteContent.brandName,
+  category: "education",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: siteContent.brandName,
+    title: "Formation théâtre et prise de parole",
+    description:
+      "Communication orale, présence et confiance par les outils du théâtre.",
+    images: [
+      {
+        url: "/images/hero-atelier-temporaire.png",
+        width: 1536,
+        height: 1024,
+        alt: "Atelier collectif de prise de parole"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Formation théâtre et prise de parole",
+    description: "Communication orale, présence et confiance par les outils du théâtre.",
+    images: ["/images/hero-atelier-temporaire.png"]
+  },
+  robots: {
+    index: true,
+    follow: true
+  }
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FCFAF6",
+  colorScheme: "light"
+};
+
+export default function RootLayout({
+  children
+}: Readonly<{ children: React.ReactNode }>) {
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteContent.brandName,
+    url: getSiteUrl().toString(),
+    inLanguage: "fr-FR",
+    description: "Formation théâtre, communication orale et prise de parole en public."
+  };
+
+  return (
+    <html lang="fr">
+      <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <a
+          href="#contenu-principal"
+          className="focus-ring fixed left-3 top-3 z-50 -translate-y-24 bg-warm px-4 py-3 font-semibold shadow-lg focus:translate-y-0"
+        >
+          Aller au contenu
+        </a>
+        <Header />
+        <main id="contenu-principal">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

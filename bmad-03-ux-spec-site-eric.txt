@@ -1,0 +1,492 @@
+BMAD ETAPE 3 - UX SPECIFICATION
+===============================
+
+Produit
+-------
+Site web pour formateur theatrical / coach en communication orale et prise de parole.
+
+Base :
+- bmad-01-analyst-brief-site-eric.txt
+- bmad-02-pm-prd-site-eric.txt
+
+
+1. Objectif UX
+--------------
+Créer une expérience claire, humaine et professionnelle qui donne envie de rencontrer le formateur.
+
+Le site doit rapidement répondre à quatre questions :
+- Qui est cette personne ?
+- Qu'est-ce qu'elle propose ?
+- Pourquoi son approche par le théâtre est utile ?
+- Comment la contacter ou prendre rendez-vous ?
+
+
+2. Direction artistique
+-----------------------
+Style recommandé :
+- Humain
+- Artistique
+- Professionnel
+- Chaleureux
+- Premium mais accessible
+- Clair et respirant
+- Ancré dans la voix, le corps, la scène et la relation
+
+À éviter :
+- Site trop sombre ou dramatique
+- Design SaaS générique
+- Trop de blocs marketing impersonnels
+- Copie du site de référence
+- Effets visuels inutiles qui nuisent à la lisibilité
+
+Palette provisoire :
+- Ivoire : #F8F3EA
+- Blanc chaud : #FFFDF8
+- Anthracite doux : #23201D
+- Bordeaux profond : #6F1D2D
+- Terracotta : #B45A3C
+- Cuivre doux : #C88A5A
+- Vert sauge très discret : #7B8B75
+
+Usage :
+- Fond principal clair et chaleureux.
+- Anthracite pour les textes.
+- Bordeaux pour les titres forts et CTA principaux.
+- Terracotta/cuivre pour accents, pictos, surlignages.
+- Vert sauge pour respirations et éléments secondaires.
+
+Typographies recommandées :
+- Titres : serif expressive, élégante, lisible.
+- Textes : sans-serif sobre et très lisible.
+
+Exemples d'intention typographique :
+- Titres avec présence, sans excès théâtral.
+- Paragraphes confortables, espacés, faciles à lire.
+- CTA courts, francs, orientés action.
+
+
+3. Ton éditorial
+----------------
+Ton recommandé :
+- Direct
+- Chaleureux
+- Confiant
+- Pédagogique
+- Incarné
+- Non prétentieux
+
+Champs lexicaux :
+- voix
+- présence
+- confiance
+- justesse
+- corps
+- écoute
+- aisance
+- clarté
+- scène
+- relation
+- collectif
+- progression
+
+Promesse provisoire :
+"Prendre la parole avec justesse, présence et confiance."
+
+
+4. Sitemap V1
+-------------
+- /
+- /a-propos
+- /formations-ateliers
+- /methode-pedagogique
+- /references-temoignages
+- /galerie
+- /contact
+- /mentions-legales
+- /politique-confidentialite
+
+Routes futures :
+- /blog
+- /blog/[slug]
+- /reservation
+- /admin
+- /admin/formations
+- /admin/temoignages
+- /admin/articles
+- /en
+
+
+5. Navigation
+-------------
+Navigation desktop :
+- Logo / nom
+- Accueil
+- À propos
+- Formations
+- Méthode
+- Témoignages
+- Galerie
+- Contact
+- CTA : Prendre rendez-vous
+
+Navigation mobile :
+- Logo / nom
+- Bouton menu
+- Liens empilés
+- CTA visible dans le menu
+
+Footer :
+- Rappel activité
+- Contact
+- Navigation secondaire
+- Mentions légales
+- Politique de confidentialité
+- Réseaux sociaux si disponibles
+
+
+6. Parcours utilisateurs
+------------------------
+
+Parcours principal - demande de contact :
+1. Arrivée sur l'accueil.
+2. Compréhension de la promesse.
+3. Lecture rapide des bénéfices.
+4. Consultation formations ou méthode.
+5. Consultation bio / crédibilité.
+6. Contact via formulaire.
+
+Parcours responsable formation :
+1. Arrivée sur accueil ou formations.
+2. Recherche d'ateliers pour groupe / entreprise.
+3. Vérification méthode et références.
+4. Contact pour devis ou rendez-vous.
+
+Parcours particulier :
+1. Arrivée via SEO "prise de parole en public".
+2. Lecture formation / méthode.
+3. Vérification de l'approche humaine.
+4. Demande de rendez-vous.
+
+
+7. Wireframe - Accueil
+----------------------
+Objectif :
+Présenter la promesse, la personne, les bénéfices et pousser vers contact/formations.
+
+Sections :
+1. Hero immersif
+   - Grande image ou fond photo lié au théâtre / prise de parole.
+   - Titre : "Prendre la parole avec justesse, présence et confiance"
+   - Texte court : accompagnement par les outils du théâtre.
+   - CTA principal : "Prendre contact"
+   - CTA secondaire : "Découvrir les ateliers"
+
+2. Bénéfices clés
+   - Gagner en aisance
+   - Structurer sa parole
+   - Gérer le stress
+   - Développer sa présence
+
+3. Présentation courte du formateur
+   - Photo portrait si disponible.
+   - Bio courte.
+   - Lien vers À propos.
+
+4. Formations / ateliers mis en avant
+   - 3 cartes maximum.
+   - Prise de parole
+   - Communication orale professionnelle
+   - Atelier théâtre et présence
+
+5. Méthode pédagogique
+   - Quelques principes : corps, voix, écoute, improvisation, pratique.
+   - Lien vers page méthode.
+
+6. Preuve / réassurance
+   - Témoignage si disponible.
+   - Sinon : types de publics accompagnés.
+
+7. CTA final
+   - "Parlons de votre besoin"
+   - Formulaire ou lien contact.
+
+
+8. Wireframe - À propos
+-----------------------
+Objectif :
+Créer la confiance autour de la personne.
+
+Sections :
+1. Hero page
+   - Titre : "Un accompagnement ancré dans le théâtre et la transmission"
+   - Photo portrait ou scène.
+
+2. Bio narrative
+   - Parcours.
+   - Expérience théâtrale.
+   - Expérience pédagogique.
+
+3. Valeurs
+   - Écoute
+   - Exigence
+   - Bienveillance
+   - Présence
+
+4. Parcours / repères
+   - Frise ou liste chronologique.
+
+5. Approche personnelle
+   - Pourquoi le théâtre aide à mieux communiquer.
+
+6. CTA
+   - "Échanger sur votre objectif"
+
+
+9. Wireframe - Formations / Ateliers
+------------------------------------
+Objectif :
+Présenter les offres même si elles sont provisoires.
+
+Sections :
+1. Hero page
+   - Titre : "Formations et ateliers pour libérer la parole"
+   - Texte court.
+
+2. Filtres ou catégories futures
+   - Particuliers
+   - Professionnels
+   - Entreprises
+   - Étudiants
+
+3. Cartes offres
+   Offre 1 : Prise de parole en public
+   Offre 2 : Communication orale professionnelle
+   Offre 3 : Présence scénique et confiance
+   Offre 4 : Atelier collectif par le théâtre
+
+4. Détail d'une offre type
+   - Objectif
+   - Public
+   - Format
+   - Durée
+   - Modalités
+   - CTA
+
+5. Bloc réservation future
+   - "La réservation en ligne arrive bientôt."
+   - CTA actuel : demander un créneau.
+
+6. FAQ courte
+   - Présentiel ou distanciel ?
+   - Individuel ou groupe ?
+   - Faut-il avoir fait du théâtre ?
+
+
+10. Wireframe - Méthode pédagogique
+-----------------------------------
+Objectif :
+Différencier l'approche.
+
+Sections :
+1. Hero page
+   - Titre : "Une pédagogie par l'expérience"
+
+2. Principes
+   - Apprendre par la pratique
+   - Travailler voix, corps et intention
+   - Développer l'écoute
+   - Transformer le stress en présence
+
+3. Déroulé type d'un atelier
+   - Diagnostic du besoin
+   - Exercices pratiques
+   - Retours personnalisés
+   - Mise en situation
+   - Plan de progression
+
+4. Bénéfices
+   - Clarté
+   - Confiance
+   - Impact
+   - Adaptabilité
+
+5. CTA
+   - "Découvrir l'atelier adapté"
+
+
+11. Wireframe - Références / Témoignages
+----------------------------------------
+Objectif :
+Rassurer malgré le peu de témoignages.
+
+Sections :
+1. Hero page
+   - Titre : "Ils ont travaillé leur parole et leur présence"
+
+2. Témoignages disponibles
+   - Afficher même peu de témoignages.
+
+3. Si peu de références
+   - Afficher "contextes accompagnés" :
+     - professionnels
+     - groupes
+     - oraux
+     - ateliers collectifs
+     - accompagnement individuel
+
+4. Logos / références futures
+   - Zone prête mais non mensongère.
+
+5. CTA
+   - "Vous souhaitez organiser un atelier ?"
+
+
+12. Wireframe - Galerie
+-----------------------
+Objectif :
+Donner une dimension incarnée et visuelle.
+
+Sections :
+1. Hero page
+   - Titre : "En images"
+
+2. Grille photos
+   - Répétition
+   - Travail de groupe
+   - Scène
+   - Coaching
+
+3. Zone vidéos future
+   - Intégration YouTube/Vimeo plus tard.
+
+4. Message si peu de médias
+   - "Les images des ateliers seront ajoutées progressivement."
+
+
+13. Wireframe - Contact
+-----------------------
+Objectif :
+Convertir simplement et proprement.
+
+Sections :
+1. Hero page
+   - Titre : "Parlons de votre prise de parole"
+
+2. Formulaire
+   - Nom
+   - Email
+   - Téléphone facultatif
+   - Sujet
+   - Message
+   - Type de demande
+   - Consentement RGPD
+   - Champ honeypot invisible
+
+3. Informations de contact
+   - Email
+   - Ville / zone d'intervention si connue
+   - Réseaux sociaux si disponibles
+
+4. Prise de rendez-vous
+   - Lien externe ou bloc "à venir"
+
+5. Réassurance
+   - Délai de réponse estimé
+   - Données non revendues
+
+
+14. Composants UI nécessaires
+-----------------------------
+- Header responsive
+- Footer
+- HeroPage
+- HeroHome
+- CTAButton
+- SectionHeading
+- OfferCard
+- TestimonialCard
+- MethodStep
+- BenefitItem
+- GalleryGrid
+- ContactForm
+- LegalPageLayout
+- CookieConsentBanner
+- AdminShell futur
+- EmptyState
+- FormField
+- AlertMessage
+
+
+15. Responsive
+--------------
+Mobile :
+- Navigation compacte.
+- CTA visibles.
+- Sections empilées.
+- Grilles en une colonne.
+- Formulaire pleine largeur.
+- Titres plus courts et lisibles.
+
+Desktop :
+- Hero plus immersif.
+- Sections alternées texte/image.
+- Grilles 2 ou 3 colonnes.
+- Navigation complète.
+
+
+16. SEO UX
+----------
+Pages prioritaires SEO :
+- Accueil
+- Formations / ateliers
+- Prise de parole en public
+- Communication orale
+- Méthode pédagogique
+
+Recommandations :
+- H1 clair sur chaque page.
+- Contenu textuel suffisant.
+- Titres H2 orientés requêtes.
+- FAQ sur formations.
+- Maillage interne entre Accueil, Formations, Méthode et Contact.
+- Prévoir articles futurs :
+  - Comment gérer son stress à l'oral ?
+  - Comment améliorer sa prise de parole ?
+  - Pourquoi le théâtre aide à mieux communiquer ?
+
+
+17. États et erreurs
+--------------------
+Contact form :
+- état initial
+- validation champ requis
+- email invalide
+- consentement manquant
+- envoi en cours
+- succès
+- erreur serveur
+- rate limit
+- spam détecté
+
+Galerie :
+- médias disponibles
+- aucun média disponible
+
+Témoignages :
+- témoignages disponibles
+- peu de témoignages
+- aucun témoignage
+
+
+18. Décision UX
+---------------
+La V1 doit privilégier :
+- une page d'accueil forte
+- une bio crédible
+- des offres compréhensibles
+- une méthode différenciante
+- un contact simple
+- une esthétique chaleureuse et incarnée
+
+Prochaine étape BMAD recommandée :
+Architect.

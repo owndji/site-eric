@@ -1,0 +1,483 @@
+BMAD ETAPE 4 - ARCHITECTURE SPECIFICATION
+=========================================
+
+Produit
+-------
+Site web modulaire pour formateur theatrical / coach en communication orale.
+
+Base :
+- bmad-01-analyst-brief-site-eric.txt
+- bmad-02-pm-prd-site-eric.txt
+- bmad-03-ux-spec-site-eric.txt
+
+
+1. Décision d'architecture
+--------------------------
+Choix recommandé :
+Next.js + TypeScript + Tailwind CSS + PostgreSQL + Prisma + Auth.js ou Better Auth + service email transactionnel.
+
+Architecture :
+Monorepo modulaire léger, sans microservices.
+
+Objectif :
+Obtenir une base maintenable, évolutive et claire, sans sur-complexifier la V1.
+
+
+2. Pourquoi Next.js
+-------------------
+Next.js est adapté car le projet combine :
+- pages vitrines SEO
+- rendu statique possible
+- routes serveur
+- formulaire sécurisé
+- future zone admin
+- base de données
+- auth
+- futur paiement Stripe
+- futur multilingue
+
+Astro aurait été excellent pour une vitrine pure, mais le besoin inclut maintenant admin, DB, réservation, paiement et logique serveur. Next.js est donc plus cohérent.
+
+
+3. Style d'architecture
+-----------------------
+Approche :
+- Modular monolith propre.
+- Domain-driven folders.
+- Packages partagés.
+- Pas de microservices V1.
+- Pas de logique métier dans les composants UI.
+- Pas de fichier central géant.
+
+Principe :
+Chaque domaine fonctionnel possède ses composants, schémas, actions, requêtes et tests quand nécessaire.
+
+
+4. Structure recommandée
+------------------------
+
+Racine :
+
+/apps
+  /web
+/packages
+  /ui
+  /db
+  /auth
+  /email
+  /config
+  /security
+  /validators
+/docs
+
+Dans /apps/web :
+
+/src
+  /app
+    /(public)
+      /page.tsx
+      /a-propos/page.tsx
+      /formations-ateliers/page.tsx
+      /methode-pedagogique/page.tsx
+      /references-temoignages/page.tsx
+      /galerie/page.tsx
+      /contact/page.tsx
+      /mentions-legales/page.tsx
+      /politique-confidentialite/page.tsx
+    /(admin)
+      /admin/page.tsx
+    /api
+      /contact/route.ts
+  /components
+    /layout
+    /seo
+  /features
+    /contact
+    /formations
+    /admin
+    /legal
+    /i18n
+    /analytics
+    /reservations
+    /payments
+    /newsletter
+    /testimonials
+    /gallery
+    /method
+  /content
+    /fr
+    /en
+  /lib
+  /styles
+
+
+5. Règles de modularisation
+---------------------------
+- /app contient les routes, layouts et assemblages.
+- /features contient la logique par domaine.
+- /packages/ui contient les composants génériques réutilisables.
+- /packages/db contient Prisma client, schema et helpers DB.
+- /packages/auth contient configuration auth.
+- /packages/email contient templates et transport email.
+- /packages/security contient headers, rate limit, helpers.
+- /packages/validators contient schemas Zod partagés.
+- /content contient textes temporaires et contenu structuré.
+
+
+6. Domaines fonctionnels
+------------------------
+Public content :
+- pages publiques
+- contenu temporaire
+- SEO
+
+Contact :
+- formulaire
+- validation
+- anti-spam
+- rate limit
+- envoi email
+
+Admin :
+- auth
+- dashboard minimal
+- édition future
+
+Formations :
+- données formations
+- cartes offres
+- future gestion admin
+
+Testimonials :
+- témoignages
+- références
+
+Gallery :
+- médias
+- placeholders
+- future gestion admin
+
+Legal :
+- mentions légales
+- confidentialité
+- cookies
+
+i18n :
+- structure FR/EN
+- préparation routes
+
+Reservations :
+- placeholder V1
+- intégration outil externe V1.5
+- système interne V2
+
+Payments :
+- placeholder V1
+- Stripe V2
+
+Newsletter :
+- placeholder V1
+- collecte email V1.5
+- campagnes futures via outil externe
+
+
+7. Schema DB initial
+--------------------
+DB recommandée : PostgreSQL.
+ORM : Prisma.
+
+Modèles V1 / préparation :
+
+User
+- id
+- email
+- name
+- passwordHash ou provider auth selon solution
+- role
+- createdAt
+- updatedAt
+
+ContactMessage
+- id
+- name
+- email
+- phone
+- subject
+- message
+- requestType
+- consentAccepted
+- ipHash
+- userAgent
+- status
+- createdAt
+
+Formation
+- id
+- slug
+- title
+- summary
+- description
+- audience
+- format
+- duration
+- isPublished
+- createdAt
+- updatedAt
+
+Testimonial
+- id
+- authorName
+- authorRole
+- quote
+- isPublished
+- createdAt
+- updatedAt
+
+MediaAsset
+- id
+- type
+- url
+- alt
+- caption
+- isPublished
+- createdAt
+- updatedAt
+
+Article
+- id
+- slug
+- title
+- excerpt
+- content
+- locale
+- isPublished
+- publishedAt
+- createdAt
+- updatedAt
+
+NewsletterSubscriber
+- id
+- email
+- consentAccepted
+- status
+- createdAt
+
+Future:
+Reservation
+Payment
+WorkshopSession
+Order
+
+
+8. Auth admin
+-------------
+V1 recommandée :
+- Auth admin minimale.
+- Accès /admin protégé.
+- Un seul rôle : ADMIN.
+- Pas d'inscription publique.
+- Création admin par seed ou commande manuelle.
+
+Options :
+- Auth.js si l'équipe veut une solution classique.
+- Better Auth si l'équipe préfère une API moderne et intégrée.
+
+Décision provisoire :
+Choisir Auth.js si priorité stabilité/documentation.
+Choisir Better Auth si priorité simplicité moderne.
+
+Pour le PRD, garder "Auth provider à confirmer".
+
+
+9. Email
+--------
+Objectif :
+Envoyer les messages du formulaire vers une adresse Gmail.
+
+Recommandation :
+- Ne pas utiliser Gmail SMTP directement.
+- Utiliser Brevo, Resend ou Mailjet.
+- Le service email est abstrait dans /packages/email.
+
+Flux :
+1. Visiteur remplit formulaire.
+2. Validation client.
+3. POST /api/contact.
+4. Validation serveur Zod.
+5. Honeypot + rate limit.
+6. Stockage DB optionnel.
+7. Envoi email transactionnel.
+8. Réponse succès.
+
+
+10. i18n
+--------
+V1 :
+- Contenu français uniquement.
+- Préparer structure locale.
+
+Approche :
+- /content/fr
+- /content/en
+- constantes de navigation par locale.
+- stratégie routes futures : /fr ou racine française + /en.
+
+Recommandation :
+Pour un site français lancé en France, utiliser le français à la racine :
+- /
+- /a-propos
+- /formations-ateliers
+
+Puis anglais plus tard :
+- /en
+- /en/about
+- /en/workshops
+
+
+11. SEO
+-------
+À implémenter :
+- Metadata Next.js par page.
+- Sitemap.
+- Robots.txt.
+- Open Graph.
+- canonical.
+- schema.org Person / ProfessionalService.
+- URLs descriptives.
+- H1 unique.
+- maillage interne.
+
+Pages prioritaires :
+- /
+- /formations-ateliers
+- /methode-pedagogique
+- /contact
+
+
+12. Sécurité
+------------
+Mesures V1 :
+- Validation Zod serveur.
+- Rate limit formulaire.
+- Honeypot.
+- CSRF pour actions admin si nécessaire.
+- Cookies Secure, HttpOnly, SameSite.
+- Headers :
+  - Content-Security-Policy à ajuster
+  - X-Frame-Options ou frame-ancestors
+  - X-Content-Type-Options
+  - Referrer-Policy
+  - Permissions-Policy
+- Secrets en .env.
+- Pas de logs contenant message complet + données sensibles en production.
+- Prisma pour éviter injections SQL.
+- Sanitize contenu HTML si contenu riche admin.
+
+
+13. RGPD
+--------
+À prévoir :
+- consentement formulaire
+- finalité du traitement
+- durée de conservation
+- droits utilisateur
+- sous-traitants email / analytics / hébergement
+- politique cookies
+- consentement newsletter séparé
+- pas de pré-cochage
+
+Analytics :
+Option recommandée :
+- Plausible ou Matomo configuré privacy-friendly.
+- Google Analytics possible mais plus lourd côté consentement.
+
+
+14. Variables d'environnement
+-----------------------------
+DATABASE_URL=
+AUTH_SECRET=
+AUTH_URL=
+ADMIN_EMAIL=
+EMAIL_PROVIDER=
+EMAIL_FROM=
+EMAIL_TO=
+BREVO_API_KEY=
+RESEND_API_KEY=
+RATE_LIMIT_SECRET=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_ANALYTICS_PROVIDER=
+NEXT_PUBLIC_ENABLE_ANALYTICS=
+STRIPE_SECRET_KEY=future
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=future
+
+
+15. Tests
+---------
+Recommandation :
+- Tests unitaires pour validators.
+- Tests API contact.
+- Tests composants critiques si utile.
+- Tests e2e Playwright pour :
+  - navigation
+  - contact form
+  - pages légales
+  - responsive smoke test
+- Audit Lighthouse avant production.
+
+
+16. Conventions
+---------------
+- TypeScript strict.
+- Zod pour validation.
+- Pas de logique métier dans JSX.
+- Composants UI petits.
+- Server actions ou route handlers selon besoin.
+- Fichiers nommés clairement.
+- Imports via aliases.
+- Pas de duplication de textes importants hors stratégie content.
+
+
+17. Flux futurs
+---------------
+Réservation V2 :
+1. Admin crée atelier/session.
+2. Visiteur choisit session.
+3. Visiteur réserve.
+4. Paiement Stripe.
+5. Confirmation email.
+6. Admin voit inscription.
+
+Newsletter V1.5 :
+1. Visiteur saisit email.
+2. Consentement séparé.
+3. Stockage ou envoi vers outil externe.
+4. Double opt-in recommandé.
+
+
+18. Risques techniques
+----------------------
+- Admin trop large en V1.
+- Contenu dynamique prématuré.
+- Paiement intégré avant validation des offres.
+- Reservation interne trop tôt.
+- CSP trop stricte bloquant images/videos externes.
+- Consentement analytics négligé.
+- Multilingue ajouté tard sans structure.
+
+
+19. Décisions provisoires
+-------------------------
+- Next.js retenu.
+- Architecture monorepo modulaire retenue.
+- PostgreSQL + Prisma retenu.
+- Paiement reporté V2, préparé seulement.
+- Réservation complète reportée V2, CTA/demande en V1.
+- Newsletter complète reportée V1.5/V2.
+- Blog complet reporté V1.5.
+- Admin minimal V1, édition contenu V1.5 sauf demande contraire.
+
+
+20. Prochaine étape BMAD
+------------------------
+Product Owner / Story Manager :
+- transformer PRD + UX + Architecture en epics et stories.
