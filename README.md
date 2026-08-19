@@ -157,6 +157,16 @@ Le conteneur Docker seul n'est accessible que sur la machine qui le fait
 tourner. Option retenue et testee le 2026-08-19 : **Cloudflare Tunnel en mode
 "quick tunnel"**, qui ne necessite aucun compte Cloudflare ni domaine.
 
+**Le plus simple** : double-cliquer sur `demarrer-demo.bat` (ou executer
+`demarrer-demo.ps1` dans PowerShell). Le script construit et demarre le
+conteneur Docker, attend qu'il reponde, puis ouvre le tunnel et affiche le
+lien public a copier. Laisser la fenetre ouverte tant que le lien doit
+fonctionner ; `Ctrl+C` (ou fermer la fenetre) arrete le tunnel puis le
+conteneur Docker. Necessite `cloudflared` installe une fois pour toutes :
+`winget install --id Cloudflare.cloudflared -e`.
+
+Equivalent manuel, commande par commande :
+
 ```powershell
 docker compose up -d              # site sur http://localhost:3000
 cloudflared tunnel --url http://localhost:3000
@@ -180,18 +190,47 @@ ci-dessous pour le detail des raisons) : redirection de port sur la box
 definitive, mais suppose domaine et hebergement encore a choisir, section 12
 de `AI-HANDOFF.md`).
 
-## Contenus a remplacer
+## Edition des contenus depuis l'admin
 
-Les textes provisoires sont principalement dans :
+Tous les textes visibles du site (accueil, formations, methode, a propos,
+references, galerie, contact, mentions legales, politique de confidentialite,
+en-tete et pied de page) sont modifiables depuis `/admin/contenu`, protege par
+la meme Basic Auth que `/admin`.
 
-- `apps/web/src/content/fr/site.ts`
-- `apps/web/src/app/a-propos/page.tsx`
-- `apps/web/src/app/mentions-legales/page.tsx`
-- `apps/web/src/app/politique-confidentialite/page.tsx`
+**Comment ca marche** : les textes sont stockes dans
+`apps/web/content-data/site-content.json` (suivi par git, donc versionne comme
+le reste du code) et lus a chaque visite (`export const dynamic =
+"force-dynamic"` sur chaque page). Enregistrer un formulaire dans
+`/admin/contenu` reecrit ce fichier via `POST /api/admin/content` (route
+protegee par la meme Basic Auth, validation Zod complete cote serveur) : le
+changement est visible immediatement sur le site public, **sans reconstruire
+ni redemarrer**.
 
-Le visuel `apps/web/public/images/hero-atelier-temporaire.jpg` a ete genere pour
-la maquette (converti en JPEG optimise, ~120 Ko contre ~2 Mo a l'origine). Il
-doit etre remplace par une photographie validee par le client.
+**Ce qui est editable** : titres, descriptions, paragraphes, listes (benefices,
+offres, FAQ, valeurs...) de chaque page.
+**Ce qui ne l'est pas** (design intentionnel, pas une limite technique) : les
+libelles de navigation et de boutons (« Prendre contact », etc.), consideres
+comme des elements d'interface plutot que du contenu editorial.
+
+**Limites a connaitre avant de compter dessus en production** :
+
+- Un seul fichier, pas de compte utilisateur individuel : tout le monde ayant
+  les identifiants `/admin` peut tout modifier. Pas d'historique de versions
+  au-dela de ce que git conserve si les changements sont commit.
+- En Docker, ce fichier doit rester monte en volume (deja configure dans
+  `docker-compose.yml`) pour que les modifications survivent a un redemarrage
+  du conteneur — sans ce volume, un redemarrage perdrait les modifications non
+  commit.
+- Ce n'est pas la base de donnees editoriale prevue en V1.5
+  (section 5 de `AI-HANDOFF.md`) : pas de gestion des medias, pas
+  d'articles de blog, pas de sessions utilisateur individuelles. C'est une
+  solution legere qui repond au besoin immediat (« modifier facilement tous
+  les textes ») sans attendre Prisma/PostgreSQL et une vraie authentification.
+
+Le visuel `apps/web/public/images/hero-atelier-temporaire.jpg` (photos/videos)
+n'est pas concerne par cet editeur de texte : il a ete genere pour la maquette
+(converti en JPEG optimise, ~120 Ko contre ~2 Mo a l'origine) et doit etre
+remplace par un vrai fichier photo/video une fois les droits confirmes.
 
 ## Avant publication
 
@@ -409,3 +448,78 @@ d'erreur serait moins clair.
 verifiee (page d'accueil HTTP 200, `/admin` toujours en 401), puis arrete
 volontairement — voir la sous-section "Rendre la demo visible..." ci-dessus
 pour la marche a suivre.
+
+### 9. Edition des contenus depuis l'admin (JSON + rendu dynamique)
+
+**Le besoin** : pouvoir modifier tous les textes du site depuis `/admin`,
+facilement, sans passer par le code.
+
+**Pourquoi pas simplement brancher un formulaire sur les fichiers `.tsx`
+existants** : avant cette session, le site etait entierement pre-genere au
+moment du build (`next build` produit des pages statiques, marquees `○` dans
+la sortie de build). Un formulaire qui modifierait le texte dans le code ne
+changerait rien a l'affichage tant que le site n'est pas reconstruit — ce
+n'est ni simple ni intuitif, et c'est trompeur (l'enregistrement semblerait
+reussir sans effet visible). Ce constat a ete explique au proprietaire du
+projet avant de commencer, avec un choix explicite de perimetre (reponse :
+« Tout, y compris pages legales »).
+
+**Pourquoi un fichier JSON plutot que la base de donnees Prisma/PostgreSQL
+prevue en V1.5** : la base de donnees editoriale est un chantier a part
+entiere (schema, migrations, choix d'hebergement de la base, authentification
+avec sessions — voir sections 5 et 12 de `AI-HANDOFF.md`), pas encore engage.
+Un fichier JSON valide par un schema Zod (`packages/validators/src/content.ts`)
+couvre le besoin immediat (« editer facilement tous les textes ») sans
+attendre ce chantier, tout en restant strictement scope aux textes — pas de
+gestion de comptes, de medias ou d'articles, qui resteront bien du ressort de
+la V1.5.
+
+**Pourquoi convertir les pages en rendu dynamique
+(`export const dynamic = "force-dynamic"`)** : la lecture du fichier JSON se
+fait avec `fs.readFile`, une operation d'entree/sortie a chaque requete — donc
+incompatible avec la pre-generation statique. Sans cette conversion, les
+memes pages seraient restees figees au contenu du moment du build, rendant
+l'editeur inutile en pratique (voir le premier point). Consequence attendue et
+acceptee : les pages passent de `○` (statique) a `ƒ` (dynamique) dans la
+sortie de `next build` — un site de cette taille n'a pas besoin des gains de
+performance du rendu statique pour rester rapide.
+
+**Pourquoi le `WORKDIR` du conteneur Docker a change** (`/app` -> `/app/apps/web`,
+voir `Dockerfile`) : Turbopack a signale un avertissement de build
+(« Dynamic filesystem access causes tracing of the whole project ») des lors
+que le chemin du fichier JSON n'etait pas statiquement analysable — un premier
+essai avec une variable d'environnement (`CONTENT_DATA_PATH`) declenchait cet
+avertissement en gonflant l'image Docker (tout le code source y compris le
+dossier `public` aurait ete inclus dans la sortie standalone). La documentation
+Next.js recommande explicitement le motif `path.join(process.cwd(), 'data',
+'...')` pour rester statiquement analysable ; aligner le `WORKDIR` du
+conteneur sur celui de `next dev` (`apps/web`) permet d'utiliser ce motif tel
+quel, sans variable d'environnement, et resout l'avertissement (verifie : plus
+aucun avertissement au build, taille du dossier `.next/standalone` inchangee
+a ~30 Mo).
+
+**Pourquoi le fichier JSON est monte en volume Docker** (`docker-compose.yml`)
+plutot que simplement copie dans l'image : sans ce volume, une modification
+faite depuis `/admin/contenu` a l'interieur du conteneur serait perdue au
+prochain `docker compose down` / `up` (le conteneur redemarre depuis l'image
+d'origine). Le montage fait pointer le fichier du conteneur directement vers
+le fichier du depot git sur la machine hote : les modifications survivent aux
+redemarrages et restent visibles par `git status` / `git diff`, coherent avec
+la facon dont les autres contenus provisoires du projet sont deja suivis.
+
+**Verification effectuee le 2026-08-19** : une modification envoyee via
+`POST /api/admin/content` (avec les identifiants Basic Auth) est apparue
+immediatement sur la page d'accueil sans reconstruction, en conteneur Docker
+avec le volume monte comme en production. Un test end-to-end automatise
+(`e2e/admin-content-editor.spec.ts`) verifie ce comportement en continu et
+restaure la valeur d'origine apres son passage.
+
+**Incident evite pendant cette verification, note pour la suite** : un premier
+essai de test manuel via PowerShell (`ConvertFrom-Json` / `ConvertTo-Json` puis
+`Set-Content` sans encodage explicite) a corrompu les caracteres accentues du
+fichier JSON (mojibake du type `Ã©` pour `é`) — bug connu de PowerShell 5.1,
+pas de l'application elle-meme (`content-store.ts` ecrit explicitement en
+UTF-8 via Node). Le fichier a ete restaure immediatement. A eviter : modifier
+`site-content.json` a la main depuis PowerShell sans forcer l'encodage UTF-8 ;
+passer par `/admin/contenu` (qui encode correctement cote navigateur/Node) ou
+par un editeur de texte configure en UTF-8.

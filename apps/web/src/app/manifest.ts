@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteContent } from "@/content/fr/site";
+import { getContent } from "@/lib/content-store";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { global } = await getContent();
+
   return {
-    name: siteContent.brandName,
-    short_name: siteContent.brandName,
+    name: global.brandName,
+    short_name: global.brandName,
     description: "Formation théâtre, communication orale et prise de parole en public.",
     start_url: "/",
     display: "standalone",

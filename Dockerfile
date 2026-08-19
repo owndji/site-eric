@@ -45,10 +45,18 @@ RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/content-data ./apps/web/content-data
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
 
 USER nextjs
 EXPOSE 3000
 
-CMD ["node", "apps/web/server.js"]
+# WORKDIR = apps/web (et non /app) pour que process.cwd() y corresponde
+# exactement comme en `next dev` : content-store.ts resout alors
+# content-data/site-content.json de la meme facon dans les deux environnements,
+# sans variable d'environnement additionnelle. La resolution des modules
+# node_modules n'est pas affectee (Node la base sur l'emplacement des fichiers,
+# pas sur process.cwd(), et remonte jusqu'a /app/node_modules).
+WORKDIR /app/apps/web
+CMD ["node", "server.js"]

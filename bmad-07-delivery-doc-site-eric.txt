@@ -444,3 +444,64 @@ Reste dans la liste des taches non bloquees (section 13 AI-HANDOFF.md) :
 
 Aucun contenu, texte ou donnee client n'a ete invente pour ce travail : il
 s'agit uniquement de fondations techniques (infrastructure, tests, qualite).
+
+
+19. Mise a jour de livraison - 2026-08-19 (suite, demande explicite : edition
+    de contenu depuis l'admin)
+--------------------------------------------------------------------------
+
+Demande explicite du proprietaire du projet, hors perimetre initial de la V1 :
+identifiants Basic Auth pour /admin et possibilite de modifier tous les
+textes du site facilement depuis l'admin, y compris les pages legales.
+
+Etat actuel (en plus des points precedents) :
+- Identifiants ADMIN_BASIC_USER / ADMIN_BASIC_PASSWORD renseignes dans .env
+  local (non commite, cf .gitignore).
+- Nouveau module d'edition de contenu :
+  - Schema Zod complet (packages/validators/src/content.ts) couvrant tous les
+    textes de toutes les pages publiques, du header et du footer.
+  - Store fichier (apps/web/src/lib/content-store.ts) : lecture/ecriture de
+    apps/web/content-data/site-content.json, ecriture atomique.
+  - Route API protegee POST /api/admin/content (validation Zod, reponses
+    no-store) ; matcher de apps/web/src/proxy.ts etendu a
+    /api/admin/:path*.
+  - Formulaire d'edition apps/web/src/features/admin/content-editor.tsx,
+    servi par apps/web/src/app/admin/contenu/page.tsx, lien ajoute depuis le
+    tableau de bord /admin.
+  - Toutes les pages publiques et le layout racine convertis en rendu
+    dynamique (export const dynamic = "force-dynamic") pour lire ce fichier
+    a chaque requete sans reconstruction.
+  - Ancien fichier statique apps/web/src/content/fr/site.ts supprime (plus
+    aucune reference), remplace par content-data/site-content.json.
+  - Dockerfile : WORKDIR du conteneur aligne sur apps/web (au lieu de /app)
+    pour que la lecture du fichier reste statiquement analysable par
+    Turbopack (evite un avertissement qui aurait fait tracer tout le projet
+    dans l'image standalone) ; docker-compose.yml monte ce fichier en volume
+    pour que les modifications survivent aux redemarrages du conteneur.
+  - Nouveau test E2E e2e/admin-content-editor.spec.ts : modifie un champ via
+    /admin/contenu, verifie l'effet immediat sur la page publique, restaure
+    la valeur d'origine.
+
+Verifications effectuees :
+- npm run lint / typecheck / test (19 tests) / build : tous verts.
+- npm run test:e2e : 16 tests Playwright, tous verts (accessibilite incluse).
+- docker compose up --build puis test manuel : sauvegarde d'un texte via
+  l'API admin (identifiants Basic Auth), verification que le changement
+  apparait immediatement sur la page publique sans reconstruction, avec le
+  volume Docker monte comme en usage reel.
+- Incident corrige en cours de verification : un test manuel via PowerShell
+  (ConvertFrom-Json/ConvertTo-Json puis Set-Content) a corrompu les accents du
+  fichier JSON (encodage non-UTF-8 par defaut de PowerShell 5.1, bug de
+  l'outil de test utilise, pas de l'application). Fichier restaure
+  immediatement ; le mecanisme applicatif lui-meme (Node, encodage UTF-8
+  explicite) n'est pas en cause.
+
+Limite assumee, a ne pas confondre avec la V1.5 (section 5 AI-HANDOFF.md) :
+solution fichier JSON + Basic Auth partagee, pas de comptes utilisateur
+individuels, pas de gestion de medias ni d'articles, pas d'historique de
+versions au-dela de git. Documente en detail dans README.md, section
+"Journal technique detaille", point 9.
+
+Aucun contenu, texte ou donnee client n'a ete invente : les textes deplaces
+dans site-content.json sont une copie exacte de ceux deja presents dans le
+code avant cette session.

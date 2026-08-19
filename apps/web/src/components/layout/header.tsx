@@ -4,7 +4,6 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { siteContent } from "@/content/fr/site";
 
 const navItems = [
   { href: "/a-propos", label: "À propos" },
@@ -14,7 +13,7 @@ const navItems = [
   { href: "/galerie", label: "Galerie" }
 ];
 
-export function Header() {
+export function Header({ brandName, tagline }: { brandName: string; tagline: string }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -23,10 +22,10 @@ export function Header() {
       <div className="mx-auto flex h-[73px] max-w-7xl items-center justify-between gap-4 px-5">
         <Link href="/" className="focus-ring min-w-0" aria-label="Accueil" onClick={() => setIsOpen(false)}>
           <span className="block truncate font-serif text-xl font-semibold text-burgundy sm:text-2xl">
-            {siteContent.brandName}
+            {brandName}
           </span>
           <span className="block text-[10px] font-semibold uppercase text-ink/70">
-            Formation & prise de parole
+            {tagline}
           </span>
         </Link>
         <nav aria-label="Navigation principale" className="hidden items-center gap-5 text-sm font-medium lg:flex">

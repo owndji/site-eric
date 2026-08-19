@@ -1,18 +1,24 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { siteContent } from "@/content/fr/site";
 
-export function Footer() {
+export function Footer({
+  brandName,
+  description,
+  bottomNote
+}: {
+  brandName: string;
+  description: string;
+  bottomNote: string;
+}) {
   return (
     <footer className="border-t border-ink/10 bg-ink text-warm">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-serif text-3xl font-semibold">
-            {siteContent.brandName}
+            {brandName}
           </p>
           <p className="mt-4 max-w-md text-sm leading-6 text-warm/65">
-            Formation théâtrale, communication orale et prise de parole en public.
-            Le nom et les informations professionnelles seront confirmés avant publication.
+            {description}
           </p>
           <Link
             href="/contact"
@@ -49,8 +55,8 @@ export function Footer() {
       </div>
       <div className="border-t border-warm/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-warm/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {siteContent.brandName}</p>
-          <p>Site en cours de finalisation</p>
+          <p>© {new Date().getFullYear()} {brandName}</p>
+          <p>{bottomNote}</p>
         </div>
       </div>
     </footer>

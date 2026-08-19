@@ -4,30 +4,33 @@ import Link from "next/link";
 import { CtaBand } from "@/components/ui/cta-band";
 import { PageHero } from "@/components/ui/page-hero";
 import { TemporaryNote } from "@/components/ui/temporary-note";
-import { siteContent } from "@/content/fr/site";
+import { getContent } from "@/lib/content-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Formations et ateliers",
   description: "Formations en communication orale, prise de parole en public et présence scénique."
 };
 
-export default function WorkshopsPage() {
+export default async function WorkshopsPage() {
+  const content = await getContent();
+  const { shared, formationsAteliers } = content;
+
   return (
     <>
       <PageHero
         eyebrow="Formations et ateliers"
-        title="Des formats pour gagner en aisance, clarté et impact."
-        description="Des accompagnements pratiques pour mieux préparer, habiter et transmettre sa parole, en individuel ou en collectif."
+        title={formationsAteliers.heroTitle}
+        description={formationsAteliers.heroDescription}
       />
 
       <section className="bg-warm">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:py-24">
-          <TemporaryNote>
-            Les intitulés ci-dessous structurent la maquette. Programmes, durées, tarifs et publics seront ajustés à partir des informations du client.
-          </TemporaryNote>
+          <TemporaryNote>{formationsAteliers.noteText}</TemporaryNote>
 
           <div className="mt-12 grid gap-px bg-ink/15 lg:grid-cols-3">
-            {siteContent.offers.map((offer, index) => (
+            {shared.offers.map((offer, index) => (
               <article key={offer.title} className="flex min-h-[29rem] flex-col bg-ivory p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-bold uppercase text-terracotta">{offer.eyebrow}</p>
@@ -69,17 +72,17 @@ export default function WorkshopsPage() {
       <section className="border-y border-ink/10 bg-mist">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-bold uppercase text-burgundy">Format sur mesure</p>
+            <p className="text-xs font-bold uppercase text-burgundy">{formationsAteliers.surMesureEyebrow}</p>
             <h2 className="text-balance mt-4 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
-              Construire un atelier autour d'un besoin réel.
+              {formationsAteliers.surMesureTitle}
             </h2>
           </div>
           <div>
             <p className="text-lg leading-8 text-ink/65">
-              Public, objectif, durée, contexte professionnel et contraintes du groupe sont clarifiés avant de proposer un déroulé adapté.
+              {formationsAteliers.surMesureText}
             </p>
             <ul className="mt-7 grid gap-3 text-sm font-semibold sm:grid-cols-2">
-              {["Diagnostic en amont", "Objectifs partagés", "Exercices contextualisés", "Bilan et pistes de progression"].map((item) => (
+              {formationsAteliers.checklist.map((item) => (
                 <li key={item} className="flex gap-2">
                   <Check aria-hidden="true" className="shrink-0 text-sage" size={18} />
                   {item}
@@ -92,12 +95,12 @@ export default function WorkshopsPage() {
 
       <section className="bg-warm">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
-          <p className="text-xs font-bold uppercase text-terracotta">Questions fréquentes</p>
+          <p className="text-xs font-bold uppercase text-terracotta">{formationsAteliers.faqEyebrow}</p>
           <h2 className="text-balance mt-4 font-serif text-4xl font-semibold sm:text-5xl">
-            Avant de commencer.
+            {formationsAteliers.faqTitle}
           </h2>
           <div className="mt-10 border-t border-ink/15">
-            {siteContent.faq.map((item) => (
+            {shared.faq.map((item) => (
               <details key={item.question} className="group border-b border-ink/15 py-5">
                 <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-5 font-semibold">
                   {item.question}
@@ -111,9 +114,9 @@ export default function WorkshopsPage() {
       </section>
 
       <CtaBand
-        title="Trouvons le format adapté à votre contexte."
-        text="Décrivez votre public, votre objectif et vos contraintes. Le premier échange permettra d'orienter la proposition."
-        label="Décrire mon besoin"
+        title={formationsAteliers.ctaTitle}
+        text={formationsAteliers.ctaText}
+        label={formationsAteliers.ctaLabel}
       />
     </>
   );

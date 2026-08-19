@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CheckCircle2, CircleDashed, FileText, Images, Mail, PanelsTopLeft } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, CircleDashed, FileText, Images, Mail, PanelsTopLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -10,8 +11,14 @@ export const metadata: Metadata = {
 };
 
 const plannedModules = [
-  { icon: FileText, title: "Pages", description: "Modifier les textes principaux et les informations pratiques." },
-  { icon: PanelsTopLeft, title: "Formations", description: "Gérer les offres, publics, formats, durées et tarifs." },
+  {
+    icon: FileText,
+    title: "Pages",
+    description: "Modifier les textes principaux et les informations pratiques.",
+    href: "/admin/contenu",
+    cta: "Modifier les textes"
+  },
+  { icon: PanelsTopLeft, title: "Formations", description: "Gérer les offres, publics, formats, durées et tarifs (déjà éditables dans « Pages »)." },
   { icon: Images, title: "Médias", description: "Ajouter les photos et vidéos autorisées dans la galerie." },
   { icon: Mail, title: "Demandes", description: "Suivre les messages et, plus tard, les réservations." }
 ];
@@ -42,6 +49,15 @@ export default function AdminPage() {
               <module.icon aria-hidden="true" className="text-sage" size={26} strokeWidth={1.7} />
               <h2 className="mt-9 font-serif text-2xl font-semibold text-burgundy">{module.title}</h2>
               <p className="mt-3 text-sm leading-6 text-ink/65">{module.description}</p>
+              {module.href ? (
+                <Link
+                  href={module.href}
+                  className="focus-ring mt-4 inline-flex items-center gap-2 text-sm font-semibold text-burgundy hover:text-ink"
+                >
+                  {module.cta}
+                  <ArrowUpRight aria-hidden="true" size={16} />
+                </Link>
+              ) : null}
             </article>
           ))}
         </div>

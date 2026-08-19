@@ -1,0 +1,260 @@
+{
+  "global": {
+    "brandName": "Le Corps & la Parole",
+    "brandStatus": "Nom provisoire",
+    "headerTagline": "Formation & prise de parole",
+    "footerDescription": "Formation théâtrale, communication orale et prise de parole en public. Le nom et les informations professionnelles seront confirmés avant publication.",
+    "footerBottomNote": "Site en cours de finalisation"
+  },
+  "shared": {
+    "promise": "Prendre la parole avec justesse, présence et confiance.",
+    "shortIntro": "Des formations en communication orale nourries par les outils du théâtre, pour trouver une parole plus claire, plus vivante et plus assurée.",
+    "benefits": [
+      "Gagner en aisance à l'oral",
+      "Structurer son message",
+      "Apprivoiser le stress",
+      "Développer sa présence"
+    ],
+    "offers": [
+      {
+        "eyebrow": "Expression orale",
+        "title": "Prise de parole en public",
+        "summary": "Travailler la voix, le corps et l'intention pour parler avec plus de clarté et d'impact.",
+        "audience": "Professionnels, étudiants, particuliers",
+        "format": "Individuel ou collectif"
+      },
+      {
+        "eyebrow": "Monde professionnel",
+        "title": "Communication orale professionnelle",
+        "summary": "Préparer une présentation, un pitch, une réunion ou une intervention à fort enjeu.",
+        "audience": "Entreprises, dirigeants, équipes",
+        "format": "Atelier ou formation"
+      },
+      {
+        "eyebrow": "Corps et présence",
+        "title": "Présence scénique et confiance",
+        "summary": "Utiliser les outils du théâtre pour habiter sa parole et mieux gérer le regard des autres.",
+        "audience": "Tout public",
+        "format": "Atelier pratique"
+      }
+    ],
+    "methodSteps": [
+      "Diagnostic du besoin et des freins",
+      "Exercices de voix, de corps et de respiration",
+      "Mises en situation progressives",
+      "Retours personnalisés et pistes d'entraînement"
+    ],
+    "principles": [
+      {
+        "title": "Apprendre en faisant",
+        "text": "La pratique et les mises en situation occupent une place centrale dans chaque accompagnement."
+      },
+      {
+        "title": "Relier voix et corps",
+        "text": "Respiration, posture, regard et intention sont travaillés comme un ensemble."
+      },
+      {
+        "title": "Progresser à son rythme",
+        "text": "Les exercices sont ajustés au contexte, aux objectifs et aux freins de chaque personne."
+      }
+    ],
+    "audienceContexts": [
+      "Prise de parole professionnelle",
+      "Préparation d'un oral ou d'un entretien",
+      "Présentation, pitch ou réunion",
+      "Atelier collectif en entreprise"
+    ],
+    "faq": [
+      {
+        "question": "Faut-il avoir déjà pratiqué le théâtre ?",
+        "answer": "Non. Les outils du théâtre sont utilisés comme supports d'apprentissage et sont adaptés au niveau de chaque participant."
+      },
+      {
+        "question": "Les accompagnements sont-ils individuels ou collectifs ?",
+        "answer": "Les deux formats sont envisagés. Le format exact sera précisé avec les offres définitives du formateur."
+      },
+      {
+        "question": "Peut-on organiser une formation sur mesure ?",
+        "answer": "Oui, un premier échange permet de clarifier le public, les objectifs, le contexte et le format le plus adapté."
+      }
+    ]
+  },
+  "home": {
+    "heroEyebrow": "Théâtre · communication orale · transmission",
+    "offersSectionEyebrow": "Formations et ateliers",
+    "offersSectionTitle": "Une parole qui se travaille dans le concret.",
+    "offersSectionDescription": "Trois formats provisoires structurent aujourd'hui l'offre. Leurs durées, publics et modalités seront précisés avec le formateur.",
+    "methodSectionEyebrow": "Une pédagogie incarnée",
+    "methodSectionTitle": "Le théâtre comme laboratoire de la parole.",
+    "methodSectionText": "La voix, le corps, l'écoute et l'intention deviennent des outils concrets pour progresser dans un cadre exigeant et accessible.",
+    "aboutSectionEyebrow": "À propos",
+    "aboutSectionTitle": "Une pratique à la rencontre de la scène et de la transmission.",
+    "aboutSectionText": "Le parcours, les expériences et la personnalité du formateur donneront sa singularité à cette page. La structure est prête à accueillir une biographie courte, des repères professionnels et sa vision de l'accompagnement.",
+    "aboutChecklist": [
+      "Écoute",
+      "Mise en pratique",
+      "Retours personnalisés",
+      "Progression concrète"
+    ],
+    "contextsSectionEyebrow": "Contextes d'accompagnement",
+    "contextsSectionTitle": "Des besoins différents, un même travail de présence.",
+    "contextsSectionDescription": "Les références nominatives seront ajoutées après accord. La V1 présente uniquement des contextes génériques, sans inventer de témoignages.",
+    "ctaTitle": "Votre prise de parole mérite un accompagnement sur mesure.",
+    "ctaText": "Un premier échange permet de préciser le contexte, le public et le format le plus pertinent."
+  },
+  "aPropos": {
+    "heroTitle": "Une approche ancrée dans le théâtre et la transmission.",
+    "heroDescription": "La biographie définitive donnera un visage, une histoire et des repères précis à cette méthode d'accompagnement.",
+    "parcoursEyebrow": "Le parcours",
+    "parcoursTitle": "De la scène à l'accompagnement.",
+    "parcoursParagraph1": "Le site mettra ici en valeur les étapes qui relient la pratique théâtrale, l'expérience professionnelle et le goût de la transmission du formateur.",
+    "parcoursParagraph2": "Cette histoire permettra d'expliquer pourquoi le travail de la voix, du corps, du regard et de l'écoute peut transformer une prise de parole, bien au-delà d'une simple technique de présentation.",
+    "parcoursNote": "La biographie, les dates, les formations et les expériences seront intégrées dès réception des réponses du client.",
+    "valeursEyebrow": "Valeurs de travail",
+    "valeursTitle": "Un cadre pour essayer, comprendre et progresser.",
+    "values": [
+      {
+        "title": "Écoute",
+        "text": "Comprendre le besoin, le contexte et les freins avant de proposer un cadre de travail."
+      },
+      {
+        "title": "Exigence",
+        "text": "Chercher une progression concrète tout en respectant le rythme de chacun."
+      },
+      {
+        "title": "Expérience",
+        "text": "Apprendre par le corps, la voix, l'essai et la mise en situation."
+      },
+      {
+        "title": "Confiance",
+        "text": "Créer un espace où l'on peut expérimenter sans chercher la performance immédiate."
+      }
+    ],
+    "ctaTitle": "Échangeons sur votre objectif.",
+    "ctaText": "Une première conversation suffit pour clarifier le besoin et envisager un format d'accompagnement adapté."
+  },
+  "formationsAteliers": {
+    "heroTitle": "Des formats pour gagner en aisance, clarté et impact.",
+    "heroDescription": "Des accompagnements pratiques pour mieux préparer, habiter et transmettre sa parole, en individuel ou en collectif.",
+    "noteText": "Les intitulés ci-dessous structurent la maquette. Programmes, durées, tarifs et publics seront ajustés à partir des informations du client.",
+    "surMesureEyebrow": "Format sur mesure",
+    "surMesureTitle": "Construire un atelier autour d'un besoin réel.",
+    "surMesureText": "Public, objectif, durée, contexte professionnel et contraintes du groupe sont clarifiés avant de proposer un déroulé adapté.",
+    "checklist": [
+      "Diagnostic en amont",
+      "Objectifs partagés",
+      "Exercices contextualisés",
+      "Bilan et pistes de progression"
+    ],
+    "faqEyebrow": "Questions fréquentes",
+    "faqTitle": "Avant de commencer.",
+    "ctaTitle": "Trouvons le format adapté à votre contexte.",
+    "ctaText": "Décrivez votre public, votre objectif et vos contraintes. Le premier échange permettra d'orienter la proposition.",
+    "ctaLabel": "Décrire mon besoin"
+  },
+  "methodePedagogique": {
+    "heroTitle": "Une pédagogie par l'expérience.",
+    "heroDescription": "Comprendre, essayer, observer puis recommencer : la progression passe par des situations concrètes, accompagnées de retours précis.",
+    "derouleEyebrow": "Déroulé type",
+    "derouleTitle": "De l'objectif à l'autonomie.",
+    "derouleText": "Le contenu exact dépendra de l'offre et du public. Ce parcours donne une base claire à personnaliser.",
+    "autonomieTitle": "Le but n'est pas de jouer un rôle, mais de trouver une présence plus juste.",
+    "autonomieText": "Les outils de la scène servent à mieux observer ses habitudes, élargir ses possibilités et prendre appui sur ce qui fonctionne déjà. La méthode définitive sera enrichie avec les mots et les exercices propres au formateur.",
+    "ctaTitle": "Mettre la méthode au service de votre objectif.",
+    "ctaText": "Chaque accompagnement commence par une compréhension précise du contexte et de la situation de prise de parole."
+  },
+  "referencesTemoignages": {
+    "heroTitle": "Des expériences qui se racontent avec justesse.",
+    "heroDescription": "Cette page accueillera les retours des participants et les références dont la publication aura été explicitement autorisée.",
+    "noteText": "Aucun témoignage ni logo fictif n'est utilisé. Les contenus seront ajoutés après réception des textes et autorisations de publication.",
+    "prochainementEyebrow": "Prochainement",
+    "prochainementTitle": "Paroles de participants.",
+    "prochainementText": "Chaque témoignage indiquera clairement son contexte et le niveau d'identification autorisé : prénom, initiales, fonction ou organisation. Cette transparence est plus crédible qu'une accumulation de citations anonymes.",
+    "ctaTitle": "Vous souhaitez organiser un atelier ?",
+    "ctaText": "Présentez-nous votre public, vos enjeux et le contexte de l'intervention pour préparer un premier échange utile.",
+    "ctaLabel": "Présenter mon projet"
+  },
+  "galerie": {
+    "heroTitle": "La voix, le geste et le collectif en images.",
+    "heroDescription": "Les futurs médias montreront les situations de travail, les exercices et l'atmosphère des accompagnements.",
+    "noteText": "Le visuel ci-dessous est une image d'ambiance temporaire générée pour la maquette. Il sera remplacé par les photographies du formateur dès validation des droits de diffusion.",
+    "figcaption": "Visuel d'ambiance temporaire, généré pour la maquette.",
+    "items": [
+      {
+        "title": "Portraits et scènes de travail",
+        "text": "Photographies du formateur en situation."
+      },
+      {
+        "title": "Ateliers collectifs",
+        "text": "Voix, mouvement, écoute et mises en situation."
+      },
+      {
+        "title": "Extraits vidéo",
+        "text": "Présentation de la méthode ou moments d'atelier."
+      }
+    ],
+    "ctaEyebrow": "Votre projet",
+    "ctaTitle": "Imaginons un atelier adapté à votre groupe.",
+    "ctaText": "Le formulaire permet de préciser le contexte, le nombre de participants et l'objectif recherché."
+  },
+  "contact": {
+    "heroTitle": "Parlons de votre prise de parole.",
+    "heroDescription": "Quelques lignes suffisent pour présenter votre besoin. Le formateur pourra ensuite vous proposer un premier échange.",
+    "asideTitle": "Avant d'envoyer",
+    "points": [
+      {
+        "title": "Une demande précise",
+        "text": "Public, contexte, objectif et période envisagée."
+      },
+      {
+        "title": "Un premier échange",
+        "text": "Le système de rendez-vous sera ajouté après validation de l'agenda utilisé."
+      },
+      {
+        "title": "Données protégées",
+        "text": "Les informations servent uniquement à répondre à la demande."
+      }
+    ]
+  },
+  "mentionsLegales": {
+    "heroTitle": "Mentions légales",
+    "heroDescription": "Les informations identifiant l'éditeur et l'hébergeur seront complétées avant l'ouverture publique du site.",
+    "noteText": "Cette page est une trame de travail. Les champs signalés doivent être renseignés et validés avant la mise en ligne.",
+    "editeurTitle": "Éditeur du site",
+    "editeurFields": [
+      "Nom ou raison sociale",
+      "Statut juridique",
+      "Adresse professionnelle",
+      "SIREN / SIRET",
+      "RCS, capital social et TVA si applicables",
+      "Adresse e-mail et téléphone professionnels"
+    ],
+    "directionTitle": "Direction de la publication",
+    "directionText": "Nom du responsable de la publication : à compléter.",
+    "hebergementTitle": "Hébergement",
+    "hebergementText": "Nom de l'hébergeur, raison sociale, adresse et coordonnées : à compléter après le choix de l'hébergement.",
+    "proprieteTitle": "Propriété intellectuelle",
+    "proprieteText": "Les textes, photographies, vidéos, éléments graphiques et autres contenus du site ne peuvent être reproduits ou réutilisés sans l'autorisation de leurs titulaires, sauf exception prévue par la loi.",
+    "creditsTitle": "Crédits",
+    "creditsText": "Crédits photographiques, conception et réalisation : à compléter."
+  },
+  "politiqueConfidentialite": {
+    "heroTitle": "Politique de confidentialité",
+    "heroDescription": "Cette page explique quelles données sont collectées, pourquoi elles le sont et comment exercer ses droits.",
+    "noteText": "Le responsable du traitement, la durée de conservation et les sous-traitants devront être confirmés avant la mise en production.",
+    "responsableTitle": "Responsable du traitement",
+    "responsableText": "Identité, coordonnées postales et adresse de contact RGPD : à compléter.",
+    "formulaireTitle": "Formulaire de contact",
+    "formulaireText": "Le formulaire recueille le nom, l'adresse e-mail, l'objet et le contenu du message. Ces données servent uniquement à comprendre la demande et à y répondre. Les champs obligatoires sont signalés dans le formulaire.",
+    "baseLegaleTitle": "Base légale et destinataires",
+    "baseLegaleText": "Le traitement repose sur le consentement donné lors de l'envoi. Les données sont destinées au formateur et aux prestataires techniques strictement nécessaires à l'acheminement du message. Le prestataire d'e-mail sera indiqué après sa sélection.",
+    "dureeTitle": "Durée de conservation",
+    "dureeText": "La durée appliquée aux demandes de contact est à définir et à documenter avant la mise en ligne.",
+    "droitsTitle": "Vos droits",
+    "droitsText": "Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, la limitation du traitement, ou retirer votre consentement. L'adresse permettant d'exercer ces droits sera ajoutée après confirmation. Vous pouvez également saisir la CNIL.",
+    "cookiesTitle": "Cookies et mesure d'audience",
+    "cookiesText": "Aucun outil de mesure d'audience n'est activé dans la version actuelle. Si un service nécessitant un consentement est ajouté, son fonctionnement et le choix de l'utilisateur seront documentés ici.",
+    "securiteTitle": "Sécurité",
+    "securiteText": "Le site limite les données collectées et met en place des mesures de validation, de limitation des envois et de protection contre les soumissions automatisées. Les échanges seront chiffrés par HTTPS en production."
+  }
+}

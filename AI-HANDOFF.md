@@ -115,13 +115,18 @@ Tous ces elements sont souhaites a terme. Ils ne sont pas tous inclus dans la V1
 - pages legales sous forme de trames ;
 - SEO technique de base ;
 - espace `/admin` de preparation protege par Basic Auth ;
+- edition de tous les textes du site depuis `/admin/contenu` (solution legere
+  par fichier JSON, sans base de donnees ni comptes utilisateur individuels,
+  voir section 6) ;
 - architecture prete pour le multilingue et les modules futurs.
 
 ### V1.5 envisagee
 
-- authentification admin avec sessions ;
+- authentification admin avec sessions (comptes individuels, pas seulement la
+  Basic Auth partagee actuelle) ;
 - base PostgreSQL et Prisma ;
-- edition des formations, temoignages, medias et articles ;
+- gestion des medias et des articles depuis l'admin (l'edition des textes,
+  elle, est deja livree en V1 — voir section 6) ;
 - integration d'un outil de rendez-vous ;
 - collecte newsletter avec consentement ;
 - premiers contenus anglais.
@@ -154,6 +159,7 @@ metier ne sont pas confirmes.
 - `/mentions-legales`
 - `/politique-confidentialite`
 - `/admin`
+- `/admin/contenu`
 
 ### Interface
 
@@ -203,11 +209,48 @@ l'hebergement si le trafic ou l'architecture l'exigent.
 
 ### Administration
 
-- `/admin` est protege par Basic Auth dans `apps/web/src/proxy.ts`.
+- `/admin` est protege par Basic Auth dans `apps/web/src/proxy.ts`, dont le
+  matcher couvre aussi `/api/admin/:path*` (route d'ecriture des contenus).
 - Aucun formulaire de connexion avec session n'existe.
 - Aucun utilisateur n'est stocke en base.
-- Le tableau de bord affiche seulement l'etat de preparation des modules.
+- Le tableau de bord affiche l'etat de preparation des modules, plus un lien
+  vers `/admin/contenu`.
 - Cette protection est temporaire et ne doit pas devenir le back-office final.
+
+### Edition des contenus (`/admin/contenu`)
+
+Ajoutee le 2026-08-19 pour repondre au besoin explicite du proprietaire du
+projet (« modifier tous les textes facilement »), en dehors du perimetre
+initial de la V1.
+
+- Textes stockes dans `apps/web/content-data/site-content.json`, valides par
+  le schema Zod `packages/validators/src/content.ts`
+  (`siteContentSchema`/`SiteContentData`).
+- Lecture/ecriture via `apps/web/src/lib/content-store.ts`
+  (`getContent`/`updateContent`), ecriture atomique (fichier temporaire puis
+  renommage).
+- `POST /api/admin/content` (route protegee, validation Zod complete,
+  reponses `no-store`) reecrit le fichier ; le formulaire est dans
+  `apps/web/src/features/admin/content-editor.tsx`.
+- Toutes les pages publiques + le layout racine (nom de marque, metadata,
+  JSON-LD, manifest) lisent ce fichier a chaque requete
+  (`export const dynamic = "force-dynamic"` sur chaque page) : plus de pages
+  pre-generees statiquement (`○`) pour le contenu editorial, toutes en rendu
+  a la demande (`ƒ`) dans la sortie de `next build`. Voir README.md, section
+  "Journal technique detaille", point 9, pour le detail des raisons
+  techniques (dont un avertissement Turbopack resolu en alignant le `WORKDIR`
+  du conteneur Docker sur `apps/web`).
+- En Docker, ce fichier est monte en volume (`docker-compose.yml`) pour que
+  les modifications survivent aux redemarrages du conteneur et restent
+  suivies par git.
+- Ancien fichier statique `apps/web/src/content/fr/site.ts` supprime (plus
+  aucune reference) : c'est desormais `content-data/site-content.json` la
+  source de verite pour les textes.
+
+Limite assumee (a ne pas confondre avec la V1.5) : un seul fichier partage,
+pas de comptes utilisateur individuels, pas de gestion de medias ni
+d'articles. Voir section 5 pour la distinction avec la base de donnees
+editoriale prevue en V1.5.
 
 ### Base de donnees et authentification
 
@@ -291,8 +334,9 @@ Ordre de priorite en cas de contradiction :
 
 Fichiers principaux :
 
-- `apps/web/src/content/fr/site.ts` : promesse, benefices, offres et methode
-  provisoires.
+- `apps/web/content-data/site-content.json` : tous les textes provisoires du
+  site (promesse, benefices, offres, methode, pages legales, etc.), modifiable
+  depuis `/admin/contenu` (voir section 6, "Edition des contenus").
 - `questionnaire-client-site-eric.txt` : questions encore sans reponse.
 - `recap-bmad-site-eric.txt` : historique fonctionnel.
 - `bmad-01-analyst-brief-site-eric.txt` : brief.

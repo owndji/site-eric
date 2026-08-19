@@ -13,3 +13,7 @@ services:
       - .env
     environment:
       NODE_ENV: production
+    volumes:
+      # Persiste les textes modifies depuis /admin/contenu sur l'hote (fichier
+      # suivi par git) au lieu de les perdre a chaque recreation du conteneur.
+      - ./apps/web/content-data:/app/apps/web/content-data
