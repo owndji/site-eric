@@ -1,4 +1,15 @@
 {
+  "colors": {
+    "ivory": "#F5F1E9",
+    "warm": "#FCFAF6",
+    "ink": "#201F1D",
+    "burgundy": "#711F35",
+    "terracotta": "#A94F38",
+    "copper": "#C8875B",
+    "sage": "#61766A",
+    "mist": "#DCE6E1",
+    "gold": "#C8A04D"
+  },
   "global": {
     "brandName": "Le Corps & la Parole",
     "brandStatus": "Nom provisoire",

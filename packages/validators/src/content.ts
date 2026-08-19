@@ -2,6 +2,11 @@ import { z } from "zod";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 
+const hexColor = z
+  .string()
+  .trim()
+  .regex(/^#[0-9a-fA-F]{6}$/, "Couleur hexadecimale invalide (ex: #711F35)");
+
 const offerSchema = z.object({
   eyebrow: text(60),
   title: text(120),
@@ -21,6 +26,17 @@ const faqItemSchema = z.object({
 });
 
 export const siteContentSchema = z.object({
+  colors: z.object({
+    ivory: hexColor,
+    warm: hexColor,
+    ink: hexColor,
+    burgundy: hexColor,
+    terracotta: hexColor,
+    copper: hexColor,
+    sage: hexColor,
+    mist: hexColor,
+    gold: hexColor
+  }),
   global: z.object({
     brandName: text(120),
     brandStatus: text(120),

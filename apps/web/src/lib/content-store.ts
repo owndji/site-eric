@@ -14,6 +14,29 @@ export async function getContent(): Promise<SiteContentData> {
   return siteContentSchema.parse(JSON.parse(raw));
 }
 
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Sur Windows, un renommage peut echouer temporairement (EPERM/EBUSY) si un
+// autre processus (une requete concurrente qui lit le fichier, un antivirus,
+// un service de synchronisation) le tient ouvert un court instant. POSIX
+// (Linux, donc Docker/production) n'a pas cette contrainte : ce cas ne s'y
+// declenche jamais, les tentatives supplementaires ne coutent rien.
+async function renameWithRetry(from: string, to: string, attempts = 5) {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      await rename(from, to);
+      return;
+    } catch (error) {
+      const isRetryable =
+        error instanceof Error && "code" in error && (error.code === "EPERM" || error.code === "EBUSY");
+      if (!isRetryable || attempt === attempts) throw error;
+      await sleep(50 * attempt);
+    }
+  }
+}
+
 export async function updateContent(input: unknown): Promise<SiteContentData> {
   const parsed = siteContentSchema.parse(input);
   const serialized = `${JSON.stringify(parsed, null, 2)}\n`;
@@ -22,7 +45,7 @@ export async function updateContent(input: unknown): Promise<SiteContentData> {
 
   const tempPath = `${CONTENT_PATH}.${randomUUID()}.tmp`;
   await writeFile(tempPath, serialized, "utf-8");
-  await rename(tempPath, CONTENT_PATH);
+  await renameWithRetry(tempPath, CONTENT_PATH);
 
   return parsed;
 }

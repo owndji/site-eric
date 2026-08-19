@@ -246,11 +246,22 @@ initial de la V1.
 - Ancien fichier statique `apps/web/src/content/fr/site.ts` supprime (plus
   aucune reference) : c'est desormais `content-data/site-content.json` la
   source de verite pour les textes.
+- Les 9 couleurs de la charte graphique (ivoire, blanc chaud, encre,
+  bordeaux, terracotta, cuivre, sauge, brume, or) sont egalement editables
+  depuis `/admin/contenu`, via des variables CSS injectees par le layout
+  (`apps/web/src/lib/colors.ts`) et une configuration Tailwind adaptee
+  (`apps/web/tailwind.config.ts`). Voir README.md, section "Journal
+  technique detaille", point 10.
+- `npm run dev` / `npm run start` chargent desormais le `.env` racine via
+  `dotenv-cli` (bug corrige le 2026-08-19 : Next.js, lance depuis `apps/web`,
+  ne lisait auparavant jamais le `.env` de la racine du monorepo en local —
+  seul Docker fonctionnait correctement, via `docker-compose.yml`).
 
 Limite assumee (a ne pas confondre avec la V1.5) : un seul fichier partage,
 pas de comptes utilisateur individuels, pas de gestion de medias ni
-d'articles. Voir section 5 pour la distinction avec la base de donnees
-editoriale prevue en V1.5.
+d'articles, pas de fusion par champ en cas d'enregistrements concurrents
+(le second ecrase le premier). Voir section 5 pour la distinction avec la
+base de donnees editoriale prevue en V1.5.
 
 ### Base de donnees et authentification
 

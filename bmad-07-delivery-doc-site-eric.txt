@@ -505,3 +505,63 @@ versions au-dela de git. Documente en detail dans README.md, section
 Aucun contenu, texte ou donnee client n'a ete invente : les textes deplaces
 dans site-content.json sont une copie exacte de ceux deja presents dans le
 code avant cette session.
+
+
+20. Mise a jour de livraison - 2026-08-19 (suite, demande explicite :
+    edition des couleurs)
+--------------------------------------------------------------------------
+
+Demande explicite du proprietaire du projet : ajouter l'edition des couleurs
+depuis l'admin, en plus des textes deja livres au point 19.
+
+Etat actuel (en plus des points precedents) :
+- Schema Zod etendu (packages/validators/src/content.ts) : bloc "colors" (9
+  couleurs hexadecimales validees par regex) ajoute a site-content.json.
+- apps/web/tailwind.config.ts : chaque couleur nommee (ivory, warm, ink,
+  burgundy, terracotta, copper, sage, mist, gold) redefinie comme fonction
+  Tailwind referencant une variable CSS (rgb(var(--color-x) / opacite)) au
+  lieu d'un code hexadecimal fixe, pour rester modifiable a l'execution sans
+  toucher aux classes utilitaires deja utilisees dans le reste du code.
+- apps/web/src/lib/colors.ts (buildColorVariablesCss) injecte les valeurs
+  courantes via un <style id="theme-colors"> dans le layout racine, lu a
+  chaque requete comme le reste du contenu.
+- Formulaire d'edition etendu (ColorField dans content-editor.tsx) : 9
+  selecteurs de couleur natifs (input type="color") en tete de
+  /admin/contenu.
+
+Deux bugs reels trouves et corriges en verifiant manuellement ce
+changement (aucun des deux specifique aux couleurs) :
+- .env racine jamais lu par npm run dev / npm run start en local (Next.js ne
+  lit que le .env de son propre dossier, apps/web/, jamais la racine du
+  monorepo) : seul Docker fonctionnait correctement jusqu'ici. Corrige en
+  ajoutant dotenv-cli et en faisant passer ces deux scripts par
+  `dotenv -e .env --` dans le package.json racine. npm run build non
+  concerne (utilise par Docker sans .env disponible dans le contexte de
+  build, par design).
+- Echec intermittent de l'ecriture du fichier de contenu sur Windows
+  (EPERM au renommage final de l'ecriture atomique, verrouillage de fichier
+  plus strict que sur Linux) : corrige par une nouvelle tentative
+  automatique avec delai court (renameWithRetry dans content-store.ts) ;
+  aucun cout sur Linux/Docker, ou le renommage reussit toujours du premier
+  coup.
+
+Limite reelle decouverte en executant les tests E2E en parallele (pas un
+bug de l'ecriture elle-meme) : deux enregistrements concurrents depuis deux
+sessions admin differentes peuvent s'ecraser mutuellement, faute de fusion
+par champ ou de verrou cote serveur. Documentee dans README.md (section
+"Edition des contenus..." et journal technique, point 10) comme limite
+assumee pour un usage a une seule personne a la fois. Tests E2E
+correspondants regroupes dans e2e/admin-editor.spec.ts avec
+test.describe.serial pour eviter ce meme probleme entre les tests
+eux-memes.
+
+Verifications effectuees :
+- npm run lint / typecheck / test (19 tests) / build : tous verts.
+- npm run test:e2e : 17 tests Playwright, tous verts.
+- Test manuel : changement de couleur via l'API admin, verifie applique
+  immediatement sur la page d'accueil (variable CSS mise a jour), sans
+  reconstruction, en local puis en conteneur Docker avec volume monte.
+
+Aucun contenu, texte ou donnee client n'a ete invente : les couleurs
+deplacees dans site-content.json sont une copie exacte de celles deja
+presentes dans tailwind.config.ts avant cette session.

@@ -26,6 +26,14 @@ npm run dev
 
 Ouvrir ensuite `http://localhost:3000`.
 
+`npm run dev` (et `npm run start`) charge automatiquement le fichier `.env`
+de la racine du depot via `dotenv-cli` : c'est necessaire car Next.js, lance
+depuis `apps/web`, ne lirait sinon qu'un `.env` place directement dans
+`apps/web/` (inexistant ici), et jamais celui de la racine — sans ce reglage,
+`ADMIN_BASIC_USER`/`ADMIN_BASIC_PASSWORD` ne seraient jamais pris en compte en
+developpement local (uniquement en Docker, ou `docker-compose.yml` les
+transmet directement au conteneur).
+
 ## Verification
 
 ```powershell
@@ -190,14 +198,15 @@ ci-dessous pour le detail des raisons) : redirection de port sur la box
 definitive, mais suppose domaine et hebergement encore a choisir, section 12
 de `AI-HANDOFF.md`).
 
-## Edition des contenus depuis l'admin
+## Edition des contenus et des couleurs depuis l'admin
 
 Tous les textes visibles du site (accueil, formations, methode, a propos,
 references, galerie, contact, mentions legales, politique de confidentialite,
-en-tete et pied de page) sont modifiables depuis `/admin/contenu`, protege par
-la meme Basic Auth que `/admin`.
+en-tete et pied de page) **et les 9 couleurs de la charte graphique** sont
+modifiables depuis `/admin/contenu`, protege par la meme Basic Auth que
+`/admin`.
 
-**Comment ca marche** : les textes sont stockes dans
+**Comment ca marche** : textes et couleurs sont stockes dans
 `apps/web/content-data/site-content.json` (suivi par git, donc versionne comme
 le reste du code) et lus a chaque visite (`export const dynamic =
 "force-dynamic"` sur chaque page). Enregistrer un formulaire dans
@@ -207,16 +216,30 @@ changement est visible immediatement sur le site public, **sans reconstruire
 ni redemarrer**.
 
 **Ce qui est editable** : titres, descriptions, paragraphes, listes (benefices,
-offres, FAQ, valeurs...) de chaque page.
+offres, FAQ, valeurs...) de chaque page ; les couleurs ivoire, blanc chaud,
+encre, bordeaux, terracotta, cuivre, sauge, brume et or (selecteur de couleur
+natif du navigateur).
 **Ce qui ne l'est pas** (design intentionnel, pas une limite technique) : les
 libelles de navigation et de boutons (« Prendre contact », etc.), consideres
-comme des elements d'interface plutot que du contenu editorial.
+comme des elements d'interface plutot que du contenu editorial ; quelques
+couleurs de base tres secondaires dans `globals.css` (fond de la page avant
+chargement, couleur de selection de texte, anneau de focus) qui restent
+fixes.
 
 **Limites a connaitre avant de compter dessus en production** :
 
 - Un seul fichier, pas de compte utilisateur individuel : tout le monde ayant
   les identifiants `/admin` peut tout modifier. Pas d'historique de versions
   au-dela de ce que git conserve si les changements sont commit.
+- **Un seul fichier partage, pas de fusion par champ** : chaque enregistrement
+  reecrit l'integralite du fichier. Deux personnes qui enregistrent en meme
+  temps depuis deux onglets/navigateurs differents peuvent s'ecraser
+  mutuellement (la deuxieme sauvegarde gagne). Sans consequence pour un usage
+  a une seule personne a la fois.
+- Les couleurs sont libres : rien n'empeche de choisir une combinaison peu
+  lisible (texte clair sur fond clair, par exemple). L'audit d'accessibilite
+  automatise (`npm run test:e2e`) verifie le contraste des couleurs
+  *d'origine*, pas les combinaisons choisies ensuite depuis l'admin.
 - En Docker, ce fichier doit rester monte en volume (deja configure dans
   `docker-compose.yml`) pour que les modifications survivent a un redemarrage
   du conteneur — sans ce volume, un redemarrage perdrait les modifications non
@@ -511,8 +534,8 @@ la facon dont les autres contenus provisoires du projet sont deja suivis.
 `POST /api/admin/content` (avec les identifiants Basic Auth) est apparue
 immediatement sur la page d'accueil sans reconstruction, en conteneur Docker
 avec le volume monte comme en production. Un test end-to-end automatise
-(`e2e/admin-content-editor.spec.ts`) verifie ce comportement en continu et
-restaure la valeur d'origine apres son passage.
+(`e2e/admin-editor.spec.ts`) verifie ce comportement en continu et restaure
+la valeur d'origine apres son passage.
 
 **Incident evite pendant cette verification, note pour la suite** : un premier
 essai de test manuel via PowerShell (`ConvertFrom-Json` / `ConvertTo-Json` puis
@@ -523,3 +546,74 @@ UTF-8 via Node). Le fichier a ete restaure immediatement. A eviter : modifier
 `site-content.json` a la main depuis PowerShell sans forcer l'encodage UTF-8 ;
 passer par `/admin/contenu` (qui encode correctement cote navigateur/Node) ou
 par un editeur de texte configure en UTF-8.
+
+### 10. Couleurs editables et bugs reels trouves en verifiant (session du 2026-08-19, suite)
+
+**Le besoin** : pouvoir changer les couleurs de la charte graphique (9
+couleurs nommees : ivoire, blanc chaud, encre, bordeaux, terracotta, cuivre,
+sauge, brume, or) depuis `/admin/contenu`, comme les textes.
+
+**Pourquoi des variables CSS plutot que republier une nouvelle configuration
+Tailwind a chaque changement** : Tailwind compile les classes utilitaires
+(`bg-burgundy`, `text-burgundy/65`...) en CSS **au moment du build**, avec la
+couleur figee en dur dans la feuille de style. Pour que ces memes classes
+utilitaires, deja utilisees dans une quinzaine de fichiers, restent
+modifiables a l'execution, `tailwind.config.ts` definit chaque couleur comme
+une fonction qui reference une variable CSS (`rgb(var(--color-burgundy) /
+<opacite>)`) plutot qu'un code hexadecimal fixe — pattern standard documente
+par Tailwind pour ce cas d'usage. Les valeurs elles-memes
+(`:root { --color-burgundy: 113 31 53; ... }`) sont injectees par le layout
+racine (`buildColorVariablesCss` dans `apps/web/src/lib/colors.ts`), lu a
+chaque requete comme le reste du contenu. Consequence : aucune des ~15 pages
+et composants qui utilisent `bg-burgundy`, `text-sage`, etc. n'a eu besoin
+d'etre modifiee.
+
+**Pourquoi seulement les 9 couleurs nommees, pas les couleurs de base de
+`globals.css`** (fond de page avant chargement, couleur de selection de
+texte, anneau de focus clavier) : perimetre volontairement circonscrit a la
+charte graphique visible (ce que « changer les couleurs » designe
+naturellement), sans toucher aux quelques reglages techniques de base qui
+servent de filet de securite visuel independamment du contenu editorial.
+
+**Deux bugs reels trouves en verifiant manuellement ce changement, corriges
+dans la foulee** (aucun des deux n'est specifique aux couleurs — les deux
+concernent tout `/admin/contenu`, textes inclus) :
+
+1. **`.env` racine jamais lu en developpement local** : `npm run dev` (script
+   racine) delegue a `next dev` execute depuis `apps/web/` — Next.js ne
+   charge que le `.env` de son propre dossier de projet (`apps/web/`), jamais
+   celui de la racine du monorepo. Les identifiants admin configures dans le
+   `.env` racine (voir `.env.example`) n'etaient donc jamais pris en compte
+   par un `npm run dev` local, uniquement en Docker (ou `docker-compose.yml`
+   les transmet directement au conteneur, un mecanisme different). Corrige en
+   ajoutant `dotenv-cli` et en faisant passer `npm run dev` / `npm run start`
+   par `dotenv -e .env --` (voir `package.json`). `npm run build` n'est pas
+   concerne (Docker l'utilise sans `.env` disponible dans son contexte de
+   build, par design — voir `.dockerignore`).
+
+2. **Echec intermittent de l'enregistrement sur Windows** : `updateContent`
+   (ecriture atomique : fichier temporaire puis renommage) pouvait echouer
+   avec `EPERM: operation not permitted` lors du renommage final. Windows
+   applique un verrouillage de fichier plus strict que Linux : si un autre
+   processus a le fichier ouvert au meme instant (une requete concurrente qui
+   le relit, par exemple), le renommage est temporairement refuse — situation
+   qui ne se produit jamais sur Linux/POSIX (donc jamais en Docker/production
+   ici). Corrige par une nouvelle tentative automatique avec un court delai
+   (`renameWithRetry` dans `content-store.ts`), sans cout sur Linux ou le
+   renommage reussit toujours du premier coup.
+
+**Une limite reelle decouverte (pas un bug, un choix d'architecture a
+connaitre)** : deux enregistrements concurrents depuis deux onglets/sessions
+differentes peuvent s'ecraser mutuellement, car chaque sauvegarde reecrit
+l'intégralite du fichier a partir de l'etat charge au moment de l'ouverture du
+formulaire — pas de fusion par champ ni de verrou cote serveur. Decouverte en
+executant les tests E2E du texte et des couleurs en parallele (comportement
+par defaut de Playwright) : le second test ecrasait le champ modifie par le
+premier avec sa propre copie, plus ancienne. Corrige cote tests avec
+`test.describe.serial` (`e2e/admin-editor.spec.ts`), qui garantit qu'ils
+s'executent l'un apres l'autre. Cote application, ce n'est pas corrige :
+c'est une limite assumee et documentee (voir "Edition des contenus et des
+couleurs..." ci-dessus), raisonnable pour un usage a une seule personne a la
+fois, mais a garder en tete si plusieurs personnes doivent editer en meme
+temps a l'avenir (solution : verrou optimiste ou vraie base de donnees,
+V1.5).

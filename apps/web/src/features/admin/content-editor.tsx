@@ -71,6 +71,48 @@ function Field({
   );
 }
 
+function ColorField({
+  path,
+  label,
+  content,
+  onChange
+}: {
+  path: FieldPath;
+  label: string;
+  content: SiteContentData;
+  onChange: (path: FieldPath, value: string) => void;
+}) {
+  const value = getIn(content, path) || "#000000";
+  const inputId = path.join("-");
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    onChange(path, event.target.value);
+  }
+
+  return (
+    <label className="grid gap-1.5" htmlFor={inputId}>
+      <span className="text-xs font-semibold uppercase tracking-wide text-ink/65">{label}</span>
+      <span className="flex items-center gap-3">
+        <input
+          id={inputId}
+          type="color"
+          className="focus-ring size-11 shrink-0 cursor-pointer rounded-[3px] border border-ink/20 bg-warm p-1"
+          value={value}
+          onChange={handleChange}
+        />
+        <input
+          type="text"
+          aria-label={`${label} (code hexadecimal)`}
+          className="focus-ring w-28 rounded-[3px] border border-ink/20 bg-warm px-3 py-2 text-sm uppercase text-ink"
+          value={value}
+          maxLength={7}
+          onChange={handleChange}
+        />
+      </span>
+    </label>
+  );
+}
+
 function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
     <details open className="border border-ink/15 bg-ivory p-5 sm:p-6">
@@ -150,6 +192,23 @@ export function ContentEditor({ initialContent }: { initialContent: SiteContentD
           ) : null}
         </div>
       </div>
+
+      <Section
+        title="Couleurs"
+        description="S'appliquent a tout le site des l'enregistrement. Les 4 premieres (ivoire, blanc chaud, encre, sauge) sont les fonds et textes principaux : les modifier fortement peut nuire a la lisibilite."
+      >
+        <div className="grid gap-5 sm:grid-cols-3">
+          <ColorField path={["colors", "ivory"]} label="Ivoire (fond secondaire)" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "warm"]} label="Blanc chaud (fond principal)" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "ink"]} label="Encre (texte principal)" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "burgundy"]} label="Bordeaux (accent principal)" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "terracotta"]} label="Terracotta (accent secondaire)" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "copper"]} label="Cuivre" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "sage"]} label="Sauge" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "mist"]} label="Brume" content={content} onChange={handleChange} />
+          <ColorField path={["colors", "gold"]} label="Or" content={content} onChange={handleChange} />
+        </div>
+      </Section>
 
       <Section title="Général (en-tête, pied de page)">
         <Field path={["global", "brandName"]} label="Nom de la marque" content={content} onChange={handleChange} maxLength={120} />

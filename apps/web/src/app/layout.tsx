@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { buildColorVariablesCss } from "@/lib/colors";
 import { getContent } from "@/lib/content-store";
 import "./globals.css";
 
@@ -65,7 +66,7 @@ export default async function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   const content = await getContent();
-  const { global } = content;
+  const { global, colors } = content;
 
   const websiteSchema = {
     "@context": "https://schema.org",
@@ -79,6 +80,7 @@ export default async function RootLayout({
   return (
     <html lang="fr" data-scroll-behavior="smooth">
       <body className="antialiased">
+        <style id="theme-colors" dangerouslySetInnerHTML={{ __html: buildColorVariablesCss(colors) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
