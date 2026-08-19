@@ -25,21 +25,21 @@ export default function ContactPage() {
                 <Mail aria-hidden="true" className="mt-0.5 shrink-0 text-sage" size={22} />
                 <div>
                   <h3 className="font-semibold">Une demande précise</h3>
-                  <p className="mt-1 text-sm leading-6 text-ink/60">Public, contexte, objectif et période envisagée.</p>
+                  <p className="mt-1 text-sm leading-6 text-ink/65">Public, contexte, objectif et période envisagée.</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <CalendarDays aria-hidden="true" className="mt-0.5 shrink-0 text-sage" size={22} />
                 <div>
                   <h3 className="font-semibold">Un premier échange</h3>
-                  <p className="mt-1 text-sm leading-6 text-ink/60">Le système de rendez-vous sera ajouté après validation de l'agenda utilisé.</p>
+                  <p className="mt-1 text-sm leading-6 text-ink/65">Le système de rendez-vous sera ajouté après validation de l'agenda utilisé.</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-sage" size={22} />
                 <div>
                   <h3 className="font-semibold">Données protégées</h3>
-                  <p className="mt-1 text-sm leading-6 text-ink/60">Les informations servent uniquement à répondre à la demande.</p>
+                  <p className="mt-1 text-sm leading-6 text-ink/65">Les informations servent uniquement à répondre à la demande.</p>
                 </div>
               </div>
             </div>

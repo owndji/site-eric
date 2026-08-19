@@ -1,6 +1,7 @@
 # Passation IA - Site Eric
 
-Derniere mise a jour : 2026-08-19
+Derniere mise a jour : 2026-08-19 (ajout tests Vitest, CI GitHub Actions,
+Dockerisation, tests E2E Playwright et corrections d'accessibilite)
 
 Ce document est le point d'entree recommande pour toute IA ou tout developpeur
 qui reprend le projet. Il distingue les besoins confirmes, les hypotheses de la
@@ -164,7 +165,8 @@ metier ne sont pas confirmes.
 - Composants partages : `PageHero`, `SectionHeading`, `CtaBand` et
   `TemporaryNote`.
 - Visuel temporaire genere par IA dans
-  `apps/web/public/images/hero-atelier-temporaire.png`.
+  `apps/web/public/images/hero-atelier-temporaire.jpg` (converti en JPEG
+  optimise le 2026-08-19, ~120 Ko contre ~2 Mo pour le PNG d'origine).
 
 Le visuel temporaire ne represente pas le client et doit etre remplace par une
 photo autorisee avant publication.
@@ -353,12 +355,22 @@ npm run build
 
 ## 11. Baseline qualite connue
 
-Derniere validation complete : 2026-08-15.
+Derniere validation complete : 2026-08-19 (session Docker + E2E + accessibilite).
 
 - `npm run lint` : OK.
 - `npm run typecheck` : OK.
-- `npm run build` : OK.
-- Audit npm apres mise a jour : zero vulnerabilite connue a cette date.
+- `npm run test` : OK, 19 tests Vitest (schema Zod contact + route API contact).
+- `npm run build` : OK (`output: "standalone"` actif).
+- `npm run test:e2e` : OK, 15 tests Playwright (navigation, formulaire de
+  contact, `/admin`, sitemap/robots, audit accessibilite axe-core WCAG 2 A/AA
+  sur les 9 pages publiques).
+- Image Docker (`docker build` + `docker run`) : build OK, toutes les pages
+  publiques verifiees en HTTP 200, `/admin` en 401 sans identifiants.
+- Audit npm : zero vulnerabilite connue a cette date (y compris apres ajout de
+  `sharp`, pinnee en `^0.35.3` pour eviter la CVE des versions `<0.35.0`).
+- CI GitHub Actions (`.github/workflows/ci.yml`) execute lint, typecheck, test,
+  build, installation des navigateurs Playwright puis tests E2E sur chaque push
+  et pull request vers `main`.
 - Toutes les pages, sitemap, robots et manifest : HTTP 200.
 - Contact valide en mode apercu : HTTP 202.
 - Contact invalide : HTTP 400.
@@ -366,9 +378,18 @@ Derniere validation complete : 2026-08-15.
 - Sixieme demande dans la meme minute : HTTP 429.
 - Admin sans identifiants : HTTP 401.
 
-La verification visuelle automatisee dans le navigateur integre n'a pas pu etre
-terminee car sa politique bloquait `localhost`. Refaire une QA visuelle desktop
-et mobile dans un navigateur local autorise avant publication.
+Les tests couvrent : validation des champs (longueurs, e-mail, consentement,
+honeypot), verification d'origine, taille de corps, rate limiting et mode
+apercu de l'envoi d'e-mail. Ils ne couvrent pas encore l'envoi reel via Brevo
+ou Resend (necessite des cles API reelles, hors scope tant que le fournisseur
+n'est pas confirme).
+
+L'audit accessibilite automatise (axe-core via Playwright, criteres WCAG 2 A et
+AA) a mis en evidence et corrige plusieurs contrastes de texte insuffisants
+(footer, en-tete, cartes d'offres, bandeau CTA, formulaire de contact) et une
+structure `<dl>` invalide sur `/formations-ateliers`. Cet audit reste
+automatise : une QA visuelle manuelle desktop et mobile dans un navigateur reel
+(rendu fin, zoom, lecteur d'ecran) est toujours recommandee avant publication.
 
 ## 12. Informations encore attendues du client
 
@@ -398,14 +419,27 @@ Elements les plus bloquants pour finaliser la V1 :
 
 Peuvent avancer sans nouvelles reponses :
 
-- ajouter des tests unitaires pour le schema Zod ;
-- ajouter des tests d'integration de l'API contact ;
-- configurer des tests E2E ;
-- auditer l'accessibilite et le responsive ;
-- ameliorer la documentation technique ;
-- preparer une strategie de deploiement comparee, sans acheter de service ;
-- optimiser l'image temporaire et les performances ;
-- ajouter une CI GitHub pour lint, typecheck et build.
+- ~~ajouter des tests unitaires pour le schema Zod~~ fait le 2026-08-19
+  (`packages/validators/src/index.test.ts`) ;
+- ~~ajouter des tests d'integration de l'API contact~~ fait le 2026-08-19
+  (`apps/web/src/app/api/contact/route.test.ts`) ;
+- ~~ajouter une CI GitHub pour lint, typecheck et build~~ fait le 2026-08-19,
+  etendue aux tests (`.github/workflows/ci.yml`) ;
+- ~~configurer des tests E2E~~ fait le 2026-08-19 (Playwright, `e2e/`,
+  `playwright.config.ts`, integres a la CI) ;
+- ~~auditer l'accessibilite~~ fait partiellement le 2026-08-19 : audit
+  automatise axe-core (WCAG 2 A/AA) sur les 9 pages publiques, integre en CI ;
+  contrastes et structure `<dl>` corriges. Reste a faire : audit manuel
+  clavier/lecteur d'ecran et revue du responsive sur appareils reels ;
+- ameliorer la documentation technique : fait partiellement le 2026-08-19
+  (README section "Deploiement Docker" et tests E2E) ;
+- ~~preparer une base de deploiement Docker, sans acheter de service~~ fait le
+  2026-08-19 (`Dockerfile`, `docker-compose.yml`, build multi-stage
+  `output: "standalone"`, verifie en local). Le choix de l'hebergement definitif
+  et de l'option d'exposition reseau pour une demo client reste a valider
+  (voir README, "Rendre la demo visible par le client depuis chez lui") ;
+- ~~optimiser l'image temporaire~~ fait le 2026-08-19 (PNG 1,9 Mo converti en
+  JPEG optimise ~120 Ko via `sharp`, `hero-atelier-temporaire.jpg`).
 
 Doivent attendre une decision ou du contenu :
 
@@ -427,12 +461,17 @@ Doivent attendre une decision ou du contenu :
 4. Confirmer le perimetre exact du lancement.
 5. Choisir domaine, hebergement et service email.
 6. Configurer l'envoi reel et effectuer un test de bout en bout.
-7. Faire la QA visuelle, responsive et accessibilite.
-8. Ajouter la CI.
+7. Faire la QA visuelle manuelle (desktop, mobile, clavier, lecteur d'ecran) ;
+   l'audit d'accessibilite automatise (axe-core) est fait depuis le 2026-08-19.
+8. ~~Ajouter la CI.~~ Fait le 2026-08-19 (`.github/workflows/ci.yml`), etendue
+   aux tests E2E le meme jour.
 9. Implementer DB et authentification seulement si le back-office est confirme
    pour la version concernee.
 10. Traiter reservation et paiement comme modules separes apres validation du
     parcours metier.
+11. Valider avec le proprietaire du projet l'option d'exposition reseau pour
+    montrer la demo Docker au client (tunnel temporaire recommande, voir
+    README) avant de la mettre en place.
 
 ## 15. Definition of Done avant publication publique
 

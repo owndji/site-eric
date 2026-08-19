@@ -108,7 +108,7 @@ export function ContactForm() {
       </label>
       <label className="grid gap-2">
         <span className="flex items-center justify-between gap-3 text-sm font-semibold">
-          Message <span className="font-normal text-ink/45">{values.message.length}/4000</span>
+          Message <span className="font-normal text-ink/65">{values.message.length}/4000</span>
         </span>
         <textarea
           className={`${fieldClassName} min-h-44 resize-y py-3`}
@@ -150,7 +150,7 @@ export function ContactForm() {
         </span>
       </label>
       <div className="flex flex-col gap-3 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-ink/45"><span aria-hidden="true">*</span> Champs obligatoires</p>
+        <p className="text-xs text-ink/65"><span aria-hidden="true">*</span> Champs obligatoires</p>
         <button
           className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-[4px] bg-burgundy px-6 font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
           type="submit"

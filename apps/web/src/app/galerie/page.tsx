@@ -27,14 +27,14 @@ export default function GalleryPage() {
           <figure className="mt-10">
             <div className="relative aspect-[16/9] min-h-[320px] overflow-hidden bg-ink">
               <Image
-                src="/images/hero-atelier-temporaire.png"
+                src="/images/hero-atelier-temporaire.jpg"
                 alt="Image d'ambiance temporaire représentant un atelier collectif"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1280px"
                 className="object-cover"
               />
             </div>
-            <figcaption className="mt-3 text-xs text-ink/50">Visuel d'ambiance temporaire, généré pour la maquette.</figcaption>
+            <figcaption className="mt-3 text-xs text-ink/65">Visuel d'ambiance temporaire, généré pour la maquette.</figcaption>
           </figure>
 
           <div className="mt-12 grid gap-px bg-ink/15 md:grid-cols-3">
@@ -46,7 +46,7 @@ export default function GalleryPage() {
               <article key={String(title)} className="min-h-60 bg-ivory p-6">
                 <Icon aria-hidden="true" className="text-sage" size={27} strokeWidth={1.6} />
                 <h2 className="mt-10 font-serif text-2xl font-semibold text-burgundy">{String(title)}</h2>
-                <p className="mt-3 leading-7 text-ink/60">{String(text)}</p>
+                <p className="mt-3 leading-7 text-ink/65">{String(text)}</p>
               </article>
             ))}
           </div>

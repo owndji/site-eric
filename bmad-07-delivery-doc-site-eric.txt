@@ -352,3 +352,95 @@ Suite apres reponse du client :
 - choisir domaine, hebergement et fournisseur email ;
 - decider quelles fonctions sont necessaires au lancement ;
 - definir le schema de donnees et l'authentification selon le perimetre admin.
+
+
+17. Mise a jour de livraison - 2026-08-19
+------------------------------------------
+
+Etat actuel (en plus du point precedent) :
+- Vitest installe et configure (vitest.config.mts) pour packages/ et apps/web.
+- Tests unitaires du schema Zod de contact : 11 cas
+  (packages/validators/src/index.test.ts).
+- Tests d'integration de la route POST /api/contact : 8 cas couvrant mode
+  apercu, validation, JSON malforme, origine, taille de corps, honeypot et
+  rate limiting (apps/web/src/app/api/contact/route.test.ts).
+- CI GitHub Actions ajoutee (.github/workflows/ci.yml) : lint, typecheck,
+  test, build sur push et pull request vers main, Node 22.
+
+Commandes validees :
+- npm run lint
+- npm run typecheck
+- npm run test (19 tests, tous verts)
+- npm run build
+- npm audit (zero vulnerabilite)
+
+Reste dans la liste des taches non bloquees (section 13 AI-HANDOFF.md) :
+- tests E2E ;
+- audit accessibilite et responsive ;
+- documentation technique complementaire ;
+- strategie de deploiement comparee ;
+- optimisation de l'image temporaire et des performances.
+
+Aucun contenu, texte ou donnee client n'a ete invente pour ce travail : il
+s'agit uniquement de fondations qualite/techniques.
+
+
+18. Mise a jour de livraison - 2026-08-19 (suite, session Docker)
+-------------------------------------------------------------------
+
+Etat actuel (en plus du point precedent) :
+- Dockerisation : Dockerfile multi-stage (deps/builder/runner) sur node:22-
+  alpine, .dockerignore, docker-compose.yml. apps/web/next.config.ts utilise
+  desormais output: "standalone" avec outputFileTracingRoot adapte au
+  monorepo npm workspaces. Image construite et testee en local : toutes les
+  pages publiques repondent HTTP 200, /admin repond 401 sans identifiants.
+- sharp ajoute comme dependance de apps/web (^0.35.3, version choisie pour
+  eviter la CVE des versions sharp <0.35.0) pour l'optimisation d'images
+  next/image en environnement self-hosted/Docker.
+- Image hero temporaire recompressee : PNG 1536x1024 (~1,9 Mo) converti en
+  JPEG optimise (~120 Ko) via sharp, memes dimensions. Fichier renomme
+  hero-atelier-temporaire.png -> hero-atelier-temporaire.jpg, toutes les
+  references mises a jour (page d'accueil, galerie, Open Graph/Twitter card).
+- Tests E2E ajoutes avec Playwright (playwright.config.ts, dossier e2e/) :
+  15 tests couvrant navigation desktop/mobile, formulaire de contact
+  (validation + mode apercu), protection /admin, sitemap/robots, et un audit
+  d'accessibilite automatise (axe-core, tags wcag2a/wcag2aa) sur les 9 pages
+  publiques.
+- L'audit axe-core a revele des bugs reels corriges dans ce meme travail :
+  plusieurs contrastes de texte insuffisants (footer, sous-titre d'en-tete,
+  cartes d'offres, bandeau CTA sur fond sauge, formulaire de contact) et une
+  structure <dl> invalide sur /formations-ateliers (dt/dd mal imbriques avec
+  une icone). Les numeros decoratifs "01/02/03" des cartes d'offres sont
+  desormais aria-hidden (purement visuels) en plus d'un contraste corrige.
+- Deux avertissements de performance corriges : data-scroll-behavior="smooth"
+  sur <html> et loading="eager" explicite sur l'image hero (LCP).
+- CI GitHub Actions (.github/workflows/ci.yml) etendue : installation des
+  navigateurs Playwright (chromium) puis npm run test:e2e apres le build,
+  avec upload du rapport Playwright en cas d'echec.
+- README.md complete : section "Deploiement Docker" (build/run, variables au
+  build, options d'exposition reseau pour une demo client) et section tests
+  E2E.
+
+Commandes validees :
+- npm run lint
+- npm run typecheck
+- npm run test (19 tests, tous verts)
+- npm run build
+- npm run test:e2e (15 tests Playwright, tous verts)
+- npm audit (zero vulnerabilite, y compris apres ajout de sharp)
+- docker build + docker run : image fonctionnelle, verifiee manuellement
+
+Decision explicitement laissee au proprietaire du projet (hors perimetre de
+cette session, touche a l'exposition reseau du domicile) :
+- quelle option utiliser pour rendre la demo Docker visible par le client
+  depuis chez lui (tunnel temporaire type Cloudflare Tunnel/ngrok, ouverture
+  de port sur la box, ou hebergement reel) - detaille dans README.md.
+
+Reste dans la liste des taches non bloquees (section 13 AI-HANDOFF.md) :
+- QA visuelle manuelle desktop/mobile et audit clavier / lecteur d'ecran
+  (l'audit automatise axe-core est fait, mais ne remplace pas un controle
+  humain) ;
+- documentation technique complementaire au-dela de Docker et E2E.
+
+Aucun contenu, texte ou donnee client n'a ete invente pour ce travail : il
+s'agit uniquement de fondations techniques (infrastructure, tests, qualite).

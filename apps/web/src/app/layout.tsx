@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "Communication orale, présence et confiance par les outils du théâtre.",
     images: [
       {
-        url: "/images/hero-atelier-temporaire.png",
+        url: "/images/hero-atelier-temporaire.jpg",
         width: 1536,
         height: 1024,
         alt: "Atelier collectif de prise de parole"
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Formation théâtre et prise de parole",
     description: "Communication orale, présence et confiance par les outils du théâtre.",
-    images: ["/images/hero-atelier-temporaire.png"]
+    images: ["/images/hero-atelier-temporaire.jpg"]
   },
   robots: {
     index: true,
@@ -68,7 +68,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="fr">
+    <html lang="fr" data-scroll-behavior="smooth">
       <body className="antialiased">
         <script
           type="application/ld+json"

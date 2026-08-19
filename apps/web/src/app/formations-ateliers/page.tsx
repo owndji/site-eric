@@ -31,28 +31,28 @@ export default function WorkshopsPage() {
               <article key={offer.title} className="flex min-h-[29rem] flex-col bg-ivory p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-bold uppercase text-terracotta">{offer.eyebrow}</p>
-                  <span className="font-serif text-xl text-ink/30">0{index + 1}</span>
+                  <span aria-hidden="true" className="font-serif text-xl text-ink/65">0{index + 1}</span>
                 </div>
                 <h2 className="text-balance mt-7 font-serif text-3xl font-semibold leading-tight text-burgundy">
                   {offer.title}
                 </h2>
                 <p className="mt-5 leading-7 text-ink/65">{offer.summary}</p>
-                <dl className="mt-8 grid gap-4 border-t border-ink/10 pt-6 text-sm">
+                <div className="mt-8 grid gap-4 border-t border-ink/10 pt-6 text-sm">
                   <div className="flex gap-3">
                     <Users aria-hidden="true" className="shrink-0 text-sage" size={19} />
-                    <div>
+                    <dl>
                       <dt className="font-semibold">Public envisagé</dt>
-                      <dd className="mt-1 text-ink/60">{offer.audience}</dd>
-                    </div>
+                      <dd className="mt-1 text-ink/65">{offer.audience}</dd>
+                    </dl>
                   </div>
                   <div className="flex gap-3">
                     <Clock3 aria-hidden="true" className="shrink-0 text-sage" size={19} />
-                    <div>
+                    <dl>
                       <dt className="font-semibold">Format envisagé</dt>
-                      <dd className="mt-1 text-ink/60">{offer.format}</dd>
-                    </div>
+                      <dd className="mt-1 text-ink/65">{offer.format}</dd>
+                    </dl>
                   </div>
-                </dl>
+                </div>
                 <Link
                   href={`/contact?objet=${encodeURIComponent(offer.title)}`}
                   className="focus-ring mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-burgundy hover:text-ink"

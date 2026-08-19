@@ -23,7 +23,7 @@ export function Footer() {
           </Link>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase text-warm/45">
+          <p className="text-xs font-semibold uppercase text-warm/65">
             Navigation
           </p>
           <div className="mt-4 grid gap-3 text-sm text-warm/75">
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase text-warm/45">
+          <p className="text-xs font-semibold uppercase text-warm/65">
             Informations
           </p>
           <div className="mt-4 grid gap-3 text-sm text-warm/75">
@@ -48,7 +48,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-warm/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-warm/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-warm/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteContent.brandName}</p>
           <p>Site en cours de finalisation</p>
         </div>

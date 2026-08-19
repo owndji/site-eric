@@ -18,11 +18,11 @@ export function CtaBand({
     <section className="bg-sage text-warm">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[1fr_auto] md:items-end md:py-16">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase text-gold">{eyebrow}</p>
+          <p className="text-xs font-bold uppercase text-warm">{eyebrow}</p>
           <h2 className="text-balance mt-3 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-warm/75">{text}</p>
+          <p className="mt-4 max-w-2xl leading-7 text-warm">{text}</p>
         </div>
         <Link
           href="/contact"

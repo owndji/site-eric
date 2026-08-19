@@ -12,10 +12,11 @@ export default function HomePage() {
     <>
       <section className="relative flex min-h-[calc(100svh-94px)] items-center overflow-hidden bg-ink sm:min-h-[72svh]">
         <Image
-          src="/images/hero-atelier-temporaire.png"
+          src="/images/hero-atelier-temporaire.jpg"
           alt="Exercice collectif de prise de parole dans un studio de répétition"
           fill
           priority
+          loading="eager"
           sizes="100vw"
           className="object-cover object-[68%_center]"
         />
@@ -92,7 +93,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-bold uppercase text-terracotta">{offer.eyebrow}</p>
-                  <span className="font-serif text-xl text-ink/30">0{index + 1}</span>
+                  <span aria-hidden="true" className="font-serif text-xl text-ink/65">0{index + 1}</span>
                 </div>
                 <h3 className="text-balance mt-5 font-serif text-3xl font-semibold leading-tight text-burgundy">
                   {offer.title}

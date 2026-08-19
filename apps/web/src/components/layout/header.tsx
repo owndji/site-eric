@@ -25,7 +25,7 @@ export function Header() {
           <span className="block truncate font-serif text-xl font-semibold text-burgundy sm:text-2xl">
             {siteContent.brandName}
           </span>
-          <span className="block text-[10px] font-semibold uppercase text-ink/55">
+          <span className="block text-[10px] font-semibold uppercase text-ink/70">
             Formation & prise de parole
           </span>
         </Link>

@@ -41,7 +41,7 @@ export default function AdminPage() {
             <article key={module.title} className="min-h-56 bg-ivory p-6">
               <module.icon aria-hidden="true" className="text-sage" size={26} strokeWidth={1.7} />
               <h2 className="mt-9 font-serif text-2xl font-semibold text-burgundy">{module.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-ink/60">{module.description}</p>
+              <p className="mt-3 text-sm leading-6 text-ink/65">{module.description}</p>
             </article>
           ))}
         </div>
@@ -69,7 +69,7 @@ function StatusItem({ ready, label }: { ready: boolean; label: string }) {
         <CircleDashed aria-hidden="true" className="text-terracotta" size={20} />
       )}
       <span>{label}</span>
-      <span className="ml-auto text-xs font-normal text-ink/45">{ready ? "Prêt" : "À configurer"}</span>
+      <span className="ml-auto text-xs font-normal text-ink/65">{ready ? "Prêt" : "À configurer"}</span>
     </div>
   );
 }
