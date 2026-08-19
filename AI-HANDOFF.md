@@ -193,7 +193,12 @@ Protections implementees :
 - trim et limites de longueur ;
 - honeypot ;
 - limite de corps HTTP ;
-- verification de l'origine lorsqu'elle est fournie ;
+- verification de l'origine lorsqu'elle est fournie, calculee a partir des
+  en-tetes `X-Forwarded-Proto`/`X-Forwarded-Host` (avec repli sur `Host`) et
+  non de `request.nextUrl.origin` (bug corrige le 2026-08-19 : ce dernier
+  reflete l'adresse d'ecoute interne du serveur — `https://0.0.0.0:3000`
+  observe derriere le conteneur Docker — et rejetait a tort les demandes
+  legitimes envoyees via un reverse proxy comme Cloudflare Tunnel) ;
 - rate limiting en memoire : cinq demandes par minute et par cle client ;
 - reponses `no-store` ;
 - pas de donnees personnelles completes dans les logs.

@@ -82,6 +82,38 @@ describe("POST /api/contact", () => {
     expect(response.status).toBe(202);
   });
 
+  it("accepte l'origine publique derriere un reverse proxy (X-Forwarded-Proto/Host)", async () => {
+    // Cas reel derriere Docker + Cloudflare Tunnel : l'URL interne de la
+    // requete (ENDPOINT, http://localhost:3000) differe de l'hote public vu
+    // par le navigateur. Sans honorer X-Forwarded-*, cette demande legitime
+    // serait rejetee a tort (bug reel corrige le 2026-08-19).
+    const response = await POST(
+      makeRequest({
+        headers: {
+          origin: "https://mon-tunnel.trycloudflare.com",
+          "x-forwarded-proto": "https",
+          "x-forwarded-host": "mon-tunnel.trycloudflare.com",
+          "x-forwarded-for": "203.0.113.20"
+        }
+      })
+    );
+    expect(response.status).toBe(202);
+  });
+
+  it("rejette une origine differente de l'hote transmis par le reverse proxy", async () => {
+    const response = await POST(
+      makeRequest({
+        headers: {
+          origin: "https://site-malveillant.example",
+          "x-forwarded-proto": "https",
+          "x-forwarded-host": "mon-tunnel.trycloudflare.com",
+          "x-forwarded-for": "203.0.113.21"
+        }
+      })
+    );
+    expect(response.status).toBe(403);
+  });
+
   it("rejette un corps annonce comme trop volumineux", async () => {
     const response = await POST(
       makeRequest({

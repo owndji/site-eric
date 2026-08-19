@@ -617,3 +617,45 @@ couleurs..." ci-dessus), raisonnable pour un usage a une seule personne a la
 fois, mais a garder en tete si plusieurs personnes doivent editer en meme
 temps a l'avenir (solution : verrou optimiste ou vraie base de donnees,
 V1.5).
+
+### 11. Formulaire de contact rejete a tort derriere le tunnel (bug reel, corrige)
+
+**Le signalement** : en testant le formulaire de contact dans le conteneur
+Docker expose via Cloudflare Tunnel, la requete etait rejetee avec « Origine
+de la demande non autorisee » (HTTP 403), alors qu'elle provenait bien du
+site lui-meme.
+
+**Cause reelle, verifiee en reproduisant le scenario** :
+`apps/web/src/app/api/contact/route.ts` comparait l'en-tete `Origin` envoye
+par le navigateur a `request.nextUrl.origin`. Ce dernier ne reflete pas
+l'hote public reel : en ajoutant un log temporaire, la valeur observee
+derriere le conteneur Docker etait `https://0.0.0.0:3000` — l'adresse
+d'ecoute interne du serveur (`HOSTNAME=0.0.0.0` dans le `Dockerfile`), sans
+rapport avec le nom de domaine utilise par le visiteur. Le navigateur envoie
+correctement `Origin: https://<tunnel>.trycloudflare.com`, mais la
+comparaison echouait systematiquement des que le site est servi derriere un
+proxy qui termine le HTTPS (Cloudflare Tunnel ici, mais aussi n'importe quel
+hebergement reel avec reverse proxy/CDN devant l'application) : un probleme
+qui aurait donc resurgi en production, pas seulement en demo.
+
+**Corrige** en remplacant `request.nextUrl.origin` par une origine
+recalculee a partir des en-tetes `X-Forwarded-Proto` et `X-Forwarded-Host`
+(avec repli sur `Host` puis sur `request.nextUrl` en absence de proxy, pour
+le developpement local direct) — fonction `getExpectedOrigin` dans
+`route.ts`. Ces en-tetes sont correctement renseignes par Cloudflare Tunnel
+(verifie empiriquement). Hypothese de securite assumee et documentee dans le
+code : ces en-tetes ne sont dignes de confiance que si le serveur n'est
+jamais expose directement sur internet sans un proxy devant lui — ce que ce
+projet recommande deja (voir "Rendre la demo visible...").
+
+**Verifie apres correction** (via le tunnel Cloudflare, requetes reelles) :
+- Origine = URL publique reelle (`https://<tunnel>.trycloudflare.com`) :
+  acceptee (passe le controle d'origine ; le 503 ensuite observe est normal,
+  c'est l'absence de fournisseur email configure, comportement volontaire).
+- Origine falsifiee (un domaine tiers quelconque) : toujours rejetee en 403,
+  la protection reste efficace.
+- Requete sans en-tete Origin : toujours acceptee, comme avant.
+
+Deux tests unitaires ajoutes (`apps/web/src/app/api/contact/route.test.ts`)
+qui simulent une requete derriere un reverse proxy via les en-tetes
+`X-Forwarded-*`, pour eviter une regression future.

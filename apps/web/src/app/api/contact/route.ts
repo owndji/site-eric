@@ -20,6 +20,25 @@ function json(message: string, status = 200, extraHeaders?: HeadersInit) {
   );
 }
 
+// request.nextUrl.origin reflète l'adresse d'écoute interne du serveur
+// (ex: "https://0.0.0.0:3000" derrière le conteneur Docker), pas l'hôte
+// public réel : inutilisable pour comparer à l'en-tête Origin envoyé par le
+// navigateur. On reconstruit l'origine publique à partir des en-têtes
+// X-Forwarded-*, que les reverse proxies (Cloudflare Tunnel, nginx...)
+// renseignent correctement, avec repli sur l'en-tête Host pour un accès
+// direct sans proxy (dev local). Hypothèse : le serveur n'est jamais exposé
+// directement sur internet sans un proxy devant lui (voir README, "Rendre la
+// demo visible..."), donc ces en-têtes ne sont pas falsifiables par un tiers.
+function getExpectedOrigin(request: NextRequest): string {
+  const protocol =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ??
+    request.nextUrl.protocol.replace(":", "");
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host;
+
+  return `${protocol}://${host}`;
+}
+
 function getClientKey(request: NextRequest) {
   return (
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -53,7 +72,7 @@ function isRateLimited(key: string) {
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
 
-  if (origin && origin !== request.nextUrl.origin) {
+  if (origin && origin !== getExpectedOrigin(request)) {
     return json("Origine de la demande non autorisée.", 403);
   }
 

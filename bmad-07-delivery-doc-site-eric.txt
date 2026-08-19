@@ -565,3 +565,40 @@ Verifications effectuees :
 Aucun contenu, texte ou donnee client n'a ete invente : les couleurs
 deplacees dans site-content.json sont une copie exacte de celles deja
 presentes dans tailwind.config.ts avant cette session.
+
+
+21. Mise a jour de livraison - 2026-08-19 (suite, bug signale : formulaire
+    de contact rejete derriere le tunnel)
+--------------------------------------------------------------------------
+
+Signalement recu (test du formulaire de contact dans le conteneur Docker
+expose via Cloudflare Tunnel) : la requete etait rejetee en HTTP 403
+« Origine de la demande non autorisee » alors qu'elle etait legitime.
+
+Cause reelle, verifiee en reproduisant le scenario avec un log temporaire :
+apps/web/src/app/api/contact/route.ts comparait l'en-tete Origin envoye par
+le navigateur a request.nextUrl.origin, qui reflete l'adresse d'ecoute
+interne du serveur (observe : https://0.0.0.0:3000, HOSTNAME=0.0.0.0 dans le
+Dockerfile) et non l'hote public reel. Le controle echouait donc
+systematiquement des que le site est servi derriere un proxy qui termine le
+HTTPS (Cloudflare Tunnel ici, mais tout hebergement reel avec reverse
+proxy/CDN aurait le meme probleme) : un bug qui aurait resurgi en
+production, pas seulement en demo.
+
+Corrige en recalculant l'origine attendue a partir des en-tetes
+X-Forwarded-Proto / X-Forwarded-Host (repli sur Host puis sur
+request.nextUrl si aucun proxy, pour le developpement local direct) —
+fonction getExpectedOrigin ajoutee dans route.ts. Deux tests unitaires
+ajoutes pour eviter une regression (route.test.ts).
+
+Verifications effectuees :
+- Reproduction confirmee via le tunnel Cloudflare reel avant correction
+  (403 sur une origine legitime).
+- Apres correction, via le meme tunnel : origine publique reelle acceptee,
+  origine falsifiee toujours rejetee en 403, requete sans Origin toujours
+  acceptee (comportement inchange).
+- npm run lint / typecheck / test (21 tests, dont 2 nouveaux) / build : tous
+  verts.
+- npm run test:e2e : 17 tests Playwright, tous verts.
+
+Aucun contenu, texte ou donnee client concerne : correction technique pure.
