@@ -7,6 +7,15 @@ La version actuelle est une V1 de travail : l'interface, les parcours et les
 protections techniques sont en place, mais les informations du client restent
 a integrer avant toute publication publique.
 
+## Reprise du projet par une IA
+
+Lire d'abord [`AI-HANDOFF.md`](AI-HANDOFF.md). Ce document rassemble le contexte
+produit, les decisions, l'etat reel du code, les limites connues, les informations
+attendues du client et l'ordre recommande pour poursuivre.
+
+Le fichier [`PROMPT-REPRISE-IA.txt`](PROMPT-REPRISE-IA.txt) contient un prompt
+court pret a fournir avec l'URL du depot.
+
 ## Demarrage local
 
 ```powershell

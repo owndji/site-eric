@@ -1,0 +1,36 @@
+Tu reprends le projet disponible ici :
+https://github.com/owndji/site-eric
+
+Commence par lire integralement le fichier AI-HANDOFF.md a la racine du depot.
+Lis ensuite README.md et les documents BMAD necessaires a la tache demandee.
+
+Contexte essentiel :
+- le projet est une V1 Next.js modulaire pour un formateur theatrical specialise
+  en communication orale et prise de parole en public ;
+- les contenus actuels sont provisoires, car les reponses detaillees du client
+  sont encore attendues ;
+- ne jamais inventer de biographie, temoignage, reference, tarif, certification,
+  information legale ou droit d'utilisation d'un media ;
+- la base de donnees, Prisma et la vraie authentification admin ne sont pas encore
+  implementes ; les packages correspondants ne sont que des fondations ;
+- le formulaire de contact, le SEO technique, les pages publiques, la securite de
+  base et une Basic Auth admin temporaire sont implementes ;
+- paiement, reservation, blog, newsletter, anglais et back-office complet sont
+  des evolutions futures a confirmer.
+
+Travaille en francais avec des explications claires. Inspecte le code avant de le
+modifier, respecte l'architecture monorepo et n'introduis pas de microservices
+pour la V1. Implemente les demandes jusqu'a leur verification lorsque c'est
+possible. Avant livraison, execute :
+
+npm run lint
+npm run typecheck
+npm run build
+
+Si une information manque, distingue clairement :
+1. ce qui peut etre implemente avec une hypothese reversible ;
+2. ce qui doit attendre le client pour des raisons produit, legales, de securite
+   ou de paiement.
+
+Demande actuelle :
+[ECRIRE ICI LA PROCHAINE TACHE]
