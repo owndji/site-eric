@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Globe2, Mail, Phone, ShieldCheck } from "lucide-react";
+import { CalendarDays, Globe2, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/features/contact/contact-form";
 import { getContent } from "@/lib/content-store";
@@ -64,6 +64,15 @@ export default async function ContactPage() {
                   <Globe2 aria-hidden="true" className="shrink-0 text-sage" size={18} />
                   {contact.city} — {contact.zones}
                 </div>
+                <a
+                  href={contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring flex items-center gap-3 text-ink/75 hover:text-burgundy"
+                >
+                  <Linkedin aria-hidden="true" className="shrink-0 text-sage" size={18} />
+                  LinkedIn
+                </a>
               </div>
               <p className="text-xs text-ink/65">{contact.remoteNote}</p>
             </div>

@@ -664,3 +664,42 @@ Verifications effectuees :
 Aucun contenu, texte ou donnee client n'a ete invente : chaque information
 integree provient directement des reponses transmises par le client le
 2026-08-20.
+
+
+23. Mise a jour de livraison - 2026-08-20 (suite, plaquette PDF transmise)
+--------------------------------------------------------------------------
+
+Le client a transmis le document mentionne comme piece jointe dans ses
+reponses au questionnaire (point 22) : "Eric Moscardo - Formateur en
+entreprise (1).pdf", une plaquette commerciale.
+
+Contenu integre au site (schema Zod etendu : contact.linkedin) :
+- Adresse postale complete (74 rue Maurice Arnoux, 92120 Montrouge) :
+  mentions-legales et politique-confidentialite.
+- URL LinkedIn complete (precedemment seul l'intitule du lien avait ete
+  recu) : ajoutee a la page Contact.
+- Roles professionnels (formateur soft skills, enseignant d'art dramatique,
+  comedien, auteur-scenariste) et specialite prise de parole en public
+  (aisance a l'oral, gestion du stress, posture, voix, storytelling) :
+  integres sur /a-propos et /methode-pedagogique, formulation reprise au
+  plus pres du document source.
+
+Non integre, decisions laissees au client :
+- Portrait photo present dans le document (credit "© Alexia Sanchis"
+  visible) : extrait techniquement (pypdf) et verifie utilisable
+  visuellement, mais NON publie sur le site. L'usage dans une plaquette
+  commerciale ne vaut pas confirmation explicite d'un droit de publication
+  web ; a confirmer par le client avant toute integration.
+- La plaquette liste un catalogue "Formations proposees" plus large que le
+  positionnement actuel du site (theatre + prise de parole) : creativite,
+  travail d'equipe, intelligence emotionnelle, communication
+  interpersonnelle, leadership, gestion du temps. Question de perimetre
+  produit signalee au client, rien elargi unilateralement.
+
+Verifications effectuees :
+- npm run lint / typecheck / build : tous verts.
+- npm run test:e2e : 17 tests Playwright, tous verts (accessibilite incluse,
+  nouveau lien LinkedIn sur /contact verifie sans regression).
+
+Aucun contenu invente ; aucun media publie sans confirmation explicite des
+droits.

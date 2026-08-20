@@ -73,14 +73,21 @@ Ce qui suit resume ce qui est desormais confirme et integre au site.
 - E-mail public et de reception des formulaires : ericmoscardo@gmail.com
   (`EMAIL_TO` dans `.env`, envoi reel toujours en attente d'un fournisseur).
 - Telephone : 06 15 46 66 13.
-- Ville : Montrouge (Hauts-de-Seine). Adresse postale complete non fournie.
+- Adresse : 74 rue Maurice Arnoux, 92120 Montrouge (recue via la plaquette
+  PDF ci-dessous, integree aux mentions legales et a la politique de
+  confidentialite).
 - Zones d'intervention : France et etranger. Travail a distance possible.
-- LinkedIn mentionne ("Eric Moscardo | LinkedIn") mais **l'URL exacte n'a pas
-  ete transmise** (seul l'intitule du lien est arrive, sans l'adresse) : lien
-  non ajoute au site, a redemander avant publication.
+- LinkedIn : https://www.linkedin.com/in/eric-moscardo-5256981a (URL exacte
+  recue via la plaquette PDF, integree a la page Contact).
 - Statut : auto-entrepreneur. SIRET : 79 507 745 200 014. Pas de declaration
   d'activite ni de Qualiopi — ne jamais presenter le site comme un "organisme
   de formation certifie".
+- Roles professionnels confirmes (plaquette PDF "Eric Moscardo - Formateur
+  en entreprise (1).pdf", recue le 2026-08-20) : formateur soft skills en
+  entreprise, enseignant d'art dramatique, comedien, auteur et scenariste.
+  Specialite prise de parole en public : aisance a l'oral, capacite a
+  captiver un auditoire, gestion du stress, posture, voix, storytelling.
+  Integre sur `/a-propos` et `/methode-pedagogique`.
 
 ### Publics et positionnement (integres partiellement)
 
@@ -125,10 +132,26 @@ Ce qui suit resume ce qui est desormais confirme et integre au site.
   en avant — question laissee en blanc, toujours a fournir.
 - Offres reelles (nom, programme, duree, format, tarif) : bloc questionnaire
   laisse entierement vide. Les 3 offres affichees restent provisoires.
-- Photos, videos, logo : un document (plaquette/CV) est mentionne comme
-  joint ("cf piece jointe") mais **aucun fichier n'a ete recu** avec les
-  reponses transmises a l'IA — a redemander. Droits de publication des
-  photos/videos non confirmes (question laissee en blanc).
+- Le document mentionne comme joint ("cf piece jointe") a finalement ete
+  transmis le 2026-08-20 : `Eric Moscardo - Formateur en entreprise (1).pdf`,
+  une plaquette commerciale "Formateur soft skills en entreprise". En plus
+  des elements deja listes ci-dessus (adresse, LinkedIn, roles, specialite),
+  elle contient une liste plus large de "Formations proposees" (prise de
+  parole, creativite, travail d'equipe, intelligence emotionnelle,
+  communication interpersonnelle, leadership, gestion du temps) qui deborde
+  du positionnement actuel du site (theatre + prise de parole). **Question a
+  trancher avec le client** : elargir le site a ce catalogue soft skills
+  complet, ou rester centre sur la prise de parole/theatre pour la V1 ? Non
+  tranche a ce jour, rien elargi unilateralement.
+- Photo : la plaquette contient un portrait professionnel
+  (`© Alexia Sanchis`, credit visible sur l'image). **Droits d'usage sur le
+  site non confirmes explicitement** : le client l'utilise dans sa propre
+  plaquette commerciale avec credit, mais publication sur le site public est
+  un usage distinct qui n'a pas ete confirme par ecrit. Ne pas publier cette
+  photo sans confirmation explicite du client (voir regle "ne jamais inventer
+  un droit d'utilisation d'un media").
+- Aucune autre photo/video, logo. Droits de publication des futures
+  photos/videos toujours non confirmes au-dela de ce portrait.
 
 ### Pages et fonctions souhaitees
 
@@ -534,18 +557,29 @@ Elements confirmes et deja integres (ne plus redemander) :
   les metadonnees ;
 - ~~statut et SIRET~~ reçu le 2026-08-20 ;
 - ~~langue par defaut et calendrier de l'anglais~~ reçu : francais d'abord,
-  anglais ajoute ensuite (non prioritaire pour la V1).
+  anglais ajoute ensuite (non prioritaire pour la V1) ;
+- ~~adresse postale complete~~ reçu le 2026-08-20 via la plaquette PDF,
+  integree aux mentions legales et a la politique de confidentialite ;
+- ~~URL exacte du profil LinkedIn~~ reçu le 2026-08-20 via la plaquette PDF,
+  ajoutee a la page Contact ;
+- ~~roles professionnels et specialite~~ reçu le 2026-08-20 via la plaquette
+  PDF, integres sur `/a-propos` et `/methode-pedagogique`.
 
 Elements toujours bloquants pour finaliser la V1 :
 
 - offres exactes, programmes, formats, durees et tarifs (question du
   questionnaire laissee vide) ;
-- biographie, parcours detaille et valeurs personnelles au-dela des 4 mots
-  deja fournis (ecoute, bienveillance, exigence, creativite) ;
-- photos et videos avec droits confirmes (aucun fichier recu malgre la
-  mention "cf piece jointe") ;
-- adresse postale complete (seule la ville, Montrouge, est connue) ;
-- URL exacte du profil LinkedIn (seul l'intitule du lien a ete transmis) ;
+- **droits de publication du portrait photo transmis dans la plaquette PDF**
+  (credit `© Alexia Sanchis` visible) : usage sur le site non confirme
+  explicitement par le client, ne pas publier sans son accord ecrit ;
+- **perimetre du site** : rester centre sur theatre/prise de parole (V1
+  actuelle), ou elargir au catalogue soft skills complet vu dans la
+  plaquette (creativite, travail d'equipe, intelligence emotionnelle,
+  communication interpersonnelle, leadership, gestion du temps) ? A trancher
+  avec le client avant tout elargissement des offres affichees ;
+- biographie, parcours chronologique detaille (dates, etapes) au-dela des
+  roles et de la specialite deja confirmes ;
+- autres photos et videos avec droits confirmes ;
 - resultats concrets attendus et element de differenciation ;
 - preferences visuelles detaillees (reponses a la section 13 du questionnaire
   non fournies) ;

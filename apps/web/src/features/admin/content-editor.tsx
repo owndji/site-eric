@@ -393,6 +393,7 @@ export function ContentEditor({ initialContent }: { initialContent: SiteContentD
         <Field path={["contact", "city"]} label="Ville" content={content} onChange={handleChange} maxLength={120} />
         <Field path={["contact", "zones"]} label="Zones d'intervention" content={content} onChange={handleChange} maxLength={200} />
         <Field path={["contact", "remoteNote"]} label="Note sur le travail à distance" content={content} onChange={handleChange} maxLength={200} />
+        <Field path={["contact", "linkedin"]} label="Lien LinkedIn" content={content} onChange={handleChange} maxLength={300} />
       </Section>
 
       <Section title="Page « Mentions légales »" description="Les champs « à compléter » restent visibles tant qu'ils ne sont pas remplacés.">

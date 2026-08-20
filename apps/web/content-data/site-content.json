@@ -115,12 +115,12 @@
   },
   "aPropos": {
     "heroTitle": "Une approche ancrée dans le théâtre et la transmission.",
-    "heroDescription": "La biographie définitive donnera un visage, une histoire et des repères précis à cette méthode d'accompagnement.",
+    "heroDescription": "Formateur soft skills en entreprise, enseignant d'art dramatique, comédien et auteur-scénariste : une double culture, entre le plateau et l'entreprise.",
     "parcoursEyebrow": "Le parcours",
     "parcoursTitle": "De la scène à l'accompagnement.",
-    "parcoursParagraph1": "Le site mettra ici en valeur les étapes qui relient la pratique théâtrale, l'expérience professionnelle et le goût de la transmission du formateur.",
-    "parcoursParagraph2": "Cette histoire permettra d'expliquer pourquoi le travail de la voix, du corps, du regard et de l'écoute peut transformer une prise de parole, bien au-delà d'une simple technique de présentation.",
-    "parcoursNote": "L'identité et les valeurs du formateur sont confirmées. Les étapes précises du parcours, les dates et les expériences détaillées seront intégrées dès réception de la biographie complète.",
+    "parcoursParagraph1": "Eric Moscardo est formateur soft skills en entreprise, enseignant d'art dramatique, comédien et auteur-scénariste. Cette double culture, entre le plateau et l'entreprise, nourrit directement sa pédagogie de la prise de parole.",
+    "parcoursParagraph2": "Spécialisé en prise de parole en public, il travaille l'aisance à l'oral et la capacité à captiver un auditoire, la gestion du stress, ainsi que les techniques de posture, de gestion de la voix et de storytelling.",
+    "parcoursNote": "Les activités et la spécialisation du formateur sont confirmées. Les dates et étapes précises du parcours restent à intégrer dès réception de la biographie complète.",
     "valeursEyebrow": "Valeurs de travail",
     "valeursTitle": "Un cadre pour essayer, comprendre et progresser.",
     "values": [
@@ -168,7 +168,7 @@
     "heroDescription": "Comprendre, essayer, observer puis recommencer : la progression passe par des situations concrètes, accompagnées de retours précis.",
     "derouleEyebrow": "Déroulé type",
     "derouleTitle": "De l'objectif à l'autonomie.",
-    "derouleText": "Le contenu exact dépendra de l'offre et du public. Ce parcours donne une base claire à personnaliser.",
+    "derouleText": "Techniques théâtrales, ateliers pratiques d'improvisation, exercices collaboratifs, coaching individuel ou en groupe, retours constructifs et apports théoriques se combinent selon l'offre et le public.",
     "autonomieTitle": "Le but n'est pas de jouer un rôle, mais de trouver une présence plus juste.",
     "autonomieText": "Les outils de la scène servent à mieux observer ses habitudes, élargir ses possibilités et prendre appui sur ce qui fonctionne déjà. La méthode définitive sera enrichie avec les mots et les exercices propres au formateur.",
     "ctaTitle": "Mettre la méthode au service de votre objectif.",
@@ -276,17 +276,18 @@
     "phone": "06 15 46 66 13",
     "city": "Montrouge",
     "zones": "France et étranger",
-    "remoteNote": "Interventions possibles à distance."
+    "remoteNote": "Interventions possibles à distance.",
+    "linkedin": "https://www.linkedin.com/in/eric-moscardo-5256981a"
   },
   "mentionsLegales": {
     "heroTitle": "Mentions légales",
-    "heroDescription": "L'identité de l'éditeur est confirmée. L'adresse postale complète et les informations d'hébergement seront complétées avant l'ouverture publique du site.",
+    "heroDescription": "L'identité et l'adresse de l'éditeur sont confirmées. Les informations d'hébergement seront complétées après le choix de l'hébergeur.",
     "noteText": "Cette page reprend les informations confirmées par le client. Les champs encore signalés « à compléter » doivent être renseignés et validés avant la mise en ligne.",
     "editeurTitle": "Éditeur du site",
     "editeurFields": [
       "Nom ou raison sociale : Eric Moscardo",
       "Statut juridique : auto-entrepreneur",
-      "Adresse professionnelle : Montrouge (Hauts-de-Seine) — adresse postale complète à compléter",
+      "Adresse professionnelle : 74 rue Maurice Arnoux, 92120 Montrouge",
       "SIREN / SIRET : 79507745200014",
       "RCS, capital social et TVA si applicables : à compléter",
       "Adresse e-mail et téléphone professionnels : ericmoscardo@gmail.com — 06 15 46 66 13"
@@ -305,7 +306,7 @@
     "heroDescription": "Cette page explique quelles données sont collectées, pourquoi elles le sont et comment exercer ses droits.",
     "noteText": "Le responsable du traitement, la durée de conservation et les sous-traitants devront être confirmés avant la mise en production.",
     "responsableTitle": "Responsable du traitement",
-    "responsableText": "Eric Moscardo (auto-entrepreneur). Contact RGPD : ericmoscardo@gmail.com. Adresse postale complète à compléter.",
+    "responsableText": "Eric Moscardo (auto-entrepreneur), 74 rue Maurice Arnoux, 92120 Montrouge. Contact RGPD : ericmoscardo@gmail.com.",
     "formulaireTitle": "Formulaire de contact",
     "formulaireText": "Le formulaire recueille le nom, l'adresse e-mail, l'objet et le contenu du message. Ces données servent uniquement à comprendre la demande et à y répondre. Les champs obligatoires sont signalés dans le formulaire.",
     "baseLegaleTitle": "Base légale et destinataires",

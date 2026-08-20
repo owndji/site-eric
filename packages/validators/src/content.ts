@@ -149,7 +149,8 @@ export const siteContentSchema = z.object({
     phone: text(40),
     city: text(120),
     zones: text(200),
-    remoteNote: text(200)
+    remoteNote: text(200),
+    linkedin: z.string().trim().url().max(300)
   }),
   mentionsLegales: z.object({
     heroTitle: text(120),
