@@ -36,6 +36,8 @@ export default async function GalleryPage() {
                 src="/images/hero-atelier-temporaire.jpg"
                 alt="Image d'ambiance temporaire représentant un atelier collectif"
                 fill
+                priority
+                loading="eager"
                 sizes="(max-width: 1280px) 100vw, 1280px"
                 className="object-cover"
               />

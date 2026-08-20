@@ -8,7 +8,7 @@ on:
 
 jobs:
   quality:
-    name: Lint, typecheck, tests and build
+    name: Lint, typecheck, coverage, build and E2E
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
@@ -31,8 +31,15 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Tests
-        run: npm run test
+      - name: Unit tests and coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14
 
       - name: Build
         run: npm run build
