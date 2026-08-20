@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Check } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/ui/cta-band";
 import { PageHero } from "@/components/ui/page-hero";
@@ -26,17 +27,29 @@ export default async function AboutPage() {
       />
 
       <section className="bg-warm">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[0.75fr_1.25fr]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[0.42fr_0.58fr] lg:items-start">
+          <figure>
+            <div className="relative aspect-[3/4] overflow-hidden bg-ink">
+              <Image
+                src="/images/eric-moscardo-portrait.jpg"
+                alt="Portrait d'Eric Moscardo"
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-ink/65">Photo : © Alexia Sanchis</figcaption>
+          </figure>
           <div>
             <p className="text-xs font-bold uppercase text-terracotta">{aPropos.parcoursEyebrow}</p>
             <h2 className="text-balance mt-4 font-serif text-4xl font-semibold leading-tight">
               {aPropos.parcoursTitle}
             </h2>
-          </div>
-          <div className="prose-readable grid gap-6 text-lg leading-8 text-ink/65">
-            <p>{aPropos.parcoursParagraph1}</p>
-            <p>{aPropos.parcoursParagraph2}</p>
-            <TemporaryNote>{aPropos.parcoursNote}</TemporaryNote>
+            <div className="prose-readable mt-6 grid gap-6 text-lg leading-8 text-ink/65">
+              <p>{aPropos.parcoursParagraph1}</p>
+              <p>{aPropos.parcoursParagraph2}</p>
+              <TemporaryNote>{aPropos.parcoursNote}</TemporaryNote>
+            </div>
           </div>
         </div>
       </section>

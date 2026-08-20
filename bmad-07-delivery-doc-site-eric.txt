@@ -703,3 +703,35 @@ Verifications effectuees :
 
 Aucun contenu invente ; aucun media publie sans confirmation explicite des
 droits.
+
+
+24. Mise a jour de livraison - 2026-08-20 (suite, autorisation photo confirmee)
+--------------------------------------------------------------------------
+
+Le client a confirme explicitement l'autorisation de publier sur le site le
+portrait present dans la plaquette PDF (credit "© Alexia Sanchis").
+
+Realise :
+- Image extraite de la plaquette PDF (pypdf), recompressee (sharp, largeur
+  1200px, JPEG qualite 82, ~240 Ko) : apps/web/public/images/
+  eric-moscardo-portrait.jpg.
+- Publiee sur /a-propos (section "Le parcours" restructuree en deux
+  colonnes : photo + texte), avec le credit "Photo : © Alexia Sanchis"
+  affiche en legende sous l'image.
+- Credit photographe egalement ajoute dans les mentions legales, section
+  Credits (auparavant "a completer").
+- Verification visuelle par capture d'ecran (Playwright) : rendu correct.
+
+Volontairement PAS fait : remplacer les visuels de la home (hero) et de la
+galerie, qui representent un "exercice collectif" — un portrait individuel
+ne correspond pas a ce texte alternatif ni a ce contenu ; ces deux
+emplacements restent le visuel IA temporaire, a remplacer par de vraies
+photos d'atelier/de groupe le moment venu (pas encore fournies).
+
+Verifications effectuees :
+- npm run lint / typecheck / build : tous verts.
+- npm run test:e2e : 17 tests Playwright, tous verts (accessibilite /a-propos
+  incluse avec la nouvelle image).
+
+Aucun contenu invente ; usage du media confirme explicitement par le client
+avant publication.

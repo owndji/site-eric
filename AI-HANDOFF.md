@@ -144,12 +144,16 @@ Ce qui suit resume ce qui est desormais confirme et integre au site.
   complet, ou rester centre sur la prise de parole/theatre pour la V1 ? Non
   tranche a ce jour, rien elargi unilateralement.
 - Photo : la plaquette contient un portrait professionnel
-  (`© Alexia Sanchis`, credit visible sur l'image). **Droits d'usage sur le
-  site non confirmes explicitement** : le client l'utilise dans sa propre
-  plaquette commerciale avec credit, mais publication sur le site public est
-  un usage distinct qui n'a pas ete confirme par ecrit. Ne pas publier cette
-  photo sans confirmation explicite du client (voir regle "ne jamais inventer
-  un droit d'utilisation d'un media").
+  (`© Alexia Sanchis`, credit visible sur l'image). Le client a confirme
+  explicitement (2026-08-20) l'autorisation de publier cette photo sur le
+  site avec le credit photographe visible. Publiee sur `/a-propos`
+  (`apps/web/public/images/eric-moscardo-portrait.jpg`, extraite de la
+  plaquette PDF puis compressee via `sharp`, credit "Photo : © Alexia
+  Sanchis" affiche sous l'image et repris dans les mentions legales,
+  section Credits). Cette photo n'a pas ete utilisee sur la home ni la
+  galerie : c'est un portrait individuel, incoherent avec le texte alternatif
+  actuel de ces deux emplacements ("exercice collectif") qui reste un visuel
+  IA temporaire — a remplacer par de vraies photos d'atelier le moment venu.
 - Aucune autre photo/video, logo. Droits de publication des futures
   photos/videos toujours non confirmes au-dela de ce portrait.
 
@@ -563,15 +567,14 @@ Elements confirmes et deja integres (ne plus redemander) :
 - ~~URL exacte du profil LinkedIn~~ reçu le 2026-08-20 via la plaquette PDF,
   ajoutee a la page Contact ;
 - ~~roles professionnels et specialite~~ reçu le 2026-08-20 via la plaquette
-  PDF, integres sur `/a-propos` et `/methode-pedagogique`.
+  PDF, integres sur `/a-propos` et `/methode-pedagogique` ;
+- ~~droits de publication du portrait photo~~ confirme explicitement par le
+  client le 2026-08-20, photo publiee sur `/a-propos` avec credit.
 
 Elements toujours bloquants pour finaliser la V1 :
 
 - offres exactes, programmes, formats, durees et tarifs (question du
   questionnaire laissee vide) ;
-- **droits de publication du portrait photo transmis dans la plaquette PDF**
-  (credit `© Alexia Sanchis` visible) : usage sur le site non confirme
-  explicitement par le client, ne pas publier sans son accord ecrit ;
 - **perimetre du site** : rester centre sur theatre/prise de parole (V1
   actuelle), ou elargir au catalogue soft skills complet vu dans la
   plaquette (creativite, travail d'equipe, intelligence emotionnelle,
