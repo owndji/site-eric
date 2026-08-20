@@ -602,3 +602,65 @@ Verifications effectuees :
 - npm run test:e2e : 17 tests Playwright, tous verts.
 
 Aucun contenu, texte ou donnee client concerne : correction technique pure.
+
+
+22. Mise a jour de livraison - 2026-08-20 (integration des reponses client
+    au questionnaire)
+--------------------------------------------------------------------------
+
+Le client a repondu au questionnaire (questionnaire-client-site-eric.txt).
+Reponses brutes conservees dans reponses-client-2026-08-20.txt. Detail
+complet de ce qui est confirme / manquant : AI-HANDOFF.md section 4 et 12.
+
+Contenu integre au site via /admin/contenu (aucune information inventee,
+uniquement des donnees fournies par le client) :
+- Identite : nom de marque remplace par "Eric Moscardo" (aucun nom
+  d'activite distinct fourni), intitule professionnel, description du
+  footer et metadonnees SEO (titre, description) mis a jour en consequence.
+- Coordonnees : e-mail, telephone, ville (Montrouge), zones d'intervention
+  (France et etranger), note sur le travail a distance — nouveau bloc
+  "Coordonnees directes" sur la page Contact (schema Zod etendu :
+  contact.email/phone/city/zones/remoteNote/coordinatesTitle).
+- Valeurs de travail (page A propos) : Ecoute, Bienveillance, Exigence,
+  Creativite (remplace le placeholder Ecoute/Exigence/Experience/Confiance).
+- Mentions legales et politique de confidentialite : statut auto-entrepreneur,
+  SIRET, coordonnees de contact RGPD integres aux champs deja existants.
+- Temoignages : 8 temoignages reels integres sur /references-temoignages
+  (schema Zod etendu : referencesTemoignages.testimonials, page restructuree
+  avec grille de citations en colonnes) + 2 structures citees avec accord
+  (Mersen Corporate Services France, Excellens Formation) dans une nouvelle
+  section "Ils m'ont fait confiance" (referencesTemoignages.trustedBy).
+- .env : EMAIL_TO et ADMIN_EMAIL renseignes avec l'adresse Gmail du client
+  (envoi reel toujours en attente d'un fournisseur Brevo/Resend, mode
+  apercu inchange).
+
+Ecarts et donnees volontairement NON integrees (a ne pas inventer) :
+- Lien LinkedIn non ajoute : seul l'intitule "Eric Moscardo | LinkedIn" a
+  ete recu, sans URL exploitable.
+- Aucune photo/video integree : "cf piece jointe" mentionne dans les
+  reponses mais aucun fichier n'a ete effectivement recu.
+- Offres, tarifs, biographie detaillee, adresse postale complete :
+  questions du questionnaire laissees vides par le client, contenus
+  provisoires existants inchanges.
+- Autorisation ecrite individuelle de publication non confirmee pour
+  chaque temoignage (textes deja publics - LinkedIn, avis Google -
+  transmis par le client lui-meme comme materiau a publier ; interpretation
+  documentee en AI-HANDOFF.md section 4, a confirmer plus formellement si
+  necessaire).
+
+Deux bugs de contraste reels trouves par l'audit axe-core sur les nouveaux
+elements (roles des temoignages et note "interventions a distance",
+text-ink/60 sur fond clair, ratio 4.2-4.29 pour un minimum de 4.5) et
+corriges (text-ink/65), coherent avec le seuil deja etabli le 2026-08-19.
+
+Verifications effectuees :
+- npm run lint / typecheck / test (21 tests) / build : tous verts.
+- npm run test:e2e : 17 tests Playwright, tous verts (accessibilite incluse).
+- Verification visuelle par capture d'ecran (Playwright) des pages
+  /references-temoignages et /contact : mise en page correcte, aucune
+  erreur console.
+- Toutes les pages publiques verifiees en HTTP 200 en local.
+
+Aucun contenu, texte ou donnee client n'a ete invente : chaque information
+integree provient directement des reponses transmises par le client le
+2026-08-20.

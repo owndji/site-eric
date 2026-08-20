@@ -1,7 +1,9 @@
 # Passation IA - Site Eric
 
-Derniere mise a jour : 2026-08-19 (ajout tests Vitest, CI GitHub Actions,
-Dockerisation, tests E2E Playwright et corrections d'accessibilite)
+Derniere mise a jour : 2026-08-20 (integration des reponses du client :
+identite, coordonnees, temoignages, mentions legales ; suite de la session
+2026-08-19 : Dockerisation, edition de contenu et de couleurs depuis
+`/admin/contenu`, tests E2E, corrections d'accessibilite)
 
 Ce document est le point d'entree recommande pour toute IA ou tout developpeur
 qui reprend le projet. Il distingue les besoins confirmes, les hypotheses de la
@@ -60,13 +62,73 @@ client.
 
 ## 4. Informations deja confirmees par le client
 
-### Contenu
+Le client a repondu au questionnaire le 2026-08-20. Reponses completes
+conservees telles quelles dans `reponses-client-2026-08-20.txt` (tracabilite).
+Ce qui suit resume ce qui est desormais confirme et integre au site.
 
-- Il n'a pas encore fourni les textes de presentation.
-- La biographie et le parcours professionnel doivent etre mis en avant.
-- Les prestations concernent la communication orale et la prise de parole en public.
-- Il dispose de tres peu de temoignages ou references pour le moment.
-- Les photos, videos, le logo et leurs droits de publication ne sont pas confirmes.
+### Identite et coordonnees (integrees au site)
+
+- Nom : Eric Moscardo. Aucun nom de marque distinct : le site utilise son nom.
+- Intitule professionnel : "Formateur en prise de parole et communication orale".
+- E-mail public et de reception des formulaires : ericmoscardo@gmail.com
+  (`EMAIL_TO` dans `.env`, envoi reel toujours en attente d'un fournisseur).
+- Telephone : 06 15 46 66 13.
+- Ville : Montrouge (Hauts-de-Seine). Adresse postale complete non fournie.
+- Zones d'intervention : France et etranger. Travail a distance possible.
+- LinkedIn mentionne ("Eric Moscardo | LinkedIn") mais **l'URL exacte n'a pas
+  ete transmise** (seul l'intitule du lien est arrive, sans l'adresse) : lien
+  non ajoute au site, a redemander avant publication.
+- Statut : auto-entrepreneur. SIRET : 79 507 745 200 014. Pas de declaration
+  d'activite ni de Qualiopi — ne jamais presenter le site comme un "organisme
+  de formation certifie".
+
+### Publics et positionnement (integres partiellement)
+
+- Publics cibles enonces (liste non hierarchisee) : particuliers, salaries,
+  etudiants/candidats a un concours, organismes de formation, associations,
+  artistes/comediens, entreprises et responsables de formation,
+  dirigeants/managers, etablissements scolaires.
+- Difficultes des clients : stress, manque de confiance, preparation d'un
+  oral, voix, posture — deja coherent avec les benefices et l'accroche
+  actuels de la page d'accueil.
+- Valeurs de travail confirmees et integrees (page "A propos") : ecoute,
+  bienveillance, exigence, creativite.
+- Resultats concrets attendus et element de differenciation : non fournis
+  (question laissee en blanc).
+
+### Temoignages et references (integres)
+
+- 8 temoignages transmis et publies sur `/references-temoignages`
+  (recommandation LinkedIn signee Eric Fabre, Controlling Director, et
+  7 avis type Google avec prenom + role deduit du contexte donne). Autorisation
+  de publication non cochee explicitement pour chacun, mais textes deja
+  publics (LinkedIn, avis Google) transmis par le client lui-meme comme
+  materiau a publier : interpretation retenue, a confirmer par ecrit si une
+  garantie plus formelle est necessaire avant une diffusion plus large.
+- 2 structures citees avec accord : Mersen Corporate Services France,
+  Excellens Formation — affichees dans une section "Ils m'ont fait confiance".
+
+### Methode et ton
+
+- Outils/exercices confirmes : respiration, voix, posture, improvisation,
+  ecoute, mise en situation, video, retours personnalises (deja alignes avec
+  le contenu existant de la page Methode).
+- Ton confirme : vouvoiement (deja le cas sur tout le site).
+- Pourquoi le theatre, deroule precis d'un accompagnement, citation
+  personnelle : non fournis.
+
+### Contenu encore manquant malgre les reponses recues
+
+- Textes de presentation detailles (accroche personnalisee, etc.) : non
+  fournis au-dela des elements ci-dessus.
+- Biographie et parcours professionnel : etapes, dates, experiences a mettre
+  en avant — question laissee en blanc, toujours a fournir.
+- Offres reelles (nom, programme, duree, format, tarif) : bloc questionnaire
+  laisse entierement vide. Les 3 offres affichees restent provisoires.
+- Photos, videos, logo : un document (plaquette/CV) est mentionne comme
+  joint ("cf piece jointe") mais **aucun fichier n'a ete recu** avec les
+  reponses transmises a l'IA — a redemander. Droits de publication des
+  photos/videos non confirmes (question laissee en blanc).
 
 ### Pages et fonctions souhaitees
 
@@ -353,7 +415,8 @@ Fichiers principaux :
 - `apps/web/content-data/site-content.json` : tous les textes provisoires du
   site (promesse, benefices, offres, methode, pages legales, etc.), modifiable
   depuis `/admin/contenu` (voir section 6, "Edition des contenus").
-- `questionnaire-client-site-eric.txt` : questions encore sans reponse.
+- `questionnaire-client-site-eric.txt` : questions du questionnaire.
+- `reponses-client-2026-08-20.txt` : reponses brutes recues du client.
 - `recap-bmad-site-eric.txt` : historique fonctionnel.
 - `bmad-01-analyst-brief-site-eric.txt` : brief.
 - `bmad-02-pm-prd-site-eric.txt` : exigences produit.
@@ -453,27 +516,50 @@ automatise : une QA visuelle manuelle desktop et mobile dans un navigateur reel
 
 ## 12. Informations encore attendues du client
 
-Le questionnaire complet est dans `questionnaire-client-site-eric.txt`.
+Le questionnaire complet est dans `questionnaire-client-site-eric.txt` ; les
+reponses recues le 2026-08-20 sont dans `reponses-client-2026-08-20.txt` et
+resumees section 4. Ce qui suit ne liste que ce qui reste reellement en
+attente apres integration de ces reponses.
 
-Elements les plus bloquants pour finaliser la V1 :
+Elements confirmes et deja integres (ne plus redemander) :
 
-- nom, prenom, nom d'activite et titre professionnel ;
-- coordonnees et zone d'intervention ;
-- publics prioritaires ;
-- offres exactes, programmes, formats, durees et tarifs ;
-- biographie, parcours, valeurs et methode personnelle ;
-- photos et videos avec droits ;
-- temoignages et references avec autorisations ;
-- preferences visuelles detaillees ;
-- tutoiement ou vouvoiement ;
-- mots-cles et zones geographiques SEO ;
-- statut, SIRET, adresse et responsable de publication ;
-- priorite entre rendez-vous, reservation, paiement, admin, blog, newsletter et
-  anglais ;
+- ~~nom, prenom, nom d'activite et titre professionnel~~ reçu le 2026-08-20 ;
+- ~~coordonnees et zone d'intervention~~ reçu le 2026-08-20 (adresse postale
+  complete toujours manquante, voir ci-dessous) ;
+- ~~publics prioritaires~~ reçu le 2026-08-20 (liste non hierarchisee) ;
+- ~~temoignages et references~~ reçu le 2026-08-20, 8 temoignages publies
+  (autorisation ecrite individuelle non confirmee, voir section 4) ;
+- ~~tutoiement ou vouvoiement~~ reçu : vouvoiement, deja en place ;
+- ~~mots-cles et zones geographiques SEO~~ reçu le 2026-08-20, integres dans
+  les metadonnees ;
+- ~~statut et SIRET~~ reçu le 2026-08-20 ;
+- ~~langue par defaut et calendrier de l'anglais~~ reçu : francais d'abord,
+  anglais ajoute ensuite (non prioritaire pour la V1).
+
+Elements toujours bloquants pour finaliser la V1 :
+
+- offres exactes, programmes, formats, durees et tarifs (question du
+  questionnaire laissee vide) ;
+- biographie, parcours detaille et valeurs personnelles au-dela des 4 mots
+  deja fournis (ecoute, bienveillance, exigence, creativite) ;
+- photos et videos avec droits confirmes (aucun fichier recu malgre la
+  mention "cf piece jointe") ;
+- adresse postale complete (seule la ville, Montrouge, est connue) ;
+- URL exacte du profil LinkedIn (seul l'intitule du lien a ete transmis) ;
+- resultats concrets attendus et element de differenciation ;
+- preferences visuelles detaillees (reponses a la section 13 du questionnaire
+  non fournies) ;
+- responsable de publication au sens strict si different d'Eric Moscardo lui-meme
+  (suppose etre lui, auto-entrepreneur, mais non confirme explicitement) ;
+- priorite entre rendez-vous, reservation, paiement, admin, blog, newsletter
+  (question 18 du questionnaire non repondue) ;
 - regles de reservation, paiement, annulation et remboursement ;
-- contenus modifiables par l'admin ;
-- langues, traducteur et calendrier de lancement ;
-- budget mensuel pour les services.
+- contenus modifiables par l'admin au-dela des textes et couleurs (deja
+  livres) — medias, formations detaillees, temoignages via formulaire admin
+  plutot que fichier JSON ;
+- traducteur pour l'anglais (pas encore necessaire, V1.5+) ;
+- budget mensuel pour les services (hebergement, e-mail, agenda) ;
+- nom de domaine.
 
 ## 13. Taches bloquees et non bloquees
 

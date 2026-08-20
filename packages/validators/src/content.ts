@@ -25,6 +25,12 @@ const faqItemSchema = z.object({
   answer: text(600)
 });
 
+const testimonialSchema = z.object({
+  quote: text(1200),
+  author: text(120),
+  role: text(160)
+});
+
 export const siteContentSchema = z.object({
   colors: z.object({
     ivory: hexColor,
@@ -114,10 +120,11 @@ export const siteContentSchema = z.object({
   referencesTemoignages: z.object({
     heroTitle: text(200),
     heroDescription: text(400),
-    noteText: text(400),
-    prochainementEyebrow: text(80),
-    prochainementTitle: text(160),
-    prochainementText: text(600),
+    introText: text(400),
+    testimonials: z.array(testimonialSchema).length(8),
+    trustedByEyebrow: text(80),
+    trustedByTitle: text(160),
+    trustedBy: z.array(text(120)).length(2),
     ctaTitle: text(200),
     ctaText: text(400),
     ctaLabel: text(80)
@@ -136,7 +143,13 @@ export const siteContentSchema = z.object({
     heroTitle: text(200),
     heroDescription: text(400),
     asideTitle: text(120),
-    points: z.array(titleTextSchema).length(3)
+    points: z.array(titleTextSchema).length(3),
+    coordinatesTitle: text(120),
+    email: z.string().trim().email().max(200),
+    phone: text(40),
+    city: text(120),
+    zones: text(200),
+    remoteNote: text(200)
   }),
   mentionsLegales: z.object({
     heroTitle: text(120),

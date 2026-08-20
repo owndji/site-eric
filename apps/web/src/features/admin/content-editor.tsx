@@ -337,13 +337,24 @@ export function ContentEditor({ initialContent }: { initialContent: SiteContentD
         <Field path={["methodePedagogique", "ctaText"]} label="Bandeau final — texte" content={content} onChange={handleChange} maxLength={400} multiline />
       </Section>
 
-      <Section title="Page « Références et témoignages »">
+      <Section title="Page « Références et témoignages »" description="Chaque témoignage doit avoir l'autorisation de publication de son auteur.">
         <Field path={["referencesTemoignages", "heroTitle"]} label="Titre principal" content={content} onChange={handleChange} maxLength={200} />
         <Field path={["referencesTemoignages", "heroDescription"]} label="Description sous le titre" content={content} onChange={handleChange} maxLength={400} multiline />
-        <Field path={["referencesTemoignages", "noteText"]} label="Note provisoire (encadré)" content={content} onChange={handleChange} maxLength={400} multiline />
-        <Field path={["referencesTemoignages", "prochainementEyebrow"]} label="Section prochainement — catégorie" content={content} onChange={handleChange} maxLength={80} />
-        <Field path={["referencesTemoignages", "prochainementTitle"]} label="Section prochainement — titre" content={content} onChange={handleChange} maxLength={160} />
-        <Field path={["referencesTemoignages", "prochainementText"]} label="Section prochainement — texte" content={content} onChange={handleChange} maxLength={600} multiline />
+        <Field path={["referencesTemoignages", "introText"]} label="Texte d'introduction" content={content} onChange={handleChange} maxLength={400} multiline />
+        <p className="mt-2 text-sm font-semibold text-ink/80">Témoignages (8)</p>
+        {content.referencesTemoignages.testimonials.map((_, index) => (
+          <div key={index} className="grid gap-3 border-t border-ink/10 pt-4">
+            <p className="text-xs font-bold uppercase text-terracotta">Témoignage {index + 1}</p>
+            <Field path={["referencesTemoignages", "testimonials", index, "quote"]} label="Texte du témoignage" content={content} onChange={handleChange} maxLength={1200} multiline />
+            <Field path={["referencesTemoignages", "testimonials", index, "author"]} label="Prénom / nom" content={content} onChange={handleChange} maxLength={120} />
+            <Field path={["referencesTemoignages", "testimonials", index, "role"]} label="Fonction / contexte" content={content} onChange={handleChange} maxLength={160} />
+          </div>
+        ))}
+        <Field path={["referencesTemoignages", "trustedByEyebrow"]} label="Section structures — catégorie" content={content} onChange={handleChange} maxLength={80} />
+        <Field path={["referencesTemoignages", "trustedByTitle"]} label="Section structures — titre" content={content} onChange={handleChange} maxLength={160} />
+        {content.referencesTemoignages.trustedBy.map((_, index) => (
+          <Field key={index} path={["referencesTemoignages", "trustedBy", index]} label={`Structure ${index + 1}`} content={content} onChange={handleChange} maxLength={120} />
+        ))}
         <Field path={["referencesTemoignages", "ctaTitle"]} label="Bandeau final — titre" content={content} onChange={handleChange} maxLength={200} />
         <Field path={["referencesTemoignages", "ctaText"]} label="Bandeau final — texte" content={content} onChange={handleChange} maxLength={400} multiline />
         <Field path={["referencesTemoignages", "ctaLabel"]} label="Bandeau final — libellé du bouton" content={content} onChange={handleChange} maxLength={80} />
@@ -375,6 +386,13 @@ export function ContentEditor({ initialContent }: { initialContent: SiteContentD
             <Field path={["contact", "points", index, "text"]} label={`Point ${index + 1} — texte`} content={content} onChange={handleChange} maxLength={600} multiline />
           </div>
         ))}
+        <p className="mt-2 text-sm font-semibold text-ink/80">Coordonnées directes</p>
+        <Field path={["contact", "coordinatesTitle"]} label="Titre du bloc coordonnées" content={content} onChange={handleChange} maxLength={120} />
+        <Field path={["contact", "email"]} label="E-mail public" content={content} onChange={handleChange} maxLength={200} />
+        <Field path={["contact", "phone"]} label="Téléphone" content={content} onChange={handleChange} maxLength={40} />
+        <Field path={["contact", "city"]} label="Ville" content={content} onChange={handleChange} maxLength={120} />
+        <Field path={["contact", "zones"]} label="Zones d'intervention" content={content} onChange={handleChange} maxLength={200} />
+        <Field path={["contact", "remoteNote"]} label="Note sur le travail à distance" content={content} onChange={handleChange} maxLength={200} />
       </Section>
 
       <Section title="Page « Mentions légales »" description="Les champs « à compléter » restent visibles tant qu'ils ne sont pas remplacés.">

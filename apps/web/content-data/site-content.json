@@ -11,10 +11,10 @@
     "gold": "#C8A04D"
   },
   "global": {
-    "brandName": "Le Corps & la Parole",
-    "brandStatus": "Nom provisoire",
-    "headerTagline": "Formation & prise de parole",
-    "footerDescription": "Formation théâtrale, communication orale et prise de parole en public. Le nom et les informations professionnelles seront confirmés avant publication.",
+    "brandName": "Eric Moscardo",
+    "brandStatus": "Identité confirmée par le client le 2026-08-20 (aucun nom de marque distinct : le site utilise son nom).",
+    "headerTagline": "Formateur en prise de parole et communication orale",
+    "footerDescription": "Formation en prise de parole et communication orale, par les outils du théâtre. Intervention en France et à l'étranger, en présentiel ou à distance.",
     "footerBottomNote": "Site en cours de finalisation"
   },
   "shared": {
@@ -120,7 +120,7 @@
     "parcoursTitle": "De la scène à l'accompagnement.",
     "parcoursParagraph1": "Le site mettra ici en valeur les étapes qui relient la pratique théâtrale, l'expérience professionnelle et le goût de la transmission du formateur.",
     "parcoursParagraph2": "Cette histoire permettra d'expliquer pourquoi le travail de la voix, du corps, du regard et de l'écoute peut transformer une prise de parole, bien au-delà d'une simple technique de présentation.",
-    "parcoursNote": "La biographie, les dates, les formations et les expériences seront intégrées dès réception des réponses du client.",
+    "parcoursNote": "L'identité et les valeurs du formateur sont confirmées. Les étapes précises du parcours, les dates et les expériences détaillées seront intégrées dès réception de la biographie complète.",
     "valeursEyebrow": "Valeurs de travail",
     "valeursTitle": "Un cadre pour essayer, comprendre et progresser.",
     "values": [
@@ -129,16 +129,16 @@
         "text": "Comprendre le besoin, le contexte et les freins avant de proposer un cadre de travail."
       },
       {
+        "title": "Bienveillance",
+        "text": "Créer un climat de confiance où chacun peut essayer sans crainte du jugement."
+      },
+      {
         "title": "Exigence",
         "text": "Chercher une progression concrète tout en respectant le rythme de chacun."
       },
       {
-        "title": "Expérience",
-        "text": "Apprendre par le corps, la voix, l'essai et la mise en situation."
-      },
-      {
-        "title": "Confiance",
-        "text": "Créer un espace où l'on peut expérimenter sans chercher la performance immédiate."
+        "title": "Créativité",
+        "text": "Puiser dans les outils du théâtre pour trouver des solutions vivantes et sur mesure."
       }
     ],
     "ctaTitle": "Échangeons sur votre objectif.",
@@ -176,11 +176,56 @@
   },
   "referencesTemoignages": {
     "heroTitle": "Des expériences qui se racontent avec justesse.",
-    "heroDescription": "Cette page accueillera les retours des participants et les références dont la publication aura été explicitement autorisée.",
-    "noteText": "Aucun témoignage ni logo fictif n'est utilisé. Les contenus seront ajoutés après réception des textes et autorisations de publication.",
-    "prochainementEyebrow": "Prochainement",
-    "prochainementTitle": "Paroles de participants.",
-    "prochainementText": "Chaque témoignage indiquera clairement son contexte et le niveau d'identification autorisé : prénom, initiales, fonction ou organisation. Cette transparence est plus crédible qu'une accumulation de citations anonymes.",
+    "heroDescription": "Recommandations professionnelles et retours de participants aux ateliers et cours de théâtre.",
+    "introText": "Retours de participants et recommandations professionnelles, publiés avec leur accord.",
+    "testimonials": [
+      {
+        "quote": "Eric m'a donné plusieurs clés décisives dans le domaine de l'art oratoire pour renforcer la qualité des présentations en public et la transmission des messages, et supprimer ces petits défauts que seul un œil externe peut voir, et auquel seul un professionnel peut apporter une réponse. En plus d'être très pédagogique, Eric est très agréable, ce qui transforme les séances en échanges plutôt qu'en strict cours. Voilà 6 heures bien utilisées !",
+        "author": "Eric Fabre",
+        "role": "Controlling Director, ACE BU"
+      },
+      {
+        "quote": "Mes cours de théâtre avec Eric m'ont beaucoup apporté tant à niveau professionnel comme personnel. Les cours sont dynamiques, conviviales et amusants. Nous avons fait plusieurs improvisations, exercices de voix et textes. J'ai pu améliorer mon expression oral et gestuel et à être à l'écoute des autres, grâce aux techniques appris avec Eric et ses conseils personnalisés. J'étais super contente les lundis car je savais que j'avais mon cours de théâtre. Je recommande fortement Eric pour vos cours de théâtre, sans hésitations.",
+        "author": "Lorena",
+        "role": "Élève en cours de théâtre"
+      },
+      {
+        "quote": "J'ai passé une année géniale avec Éric, c'est un prof bienveillant et à l'écoute (et en plus il est cool)",
+        "author": "Yasmine",
+        "role": "Élève en cours de théâtre"
+      },
+      {
+        "quote": "J'ai pu suivre les cours d'Eric pendant une année au centre Paris Anim Jeune. Il fait preuve d'écoute, de pédagogie et laisse malgré tout de la place à ses élèves pour s'exprimer et s'amuser en improvisant.",
+        "author": "Lucas",
+        "role": "Ancien élève, Paris Anim Jeune"
+      },
+      {
+        "quote": "Une année de pratique théâtrale avec Eric qui a su nous transmettre beaucoup de son expérience de façon ludique et stimulante, je recommande sans hésitation",
+        "author": "Christelle",
+        "role": "Élève en cours de théâtre"
+      },
+      {
+        "quote": "Je vous recommande vivement les cours d'Éric ! Ça faisait un moment que je pensais à me mettre au théâtre pour travailler sur ma timidité et ma prise de parole. Durant cette année, Eric m'a mise en confiance sur ma prise de parole et travailler sur ma timidité. J'ai également pu sortir de ma zone de confort en jouant des personnages complètement différents de ma personnalité.",
+        "author": "Lynn",
+        "role": "Élève en cours de théâtre"
+      },
+      {
+        "quote": "Extrêmement bienveillant, tout en sachant pousser les capacités de chacun.. et quel jeu ! En résumé : un super prof !",
+        "author": "Sara",
+        "role": "Élève en cours de théâtre"
+      },
+      {
+        "quote": "Notre groupe de théâtre adulte a eu la chance de travailler avec Éric, nous avons joué « building », et ce fut une aventure humaine magnifique, nous l'avons fait !! Éric est très pro et très à l'écoute, nous avons travaillé sur différentes techniques de jeux, l'émotion... c'est aussi un acteur incroyable, je recommande !",
+        "author": "Diana",
+        "role": "Participante, groupe de théâtre adulte"
+      }
+    ],
+    "trustedByEyebrow": "Structures accompagnées",
+    "trustedByTitle": "Ils m'ont fait confiance.",
+    "trustedBy": [
+      "Mersen Corporate Services France",
+      "Excellens Formation"
+    ],
     "ctaTitle": "Vous souhaitez organiser un atelier ?",
     "ctaText": "Présentez-nous votre public, vos enjeux et le contexte de l'intervention pour préparer un premier échange utile.",
     "ctaLabel": "Présenter mon projet"
@@ -225,23 +270,29 @@
         "title": "Données protégées",
         "text": "Les informations servent uniquement à répondre à la demande."
       }
-    ]
+    ],
+    "coordinatesTitle": "Coordonnées directes",
+    "email": "ericmoscardo@gmail.com",
+    "phone": "06 15 46 66 13",
+    "city": "Montrouge",
+    "zones": "France et étranger",
+    "remoteNote": "Interventions possibles à distance."
   },
   "mentionsLegales": {
     "heroTitle": "Mentions légales",
-    "heroDescription": "Les informations identifiant l'éditeur et l'hébergeur seront complétées avant l'ouverture publique du site.",
-    "noteText": "Cette page est une trame de travail. Les champs signalés doivent être renseignés et validés avant la mise en ligne.",
+    "heroDescription": "L'identité de l'éditeur est confirmée. L'adresse postale complète et les informations d'hébergement seront complétées avant l'ouverture publique du site.",
+    "noteText": "Cette page reprend les informations confirmées par le client. Les champs encore signalés « à compléter » doivent être renseignés et validés avant la mise en ligne.",
     "editeurTitle": "Éditeur du site",
     "editeurFields": [
-      "Nom ou raison sociale",
-      "Statut juridique",
-      "Adresse professionnelle",
-      "SIREN / SIRET",
-      "RCS, capital social et TVA si applicables",
-      "Adresse e-mail et téléphone professionnels"
+      "Nom ou raison sociale : Eric Moscardo",
+      "Statut juridique : auto-entrepreneur",
+      "Adresse professionnelle : Montrouge (Hauts-de-Seine) — adresse postale complète à compléter",
+      "SIREN / SIRET : 79507745200014",
+      "RCS, capital social et TVA si applicables : à compléter",
+      "Adresse e-mail et téléphone professionnels : ericmoscardo@gmail.com — 06 15 46 66 13"
     ],
     "directionTitle": "Direction de la publication",
-    "directionText": "Nom du responsable de la publication : à compléter.",
+    "directionText": "Eric Moscardo, en tant qu'éditeur du site.",
     "hebergementTitle": "Hébergement",
     "hebergementText": "Nom de l'hébergeur, raison sociale, adresse et coordonnées : à compléter après le choix de l'hébergement.",
     "proprieteTitle": "Propriété intellectuelle",
@@ -254,7 +305,7 @@
     "heroDescription": "Cette page explique quelles données sont collectées, pourquoi elles le sont et comment exercer ses droits.",
     "noteText": "Le responsable du traitement, la durée de conservation et les sous-traitants devront être confirmés avant la mise en production.",
     "responsableTitle": "Responsable du traitement",
-    "responsableText": "Identité, coordonnées postales et adresse de contact RGPD : à compléter.",
+    "responsableText": "Eric Moscardo (auto-entrepreneur). Contact RGPD : ericmoscardo@gmail.com. Adresse postale complète à compléter.",
     "formulaireTitle": "Formulaire de contact",
     "formulaireText": "Le formulaire recueille le nom, l'adresse e-mail, l'objet et le contenu du message. Ces données servent uniquement à comprendre la demande et à y répondre. Les champs obligatoires sont signalés dans le formulaire.",
     "baseLegaleTitle": "Base légale et destinataires",

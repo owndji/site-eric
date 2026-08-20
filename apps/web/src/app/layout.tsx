@@ -21,18 +21,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: getSiteUrl(),
     title: {
-      default: "Formation théâtre et prise de parole",
-      template: "%s | Formation théâtre et prise de parole"
+      default: `${global.brandName} — Formation prise de parole et communication orale`,
+      template: `%s | ${global.brandName}`
     },
     description:
-      "Accompagnement en communication orale, prise de parole en public et présence scénique par les outils du théâtre.",
+      "Formation en prise de parole en public et communication orale par les outils du théâtre, en présentiel ou à distance, en France et à l'étranger.",
     applicationName: global.brandName,
     category: "education",
     openGraph: {
       type: "website",
       locale: "fr_FR",
       siteName: global.brandName,
-      title: "Formation théâtre et prise de parole",
+      title: `${global.brandName} — Formation prise de parole et communication orale`,
       description:
         "Communication orale, présence et confiance par les outils du théâtre.",
       images: [
@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Formation théâtre et prise de parole",
+      title: `${global.brandName} — Formation prise de parole et communication orale`,
       description: "Communication orale, présence et confiance par les outils du théâtre.",
       images: ["/images/hero-atelier-temporaire.jpg"]
     },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Mail, ShieldCheck } from "lucide-react";
+import { CalendarDays, Globe2, Mail, Phone, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/features/contact/contact-form";
 import { getContent } from "@/lib/content-store";
@@ -41,6 +41,31 @@ export default async function ContactPage() {
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-8 grid gap-4 border-t border-ink/10 pt-7">
+              <h3 className="font-semibold">{contact.coordinatesTitle}</h3>
+              <div className="grid gap-3 text-sm">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="focus-ring flex items-center gap-3 text-ink/75 hover:text-burgundy"
+                >
+                  <Mail aria-hidden="true" className="shrink-0 text-sage" size={18} />
+                  {contact.email}
+                </a>
+                <a
+                  href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                  className="focus-ring flex items-center gap-3 text-ink/75 hover:text-burgundy"
+                >
+                  <Phone aria-hidden="true" className="shrink-0 text-sage" size={18} />
+                  {contact.phone}
+                </a>
+                <div className="flex items-center gap-3 text-ink/75">
+                  <Globe2 aria-hidden="true" className="shrink-0 text-sage" size={18} />
+                  {contact.city} — {contact.zones}
+                </div>
+              </div>
+              <p className="text-xs text-ink/65">{contact.remoteNote}</p>
             </div>
           </aside>
           <ContactForm />
