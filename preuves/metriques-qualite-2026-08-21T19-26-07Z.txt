@@ -1,0 +1,18 @@
+
+> quality:metrics
+> node scripts/quality-metrics.mjs
+
+=== Metriques qualite (site-eric) ===
+Date (UTC) : 2026-08-21T19:26:11.582Z
+
+Fichiers source analyses : 45
+Lignes de code (hors vide/commentaire) : 2880
+Lignes de commentaire : 83
+Ratio de commentaires : 2.80%
+  -> HORS cible 8-15% (valeur reelle rapportee sans ajustement).
+
+Violations ESLint par regle (tout le projet apps/web) :
+  max-lines-per-function: 11
+  complexity: 1
+
+Duplication de code : voir `npm run quality:duplication` (jscpd, rapport separe).

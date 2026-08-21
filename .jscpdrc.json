@@ -1,0 +1,8 @@
+{
+  "path": ["apps/web/src", "packages/auth/src", "packages/config/src", "packages/db/src", "packages/email/src", "packages/security/src", "packages/ui/src", "packages/validators/src"],
+  "ignore": ["**/*.test.ts", "**/*.test.tsx", "**/node_modules/**"],
+  "minLines": 5,
+  "minTokens": 50,
+  "reporters": ["console"],
+  "threshold": 0
+}
