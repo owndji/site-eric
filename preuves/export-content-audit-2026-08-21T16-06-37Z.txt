@@ -1,0 +1,12 @@
+=== Export de la table content_audit apres une modification reelle ===
+Date (UTC) : 2026-08-21 16:06:54Z
+Contexte   : insertion du contenu reel du site (INSERT), modification
+             de demonstration d'un champ (UPDATE), puis restauration
+             immediate du contenu original (UPDATE) - le contenu
+             client n'est pas altere par cette demonstration.
+
+id | table_name | record_id | action | changed_at
+---|---|---|---|---
+31 | site_content | 23 | INSERT | 2026-08-21T16:06:37.241Z
+32 | site_content | 23 | UPDATE | 2026-08-21T16:06:37.246Z
+33 | site_content | 23 | UPDATE | 2026-08-21T16:06:37.293Z

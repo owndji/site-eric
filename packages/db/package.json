@@ -2,5 +2,12 @@
   "name": "@site-eric/db",
   "private": true,
   "version": "0.1.0",
-  "main": "src/index.ts"
+  "main": "src/index.ts",
+  "dependencies": {
+    "@site-eric/validators": "^0.1.0",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
 }

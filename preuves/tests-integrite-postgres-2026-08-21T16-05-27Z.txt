@@ -1,0 +1,22 @@
+=== Tests d'integrite PostgreSQL - sortie brute ===
+Date (UTC) : 2026-08-21 16:05:35Z
+Commande   : npx dotenv-cli -e .env -- npx vitest run packages/db/src/postgres-content-repository.test.ts
+Base       : postgres:16-alpine (conteneur Docker local, siteeric-db-1)
+
+
+ RUN  v4.1.11 C:/Users/owand/Documents/site eric
+
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > ContentRepository (PostgresContentRepository) > get() renvoie le contenu initial 13ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > ContentRepository (PostgresContentRepository) > save() puis get() renvoie le contenu mis a jour 10ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > ContentRepository (PostgresContentRepository) > save() rejette un contenu qui ne respecte pas le schema 5ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > ContentRepository (PostgresContentRepository) > get() ne renvoie pas de reference partagee entre deux appels 6ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > ContentRepository (PostgresContentRepository) > list() renvoie l'historique du plus recent au plus ancien, avec l'INSERT initial 8ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > rejette une insertion qui viole la contrainte CHECK sur le contenu 2ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > rejette une cle etrangere orpheline (site_id inexistant) 11ms
+ ✓ packages/db/src/postgres-content-repository.test.ts > PostgresContentRepository (integration reelle) > le declencheur d'audit ecrit une ligne a chaque insertion et mise a jour 22ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:05:37
+   Duration  316ms (transform 42ms, setup 0ms, import 92ms, tests 108ms, environment 0ms)
+

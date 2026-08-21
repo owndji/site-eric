@@ -32,6 +32,9 @@
       "@site-eric/validators": [
         "../../packages/validators/src/index.ts"
       ],
+      "@site-eric/db": [
+        "../../packages/db/src/index.ts"
+      ],
       "@site-eric/security": [
         "../../packages/security/src/index.ts"
       ],

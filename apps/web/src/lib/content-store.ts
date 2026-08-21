@@ -1,6 +1,5 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { createContentRepository, type ContentRepository } from "@site-eric/db";
 import { siteContentSchema, type SiteContentData } from "@site-eric/validators";
 
 // Chemin statiquement scope a un sous-dossier de process.cwd() (recommandation
@@ -9,43 +8,26 @@ import { siteContentSchema, type SiteContentData } from "@site-eric/validators";
 // exactement comme en `next dev`.
 const CONTENT_PATH = path.join(process.cwd(), "content-data", "site-content.json");
 
+// Point de composition local : seule createContentRepository() choisit
+// l'implementation concrete (fichier ou PostgreSQL, selon
+// CONTENT_STORE_DRIVER/DATABASE_URL). Le reste de ce module, comme le reste
+// de l'application, ne manipule que le type ContentRepository.
+let repository: ContentRepository | undefined;
+
+function getRepository(): ContentRepository {
+  repository ??= createContentRepository({ filePath: CONTENT_PATH });
+  return repository;
+}
+
 export async function getContent(): Promise<SiteContentData> {
-  const raw = await readFile(CONTENT_PATH, "utf-8");
-  return siteContentSchema.parse(JSON.parse(raw));
-}
-
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// Sur Windows, un renommage peut echouer temporairement (EPERM/EBUSY) si un
-// autre processus (une requete concurrente qui lit le fichier, un antivirus,
-// un service de synchronisation) le tient ouvert un court instant. POSIX
-// (Linux, donc Docker/production) n'a pas cette contrainte : ce cas ne s'y
-// declenche jamais, les tentatives supplementaires ne coutent rien.
-async function renameWithRetry(from: string, to: string, attempts = 5) {
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      await rename(from, to);
-      return;
-    } catch (error) {
-      const isRetryable =
-        error instanceof Error && "code" in error && (error.code === "EPERM" || error.code === "EBUSY");
-      if (!isRetryable || attempt === attempts) throw error;
-      await sleep(50 * attempt);
-    }
-  }
+  return getRepository().get();
 }
 
 export async function updateContent(input: unknown): Promise<SiteContentData> {
+  // ContentRepository.save() attend un SiteContentData deja valide ; ici
+  // l'entree vient d'une route API (corps JSON non typé), donc on la fait
+  // passer par la validation Zod avant de deleguer au depot.
   const parsed = siteContentSchema.parse(input);
-  const serialized = `${JSON.stringify(parsed, null, 2)}\n`;
-
-  await mkdir(path.dirname(CONTENT_PATH), { recursive: true });
-
-  const tempPath = `${CONTENT_PATH}.${randomUUID()}.tmp`;
-  await writeFile(tempPath, serialized, "utf-8");
-  await renameWithRetry(tempPath, CONTENT_PATH);
-
+  await getRepository().save(parsed);
   return parsed;
 }

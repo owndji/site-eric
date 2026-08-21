@@ -1,4 +1,25 @@
 services:
+  db:
+    # Profil dedie : ce service ne demarre pas avec `docker compose up`
+    # (le flux de demo habituel reste inchange, file-based par defaut).
+    # Le lancer explicitement avec `docker compose --profile db up -d db`.
+    profiles: ["db"]
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-site_eric}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-site_eric}
+    ports:
+      - "5432:5432"
+    volumes:
+      - site-eric-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   web:
     build:
       context: .
@@ -17,3 +38,6 @@ services:
       # Persiste les textes modifies depuis /admin/contenu sur l'hote (fichier
       # suivi par git) au lieu de les perdre a chaque recreation du conteneur.
       - ./apps/web/content-data:/app/apps/web/content-data
+
+volumes:
+  site-eric-db-data:
