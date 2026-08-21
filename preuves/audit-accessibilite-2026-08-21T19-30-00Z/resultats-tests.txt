@@ -1,0 +1,37 @@
+
+[2mRunning [22m32[2m tests using [22m10[2m workers[22m
+
+  [32mok[39m [2m 4 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /formations-ateliers : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m10 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /galerie : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m 6 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /methode-pedagogique : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m 5 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /a-propos : pas de defilement horizontal a 200%[2m (2.4s)[22m
+  [32mok[39m [2m 9 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /references-temoignages : pas de defilement horizontal a 200%[2m (2.4s)[22m
+  [32mok[39m [2m 7 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › / : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m 8 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /contact : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m 1 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:59:5 › navigation au clavier (Tab uniquement) : ordre logique et focus visible sur l'accueil[2m (2.9s)[22m
+  [32mok[39m [2m 3 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:45:9 › Audit RGAA etendu - pages admin › /admin : aucune violation serious/critical[2m (2.9s)[22m
+  [32mok[39m [2m 2 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:45:9 › Audit RGAA etendu - pages admin › /admin/contenu : aucune violation serious/critical[2m (3.8s)[22m
+  [32mok[39m [2m11 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /mentions-legales : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m12 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:103:9 › Zoom 200% (viewport 1280x1024 equivalent) › /politique-confidentialite : pas de defilement horizontal a 200%[2m (2.3s)[22m
+  [32mok[39m [2m17 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /references-temoignages : lang, titre unique, lien d'evitement, alt[2m (2.3s)[22m
+  [32mok[39m [2m16 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /methode-pedagogique : lang, titre unique, lien d'evitement, alt[2m (2.3s)[22m
+  [32mok[39m [2m15 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /formations-ateliers : lang, titre unique, lien d'evitement, alt[2m (2.3s)[22m
+  [32mok[39m [2m18 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /galerie : lang, titre unique, lien d'evitement, alt[2m (1.9s)[22m
+  [32mok[39m [2m19 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /contact : lang, titre unique, lien d'evitement, alt[2m (1.9s)[22m
+  [32mok[39m [2m20 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /mentions-legales : lang, titre unique, lien d'evitement, alt[2m (913ms)[22m
+  [32mok[39m [2m14 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /a-propos : lang, titre unique, lien d'evitement, alt[2m (2.4s)[22m
+  [32mok[39m [2m13 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › / : lang, titre unique, lien d'evitement, alt[2m (2.4s)[22m
+  [32mok[39m [2m21 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:116:9 › Criteres structurels RGAA › /politique-confidentialite : lang, titre unique, lien d'evitement, alt[2m (2.5s)[22m
+  [32mok[39m [2m27 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /galerie se charge et respecte les criteres d'accessibilite de base[2m (2.9s)[22m
+  [32mok[39m [2m28 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /methode-pedagogique se charge et respecte les criteres d'accessibilite de base[2m (3.0s)[22m
+  [32mok[39m [2m25 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /a-propos se charge et respecte les criteres d'accessibilite de base[2m (3.1s)[22m
+  [32mok[39m [2m30 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /mentions-legales se charge et respecte les criteres d'accessibilite de base[2m (3.0s)[22m
+  [32mok[39m [2m26 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /references-temoignages se charge et respecte les criteres d'accessibilite de base[2m (3.1s)[22m
+  [32mok[39m [2m29 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /contact se charge et respecte les criteres d'accessibilite de base[2m (3.0s)[22m
+  [32mok[39m [2m24 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /formations-ateliers se charge et respecte les criteres d'accessibilite de base[2m (3.1s)[22m
+  [32mok[39m [2m23 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › / se charge et respecte les criteres d'accessibilite de base[2m (3.1s)[22m
+  [32mok[39m [2m32 [22m[chromium] › e2e\public-pages.spec.ts:31:5 › le sitemap et le robots.txt repondent[2m (455ms)[22m
+  [32mok[39m [2m31 [22m[chromium] › e2e\public-pages.spec.ts:17:7 › /politique-confidentialite se charge et respecte les criteres d'accessibilite de base[2m (1.6s)[22m
+  [32mok[39m [2m22 [22m[chromium] › e2e\accessibility-rgaa.spec.ts:140:7 › Criteres structurels RGAA › les titres de page sont uniques entre toutes les pages publiques[2m (4.6s)[22m
+
+[32m  32 passed[39m[2m (13.1s)[22m
